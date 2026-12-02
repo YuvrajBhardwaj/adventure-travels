@@ -96,11 +96,11 @@ const GALLERY_IMAGES = [
   "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
   "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80",
   "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&q=80",
-  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80",
+  // (3 Dec 2026, owner: removed photo-1501785888041, a lake with a rowing boat in the Alps.)
   "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=600&q=80",
   "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600&q=80",
   "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=600&q=80",
-  "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=600&q=80",
+  // (Also removed photo-1473116763249, a beach at sunset, which would have taken the boat's place.)
 ];
 
 
