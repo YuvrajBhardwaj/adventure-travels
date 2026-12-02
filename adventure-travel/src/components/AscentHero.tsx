@@ -190,7 +190,7 @@ export default function AscentHero() {
             >
               {/* The words people search for, in the h1; the big line stays the headline. */}
               <span className="mb-3 block font-nav text-xs font-bold uppercase tracking-[0.18em] text-navy-deep [text-shadow:0_0_12px_rgba(255,255,255,0.9)] sm:text-sm">
-                Himalayan treks from Joshimath · Auli ski school
+                Himalayan treks in Uttarakhand · Auli Snow School
               </span>
               {/* A real space: the text is read without layout (Google snippets), where the span's
                   line break doesn't exist, so it would run into the headline ("schoolOne"). */}{" "}
@@ -198,9 +198,12 @@ export default function AscentHero() {
               <br />
               Two seasons.
             </h1>
+            {/* The first text on the page that names the brand, so Google can quote it for a brand
+                search (it used to pick a camping paragraph further down). Owner's positioning, 3 Dec 2026. */}
             <p className="mt-4 max-w-lg text-base font-medium leading-relaxed text-slate-700 md:text-lg">
-              Guided {MIN_DAYS}–{MAX_DAYS} day treks from <Price inr={FROM_PRICE} />, with permits, guide and meals
-              included. Ski and snowboard courses at Auli in winter.
+              Himalayan Arc Adventure runs guided Himalayan treks in Uttarakhand and the Auli Snow School, with ski and
+              snowboard courses from first-timers to backcountry. Handpicked trails and experienced local guides:{" "}
+              {MIN_DAYS}–{MAX_DAYS} day treks from <Price inr={FROM_PRICE} />, permits, guide and meals included.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/treks" className={cn(buttonVariants({ size: "lg" }), "bg-navy-deep px-7 text-white hover:bg-navy")}>

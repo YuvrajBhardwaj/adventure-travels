@@ -17,6 +17,18 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **3 Dec 2026 · Homepage search title, description and intro** (`main`, owner's positioning).
+  - **Google result** (`src/app/layout.tsx`, the home page's metadata):
+    - Title: "Himalayan Treks in Uttarakhand & Auli Snow School | Himalayan Arc Adventure". No Joshimath. It is 75 characters; Google may cut the brand on narrow screens but shows the site name above the result.
+    - Description (147 characters): "Guided Himalayan treks in Uttarakhand and ski & snowboard courses at Auli Snow School: handpicked trails and local guides who know these mountains."
+    - og: and twitter: titles and descriptions match, the descriptions written for link previews.
+  - **Visible page** (`src/components/AscentHero.tsx`):
+    - The h1's small line now reads "Himalayan treks in Uttarakhand · Auli Snow School" (was "…from Joshimath · Auli ski school"); Google often builds the result title from the h1.
+    - The intro paragraph now names the brand and the offer: "Himalayan Arc Adventure runs guided Himalayan treks in Uttarakhand and the Auli Snow School, with ski and snowboard courses from first-timers to backcountry. Handpicked trails and experienced local guides: 3–15 day treks from ₹5,000, permits, guide and meals included." Days and price still come from the trek data.
+    - Google had been quoting the camping section for brand searches, because it was the first visible text naming the brand.
+  - **Unchanged:** canonical, robots (`index, follow`) and the structured data, which was already accurate (TravelAgency with the Joshimath address, no ratings). Checked: one title, one description and one canonical on the home page; other pages keep their own; no "Joshimath" in the title. 122 unit tests and 6 browser tests pass.
+  - **Found, not changed:** `/dashboard` declares the home page as its canonical. Harmless, because robots.txt blocks /dashboard.
+
 - **26 Nov 2026 · New Google description for the home page** (uncommitted, owner request).
   - **Google:** the home page meta description is now the owner's text ("Explore Uttarakhand with Himalayan Arc Adventure! Discover guided Himalayan treks, peak expeditions, professional skiing and snowboarding courses…"). It names the brand, so a "himalayan arc adventure" search should show it instead of the camping line Google pulled from the page. Google shows about the first 155–160 characters and updates after it re-crawls.
   - **Visitors:** nothing changes on the page itself (owner asked for the search result only).

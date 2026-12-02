@@ -52,13 +52,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     // The home page's title (page.tsx is a client component, so it can't export its own).
-    default: "Himalayan Arc: Uttarakhand & Himachal Treks, Auli Ski School",
+    // Owner, 3 Dec 2026: lead with "Himalayan treks in Uttarakhand", name Auli Snow School, full
+    // brand, no "Joshimath". 75 characters, past the 60 fitTitle() keeps to on other pages: Google
+    // may cut the brand on narrow screens, but shows the site name above the result anyway.
+    default: "Himalayan Treks in Uttarakhand & Auli Snow School | Himalayan Arc Adventure",
     template: "%s | Himalayan Arc Adventure",
   },
-  // The owner's wording (26 Nov 2026): the Google result snippet only, not shown on the page.
-  // It names the brand, so Google uses it for a "himalayan arc adventure" search.
+  // Home page Google snippet (3 Dec 2026, owner's positioning), under 160 characters. The same
+  // message opens the visible hero (AscentHero), since Google often quotes page text instead.
   description:
-    "Explore Uttarakhand with Himalayan Arc Adventure! Discover guided Himalayan treks, peak expeditions, professional skiing and snowboarding courses, and unforgettable mountain adventures with experienced local mountain professionals.",
+    "Guided Himalayan treks in Uttarakhand and ski & snowboard courses at Auli Snow School: handpicked trails and local guides who know these mountains.",
   keywords: [
     "Himalayan trekking",
     "Uttarakhand treks",
@@ -83,18 +86,19 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Himalayan Arc Adventure | Uttarakhand & Himachal Treks, Auli Ski School",
+    title: "Himalayan Treks in Uttarakhand & Auli Snow School | Himalayan Arc Adventure",
+    // For WhatsApp/Facebook/LinkedIn previews: the experience first, then what we offer.
     description:
-      "Kuari Pass, Pangarchula, Dronagiri and Valley of Flowers, led by our Joshimath team and priced Joshimath to Joshimath. Plus skiing in Auli.",
+      "Forest trails, high passes and your first turns on Auli snow. Guided Himalayan treks in Uttarakhand and ski & snowboard courses, with experienced local guides.",
     images: [SOCIAL_IMAGE],
   },
   // No `creator`: "@himalayan_arc_adventure" is 23 characters and X handles max out at 15,
   // so it can't be a real account. Add the real handle once the owner has one.
   twitter: {
     card: "summary_large_image",
-    title: "Himalayan Arc Adventure | Uttarakhand & Himachal Treks, Auli Ski School",
+    title: "Himalayan Treks in Uttarakhand & Auli Snow School | Himalayan Arc Adventure",
     description:
-      "Kuari Pass, Pangarchula, Dronagiri and Valley of Flowers, led by our Joshimath team and priced Joshimath to Joshimath. Plus skiing in Auli.",
+      "Forest trails, high passes and your first turns on Auli snow. Guided Himalayan treks in Uttarakhand and ski & snowboard courses, with experienced local guides.",
     images: [SOCIAL_IMAGE],
   },
   robots: {
