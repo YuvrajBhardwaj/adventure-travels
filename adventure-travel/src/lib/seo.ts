@@ -8,11 +8,18 @@ export const SITE_URL = "https://www.himalayanarcadventure.com";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+/**
+ * The site's default share image (home page, structured data, and any page without its own):
+ * our Dronagiri base camp photo, a copy of public/og/dronagiri-base-camp.jpg kept at its own
+ * URL so photo updates can't change it. Owner, 3 Dec 2026: Google showed the old text card
+ * (/social-share.png, "One range. Two seasons.") as the result's thumbnail, which looked like
+ * a screenshot.
+ */
 export const SOCIAL_IMAGE = {
-  url: `${SITE_URL}/social-share.png`,
+  url: `${SITE_URL}/og/home.jpg`,
   width: 1200,
   height: 630,
-  alt: "Himalayan Arc Adventure: guided Himalayan treks and Auli snow school",
+  alt: "Snow peaks above Dronagiri base camp, Uttarakhand",
 };
 
 /**

@@ -17,6 +17,8 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **3 Dec 2026 · Share image is a real photo** (`main`, owner request). Google showed the text card `/social-share.png` ("One range. Two seasons.") as the thumbnail beside the home result, and it looked like a screenshot. `SOCIAL_IMAGE` (`src/lib/seo.ts`) is now `public/og/home.jpg`, a copy of our Dronagiri base camp photo (1200×630, watermarked, no metadata). It's used by the home page's og/twitter image, the TravelAgency `image` in the structured data, and every page without a share image of its own. The `/social-share.png` route still exists but nothing points to it. Google updates the thumbnail after it re-crawls the home page.
+
 - **3 Dec 2026 · Homepage text back as it was** (`main`, owner request). The visible hero change below is reverted (`AscentHero.tsx` restored: "Himalayan treks from Joshimath · Auli ski school" and the original intro). Only the Google-facing title, meta description and link-preview (og/twitter) text stay changed.
 
 - **3 Dec 2026 · Homepage search title, description and intro** (`main`, owner's positioning).
