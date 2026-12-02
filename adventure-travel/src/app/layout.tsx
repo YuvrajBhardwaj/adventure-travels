@@ -58,8 +58,8 @@ export const metadata: Metadata = {
     default: "Himalayan Treks in Uttarakhand & Auli Snow School | Himalayan Arc Adventure",
     template: "%s | Himalayan Arc Adventure",
   },
-  // Home page Google snippet (3 Dec 2026, owner's positioning), under 160 characters. The same
-  // message opens the visible hero (AscentHero), since Google often quotes page text instead.
+  // Home page Google snippet (3 Dec 2026, owner's positioning), under 160 characters. Search
+  // results only: the owner wants the visible page text unchanged.
   description:
     "Guided Himalayan treks in Uttarakhand and ski & snowboard courses at Auli Snow School: handpicked trails and local guides who know these mountains.",
   keywords: [

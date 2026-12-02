@@ -17,6 +17,8 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **3 Dec 2026 · Homepage text back as it was** (`main`, owner request). The visible hero change below is reverted (`AscentHero.tsx` restored: "Himalayan treks from Joshimath · Auli ski school" and the original intro). Only the Google-facing title, meta description and link-preview (og/twitter) text stay changed.
+
 - **3 Dec 2026 · Homepage search title, description and intro** (`main`, owner's positioning).
   - **Google result** (`src/app/layout.tsx`, the home page's metadata):
     - Title: "Himalayan Treks in Uttarakhand & Auli Snow School | Himalayan Arc Adventure". No Joshimath. It is 75 characters; Google may cut the brand on narrow screens but shows the site name above the result.
