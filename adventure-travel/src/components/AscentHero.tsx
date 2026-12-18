@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import { treks } from "@/data/treks";
 import Price from "@/components/Price";
+import AdventureFinder from "@/components/AdventureFinder";
 
 // The pitch's facts come from the trek data, so they stay true when treks change.
 const FROM_PRICE = Math.min(...treks.map((t) => t.price));
@@ -89,7 +90,7 @@ function Stage({
           ...(wordY ? { y: wordY } : {}),
           ...({ "--bd": slide.baseline, "--bp": slide.phone } as Record<string, number>),
         }}
-        className="absolute block -translate-x-1/2 select-none [--bl:var(--bd)] max-sm:[--bl:var(--bp)] whitespace-nowrap text-center font-heading font-semibold leading-none tracking-[-0.045em] text-white [font-size:min(19cqw,20.5vw,30svh)] [text-shadow:0_2px_40px_rgba(2,6,23,0.35)]"
+        className="absolute block -translate-x-1/2 select-none [--bl:var(--bd)] max-sm:[--bl:var(--bp)] whitespace-nowrap text-center font-heading font-semibold leading-none tracking-[-0.045em] text-white [font-size:min(19cqw,20.5vw,30svh)] [text-shadow:0_2px_40px_rgba(4,16,12,0.35)]"
       >
         HIMALAYA
       </motion.span>
@@ -144,134 +145,135 @@ export default function AscentHero() {
   const parallax = reduce ? {} : { skyY, wordY, ridgeY };
 
   return (
-    <section
-      ref={ref}
-      aria-labelledby="hero-heading"
-      aria-roledescription="carousel"
-      className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-[#020617]"
-    >
-      <div aria-hidden>
-        {SLIDES.map((s, i) => (
+    <>
+      {/* Framed hero (Alpine Liquid Glass): from tablets up the photo sits in a rounded frame
+          inset from the window edge, with the glass navbar floating inside it. */}
+      <div className="md:px-3 md:pt-3">
+        <section
+          ref={ref}
+          aria-labelledby="hero-heading"
+          aria-roledescription="carousel"
+          className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-navy-deep md:h-[calc(100svh-0.75rem)] md:rounded-[28px]"
+        >
+          <div aria-hidden>
+            {SLIDES.map((s, i) => (
+              <motion.div
+                key={s.file}
+                initial={false}
+                animate={{ opacity: i === idx ? 1 : 0 }}
+                transition={{ duration: reduce ? 0 : FADE_S, ease: EASE.inOut }}
+                className="absolute inset-0"
+              >
+                <Stage slide={s} load={loaded.includes(i)} first={i === 0} {...parallax} />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* The ground fades into the page, so the dark copy reads over snow, rock or grass. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-background via-background/80 to-transparent"
+          />
+
+          {/* Copy: top line on the sky, the pitch on the ground. */}
           <motion.div
-            key={s.file}
-            initial={false}
-            animate={{ opacity: i === idx ? 1 : 0 }}
-            transition={{ duration: reduce ? 0 : FADE_S, ease: EASE.inOut }}
-            className="absolute inset-0"
+            style={reduce ? undefined : { y: copyY }}
+            className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-6 sm:pb-10 md:pt-28 lg:px-8"
           >
-            <Stage slide={s} load={loaded.includes(i)} first={i === 0} {...parallax} />
-          </motion.div>
-        ))}
-      </div>
-
-      {/* The ground fades into the page, so the dark copy reads over snow, rock or grass. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-background via-background/80 to-transparent"
-      />
-
-      {/* Copy: top line on the sky, the pitch on the ground. */}
-      <motion.div
-        style={reduce ? undefined : { y: copyY }}
-        className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 pb-8 pt-24 sm:px-6 sm:pb-10 lg:px-8"
-      >
-        <div className="flex items-start justify-between gap-4 font-nav text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 [text-shadow:0_1px_8px_rgba(2,6,23,0.5)]">
-          <p>
-            <span className="text-primary">●</span> Base · Joshimath {BASE.toLocaleString("en-IN")} m
-          </p>
-          <p className="hidden text-right sm:block">Highest route · {TOP.toLocaleString("en-IN")} m</p>
-        </div>
-
-        <div className="grid items-end gap-6 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7">
-            <h1
-              id="hero-heading"
-              className="font-heading text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-navy-deep"
-            >
-              {/* The words people search for, in the h1; the big line stays the headline. */}
-              <span className="mb-3 block font-nav text-xs font-bold uppercase tracking-[0.18em] text-navy-deep [text-shadow:0_0_12px_rgba(255,255,255,0.9)] sm:text-sm">
-                Himalayan treks from Joshimath · Auli ski school
-              </span>
-              {/* A real space: the text is read without layout (Google snippets), where the span's
-                  line break doesn't exist, so it would run into the headline ("schoolOne"). */}{" "}
-              One range.{" "}
-              <br />
-              Two seasons.
-            </h1>
-            <p className="mt-4 max-w-lg text-base font-medium leading-relaxed text-slate-700 md:text-lg">
-              Guided {MIN_DAYS}–{MAX_DAYS} day treks from <Price inr={FROM_PRICE} />, with permits, guide and meals
-              included. Ski and snowboard courses at Auli in winter.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/treks" className={cn(buttonVariants({ size: "lg" }), "bg-navy-deep px-7 text-white hover:bg-navy")}>
-                Browse treks
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href="/courses"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                  "border-navy-deep/25 bg-white/60 px-7 text-navy-deep backdrop-blur-sm hover:bg-white"
-                )}
-              >
-                <Snowflake className="h-4 w-4" aria-hidden />
-                Auli ski courses
-              </Link>
+            <div className="flex items-start justify-between gap-4 font-nav text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 [text-shadow:0_1px_8px_rgba(4,16,12,0.5)]">
+              <p>
+                <span className="text-primary">●</span> Base · Joshimath {BASE.toLocaleString("en-IN")} m
+              </p>
+              <p className="hidden text-right sm:block">Highest route · {TOP.toLocaleString("en-IN")} m</p>
             </div>
-          </div>
 
-          <div className="flex min-w-0 flex-col gap-4 font-nav text-navy-deep lg:col-span-5 lg:items-end">
-            <dl className="hidden grid-cols-2 gap-x-8 lg:grid">
-              <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Treks</dt>
-                <dd className="text-sm font-semibold">Jan – Dec</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Auli snow</dt>
-                <dd className="text-sm font-semibold">Dec – Mar</dd>
-              </div>
-            </dl>
-            {/* Slide controls: which photo, which trek, pause. Clear of the WhatsApp button on phones. */}
-            <div className="flex min-w-0 max-w-full items-center gap-3 max-sm:pr-16">
-              <Link
-                href={`/treks/${slide.slug}`}
-                className="min-w-0 truncate text-xs text-slate-600 underline-offset-4 hover:text-navy-deep hover:underline"
-              >
-                Photo: {slide.name.replace(/ \(.*\)$/, "")} · {slide.altitude.toLocaleString("en-IN")} m
-              </Link>
-              <div className="flex shrink-0 items-center" role="group" aria-label="Choose a photo">
-                {SLIDES.map((s, i) => (
-                  <button
-                    key={s.file}
-                    type="button"
-                    onClick={() => setIdx(i)}
-                    aria-label={`Photo ${i + 1} of ${n}: ${s.name}`}
-                    aria-current={i === idx ? "true" : undefined}
-                    className="flex h-8 w-6 items-center justify-center focus-visible:outline-2 focus-visible:outline-primary"
-                  >
-                    <span
-                      className={cn(
-                        "block h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out",
-                        i === idx ? "w-4 bg-navy-deep" : "w-1.5 bg-navy-deep/30"
-                      )}
-                    />
-                  </button>
-                ))}
-              </div>
-              {!reduce && (
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-navy-deep ring-1 ring-navy-deep/20 transition-colors duration-150 ease-out hover:bg-navy-deep/5 focus-visible:outline-2 focus-visible:outline-primary"
+            <div className="grid items-end gap-6 lg:grid-cols-12">
+              <div className="min-w-0 lg:col-span-7">
+                <h1
+                  id="hero-heading"
+                  className="font-heading text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-navy-deep"
                 >
-                  {paused ? <Play className="h-3.5 w-3.5" aria-hidden /> : <Pause className="h-3.5 w-3.5" aria-hidden />}
-                </button>
-              )}
+                  {/* The words people search for, in the h1; the big line stays the headline. */}
+                  <span className="mb-3 block font-nav text-xs font-bold uppercase tracking-[0.18em] text-navy-deep [text-shadow:0_0_12px_rgba(255,255,255,0.9)] sm:text-sm">
+                    Himalayan treks from Joshimath · Auli ski school
+                  </span>
+                  {/* A real space: the text is read without layout (Google snippets), where the span's
+                      line break doesn't exist, so it would run into the headline ("schoolOne"). */}{" "}
+                  One range.{" "}
+                  <br />
+                  Two seasons.
+                </h1>
+                <p className="mt-4 max-w-lg text-base font-medium leading-relaxed text-slate-700 md:text-lg">
+                  Guided {MIN_DAYS}–{MAX_DAYS} day treks from <Price inr={FROM_PRICE} />, with permits, guide and meals
+                  included. Ski and snowboard courses at Auli in winter.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/treks" className={cn(buttonVariants({ size: "lg" }), "bg-navy-deep px-7 text-white hover:bg-navy")}>
+                    Browse treks
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                  <Link
+                    href="/courses"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "lg" }),
+                      "border-navy-deep/25 bg-white/60 px-7 text-navy-deep backdrop-blur-sm hover:bg-white"
+                    )}
+                  >
+                    <Snowflake className="h-4 w-4" aria-hidden />
+                    Auli ski courses
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex min-w-0 flex-col gap-4 font-nav text-navy-deep lg:col-span-5 lg:items-end">
+                <AdventureFinder className="hidden w-full max-w-md lg:block" />
+                {/* Slide controls: which photo, which trek, pause. Clear of the WhatsApp button on phones. */}
+                <div className="flex min-w-0 max-w-full items-center gap-3 max-sm:pr-16">
+                  <Link
+                    href={`/treks/${slide.slug}`}
+                    className="min-w-0 truncate text-xs text-slate-600 underline-offset-4 hover:text-navy-deep hover:underline"
+                  >
+                    Photo: {slide.name.replace(/ \(.*\)$/, "")} · {slide.altitude.toLocaleString("en-IN")} m
+                  </Link>
+                  <div className="flex shrink-0 items-center" role="group" aria-label="Choose a photo">
+                    {SLIDES.map((s, i) => (
+                      <button
+                        key={s.file}
+                        type="button"
+                        onClick={() => setIdx(i)}
+                        aria-label={`Photo ${i + 1} of ${n}: ${s.name}`}
+                        aria-current={i === idx ? "true" : undefined}
+                        className="flex h-8 w-6 items-center justify-center focus-visible:outline-2 focus-visible:outline-primary"
+                      >
+                        <span
+                          className={cn(
+                            "block h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out",
+                            i === idx ? "w-4 bg-navy-deep" : "w-1.5 bg-navy-deep/30"
+                          )}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                  {!reduce && (
+                    <button
+                      type="button"
+                      onClick={() => setPaused((p) => !p)}
+                      aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-navy-deep ring-1 ring-navy-deep/20 transition-colors duration-150 ease-out hover:bg-navy-deep/5 focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {paused ? <Play className="h-3.5 w-3.5" aria-hidden /> : <Pause className="h-3.5 w-3.5" aria-hidden />}
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </motion.div>
-    </section>
+          </motion.div>
+        </section>
+      </div>
+      {/* Phones and tablets: the finder sits just under the hero, where it has room. */}
+      <div className="relative z-10 mx-auto max-w-xl px-4 pt-6 sm:px-6 lg:hidden">
+        <AdventureFinder />
+      </div>
+    </>
   );
 }

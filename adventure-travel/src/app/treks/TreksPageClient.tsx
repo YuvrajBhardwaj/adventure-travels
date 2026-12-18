@@ -1,6 +1,7 @@
 "use client";
 
 import EnquireTab from "@/components/EnquireTab";
+import UnlockRestrictedUttarakhand from "@/components/UnlockRestrictedUttarakhand";
 import { useState, useMemo, useEffect } from "react";
 import Link from "@/components/Link";
 import { treks, REGIONS, priceRoute, byPopularity, type Trek } from "@/data/treks";
@@ -345,6 +346,11 @@ export default function TreksPage() {
           </div>
         </div>
       </section>
+      {/* Restricted-area treks: moved here from the home page in the Dec 2026 redesign. */}
+      {/* Its swipe rail bleeds past the edge on purpose; clip it here as the home page did. */}
+      <div className="overflow-x-clip">
+        <UnlockRestrictedUttarakhand />
+      </div>
       <EnquireTab subject="a trek" kind="trek" heading="Not sure which trek?" message="I'd like help choosing a trek: dates, price and availability." />
     </main>
   );

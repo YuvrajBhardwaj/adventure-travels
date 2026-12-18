@@ -243,7 +243,8 @@ export default function Navbar() {
 
   useEffect(() => cancelClose, [cancelClose]);
 
-  const solid = scrolled || openMenu !== null;
+  // Nearly clear glass over the home hero photo; forest glass everywhere else and once scrolled.
+  const clear = pathname === "/" && !scrolled && openMenu === null;
 
   return (
     <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -251,14 +252,15 @@ export default function Navbar() {
         ref={navRef}
         aria-label="Main"
         onPointerLeave={(e) => e.pointerType === "mouse" && closeSoon()}
-        className="fixed inset-x-0 top-0 z-50"
+        // On the home page it sits inside the framed hero, so it is inset a little further there.
+        className={cn("fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3", pathname === "/" && "md:px-6 md:pt-6")}
       >
         <div
-          className={`relative border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
-            solid ? "border-white/10 bg-navy-deep/95 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]" : "border-white/[0.06] bg-navy/80"
+          className={`relative mx-auto max-w-7xl rounded-2xl transition-[background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
+            clear ? "glass-clear" : "glass-forest"
           }`}
         >
-          <div className={`mx-auto flex max-w-7xl items-center gap-4 px-4 transition-[height] duration-300 ease-out motion-reduce:transition-none sm:px-6 lg:px-8 ${scrolled ? "h-16" : "h-[72px]"}`}>
+          <div className={`flex items-center gap-4 pl-3 pr-2 transition-[height] duration-300 ease-out motion-reduce:transition-none sm:pl-4 sm:pr-3 lg:pl-5 ${scrolled ? "h-14" : "h-16"}`}>
             {/* Brand */}
             <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:gap-3" aria-label="Himalayan Arc Adventure home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -267,7 +269,7 @@ export default function Navbar() {
                 alt=""
                 width={192}
                 height={192}
-                className={`w-auto rounded-full ring-1 ring-white/15 transition-[height,transform] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none ${scrolled ? "h-10" : "h-11 sm:h-12"}`}
+                className={`w-auto rounded-full ring-1 ring-white/15 transition-[height,transform] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none ${scrolled ? "h-9" : "h-10 sm:h-11"}`}
               />
               <span className="flex min-w-0 flex-col leading-none">
                 <span className="whitespace-nowrap font-nav text-[13px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">Himalayan Arc</span>
@@ -288,7 +290,7 @@ export default function Navbar() {
                       <motion.span
                         layoutId={reduce ? undefined : "nav-hover"}
                         transition={{ type: "spring", stiffness: 520, damping: 42 }}
-                        className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.75)]"
+                        className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-lime"
                         aria-hidden
                       />
                     )}
@@ -374,7 +376,7 @@ export default function Navbar() {
                             reduce={reduce}
                             id="nav-menu-treks"
                             label="Treks"
-                            className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-b border-white/10 bg-navy-deep shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]"
+                            className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-navy-deep shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]"
                           >
                             <div className="mx-auto grid max-w-7xl grid-cols-[220px_1fr] gap-10 px-8 py-8 xl:grid-cols-[240px_1fr]">
                               <div className="space-y-7">
@@ -536,12 +538,12 @@ export default function Navbar() {
                   <Link href="/login" className="whitespace-nowrap rounded-full px-3.5 py-2 font-nav text-[15px] font-medium text-white/75 transition-colors duration-150 ease-out hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
                     Log in
                   </Link>
-                  {/* The bar's one green button is the thing people come for; sign-up stays one click away on the login page and in the phone menu. */}
+                  {/* The bar's one lime button is the thing people come for; sign-up stays one click away on the login page and in the phone menu. */}
                   <Link
                     href="/treks"
                     className={buttonVariants({
-                      className:
-                        "h-10 px-5 font-nav text-[15px] shadow-[0_6px_20px_-6px_rgba(16,185,129,0.65)] hover:shadow-[0_8px_26px_-6px_rgba(16,185,129,0.8)] focus-visible:ring-emerald-400 focus-visible:ring-offset-navy-deep",
+                      variant: "lime",
+                      className: "h-10 rounded-xl px-5 font-nav text-[15px] focus-visible:ring-lime focus-visible:ring-offset-forest",
                     })}
                   >
                     Book a trek
@@ -553,7 +555,7 @@ export default function Navbar() {
               <SheetTrigger asChild>
                 <button
                   aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                  className="relative z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 active:scale-95 motion-reduce:active:scale-100 lg:hidden"
+                  className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 active:scale-95 motion-reduce:active:scale-100 lg:hidden"
                 >
                   <span className="relative block h-4 w-5">
                     <motion.span
@@ -724,7 +726,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
-            className="absolute right-5 top-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_10px_30px_-8px_rgba(16,185,129,0.7)] transition-[transform,background-color] duration-150 ease-out hover:bg-emerald-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep motion-reduce:active:scale-100"
+            className="absolute right-5 top-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white transition-[transform,background-color] duration-150 ease-out hover:bg-emerald-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep motion-reduce:active:scale-100"
           >
             <WhatsAppIcon className="h-8 w-8" />
           </a>

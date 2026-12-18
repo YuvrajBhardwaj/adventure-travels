@@ -24,7 +24,7 @@ const inter = localFont({
 });
 
 // Variable font: one file covers every weight, plus optical size (finer detail at large sizes)
-// and SOFT (rounder terminals). It is the voice of headings; Space Grotesk stays for nav and data.
+// and SOFT (rounder terminals). It is the voice of headings; Inter does everything else (two families only).
 const fraunces = localFont({
   src: "./fonts/fraunces-latin.woff2",
   variable: "--font-display",
@@ -34,16 +34,8 @@ const fraunces = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-const spaceGrotesk = localFont({
-  src: "./fonts/space-grotesk-latin.woff2",
-  variable: "--font-nav",
-  declarations: [{ prop: "font-family", value: "Space Grotesk" }],
-  weight: "300 700",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#10B981",
+  themeColor: "#12382A",
   width: "device-width",
   initialScale: 1,
 };
@@ -228,7 +220,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${fraunces.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${fraunces.variable}`}>
       <head>
         <meta name="X-Content-Type-Options" content="nosniff" />
         <meta name="X-Frame-Options" content="DENY" />

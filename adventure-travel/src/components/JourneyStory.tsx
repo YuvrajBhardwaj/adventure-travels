@@ -254,7 +254,7 @@ export default function JourneyStory() {
               initial={reduceMotion ? false : { opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={glide}
-              className={cn(LABEL, "mt-2.5 flex items-center gap-2 text-[10px] text-white/85 [text-shadow:0_1px_8px_rgba(2,6,23,0.8)]")}
+              className={cn(LABEL, "mt-2.5 flex items-center gap-2 text-[10px] text-white/85 [text-shadow:0_1px_8px_rgba(4,16,12,0.8)]")}
             >
               <span className="rounded bg-primary px-1.5 py-0.5 text-white">{ch.night ? "Night" : "Day"} {ch.day}</span>
               {ch.place}
@@ -344,10 +344,10 @@ export default function JourneyStory() {
                     >
                       {String(c.day).padStart(2, "0")}
                     </span>
-                    <h3 className="font-heading text-[1.7rem] font-medium leading-tight tracking-[-0.02em] [text-shadow:0_2px_24px_rgba(2,6,23,0.6)] sm:text-5xl">
+                    <h3 className="font-heading text-[1.7rem] font-medium leading-tight tracking-[-0.02em] [text-shadow:0_2px_24px_rgba(4,16,12,0.6)] sm:text-5xl">
                       {c.heading}
                     </h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-white/85 sm:mt-4 [text-shadow:0_1px_12px_rgba(2,6,23,0.7)] sm:text-lg">
+                    <p className="mt-3 text-[15px] leading-relaxed text-white/85 sm:mt-4 [text-shadow:0_1px_12px_rgba(4,16,12,0.7)] sm:text-lg">
                       {c.text}
                       {!c.night && s && s.hours > 0 && c.day > 1 && (
                         <> About {s.hours} hours on the trail{gain > 0 ? `, climbing ${gain.toLocaleString("en-IN")} m` : ""}.</>

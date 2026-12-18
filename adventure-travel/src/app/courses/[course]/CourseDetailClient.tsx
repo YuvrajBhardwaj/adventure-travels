@@ -540,15 +540,15 @@ export default function CourseDetailClient({ course }: Props) {
           <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
               <p className="mb-4 text-sm text-white/80">Auli Snow Sports Academy · The Experience</p>
-              <h1 className="font-heading text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.025em] text-white sm:text-6xl lg:text-7xl [text-shadow:0_2px_30px_rgba(2,6,23,0.6)]">
+              <h1 className="font-heading text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.025em] text-white sm:text-6xl lg:text-7xl [text-shadow:0_2px_30px_rgba(4,16,12,0.6)]">
                 {course.name}
               </h1>
-              <p className="mt-6 max-w-2xl text-base sm:text-lg text-white/85 line-clamp-3 [text-shadow:0_1px_12px_rgba(2,6,23,0.7)]">
+              <p className="mt-6 max-w-2xl text-base sm:text-lg text-white/85 line-clamp-3 [text-shadow:0_1px_12px_rgba(4,16,12,0.7)]">
                 {course.shortDescription}
               </p>
             </div>
             <div className="lg:col-span-4 lg:text-right">
-              <p className="font-heading text-5xl font-semibold leading-none tracking-[-0.03em] text-white sm:text-6xl [text-shadow:0_2px_30px_rgba(2,6,23,0.6)]">
+              <p className="font-heading text-5xl font-semibold leading-none tracking-[-0.03em] text-white sm:text-6xl [text-shadow:0_2px_30px_rgba(4,16,12,0.6)]">
                 {course.duration}
               </p>
               <p className="mt-2 text-sm text-white/75">{course.dates}</p>

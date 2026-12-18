@@ -128,11 +128,11 @@ export default function TheRange() {
               <linearGradient id="range-snow" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#F8FAFC" />
                 <stop offset="0.28" stopColor="#CBD5E1" />
-                <stop offset="1" stopColor="#1E293B" />
+                <stop offset="1" stopColor="#1A3A2E" />
               </linearGradient>
               <linearGradient id="range-dim" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#334155" />
-                <stop offset="1" stopColor="#0F172A" />
+                <stop offset="1" stopColor="#0E2B21" />
               </linearGradient>
             </defs>
             {RANGE.map((t, i) => ({ t, i }))
@@ -145,7 +145,7 @@ export default function TheRange() {
                   key={t.slug}
                   d={peakPath(i, t.maxAltitude)}
                   fill={on ? "url(#range-snow)" : "url(#range-dim)"}
-                  stroke={on ? "rgba(11,18,34,0.55)" : "rgba(255,255,255,0.05)"}
+                  stroke={on ? "rgba(7,28,21,0.55)" : "rgba(255,255,255,0.05)"}
                   strokeWidth={1}
                   opacity={on ? (isActive ? 1 : 0.82) : 0.5}
                   className={on ? "cursor-pointer transition-opacity duration-150" : undefined}

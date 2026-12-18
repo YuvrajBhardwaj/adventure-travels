@@ -17,6 +17,18 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **18 Dec 2026 · Redesign part 1: "Alpine Liquid Glass" look and a calmer home page** (branch `claude/project-thread-fov8kt`, PR 1 of 2, owner request; brief in `specs/004-alpine-liquid-glass/brief.md`).
+  - **Visitors:**
+    - New colours site-wide: forest green replaces the navy navbar, footer and dark sections; alpine lime marks the one main action (navbar "Book a trek", the finder button, the closing call to action); snow white page background; greys re-tinted green.
+    - The navbar floats as a rounded glass bar inset from the window edge. It is nearly clear over the home photo and forest glass elsewhere or once you scroll; it shrinks a little on scroll. The active-link underline is lime (the blue glow is gone). The Treks menu panel is rounded to match.
+    - The home hero photo sits in a rounded frame from tablet width up. Hero text and photos are unchanged.
+    - New **adventure finder** in the hero (under it on phones and tablets): Treks / Ski & snowboard / Tours, and for treks a month and a level. The button shows the real count ("Show 6 treks") using the same month rule as /treks, and opens the trek list with those filters (`?month=&difficulty=`), or /courses, /tours. Keyboard: arrow keys move between activities.
+    - Fewer home sections (14 → 10): Skills Academy and camping were already on /activities; "Restricted-area treks" moved to the bottom of /treks and "How it works" to /faq. "About us" (`/#about`) stays on the home page.
+    - Two font families: Space Grotesk is gone, Inter takes nav and labels (one font file less to download).
+    - Buttons: the default button is emerald moss (reads on light and dark backgrounds); a new `lime` variant is for main actions.
+  - **Code:** glass materials `glass-clear`, `glass-forest`, `glass-glacier` in `globals.css` (with a solid fallback and `prefers-reduced-transparency`); about 300 lines of unused decorative CSS removed (floating, blob, glow, shine and gradient utilities); hard-coded navy colours in components and the share-image route switched to forest; `themeColor` is forest. CLAUDE.md's design-system section is updated.
+  - **Checked:** `tsc`, lint, 122 unit tests and the 6 browser tests pass (the /treks page needed its new section clipped at 1024 px). Screenshots before and after at 1440, 768 and 390 px are in the PR.
+
 - **3 Dec 2026 · Boat photo removed from trek galleries** (`main`, owner request). Treks without their own photos (Gupt Khal and the others) fill their Photo Gallery from a shared stock list in `TrekDetailClient.tsx`. Removed from it: a lake with a rowing boat in the Alps (`photo-1501785888041`), and a beach at sunset (`photo-1473116763249`) that would have moved up into its place. Those galleries now show the cover plus 6 mountain shots (7 photos).
 
 - **3 Dec 2026 · Share image is a real photo** (`main`, owner request). Google showed the text card `/social-share.png` ("One range. Two seasons.") as the thumbnail beside the home result, and it looked like a screenshot. `SOCIAL_IMAGE` (`src/lib/seo.ts`) is now `public/og/home.jpg`, a copy of our Dronagiri base camp photo (1200×630, watermarked, no metadata). It's used by the home page's og/twitter image, the TravelAgency `image` in the structured data, and every page without a share image of its own. The `/social-share.png` route still exists but nothing points to it. Google updates the thumbnail after it re-crawls the home page.
