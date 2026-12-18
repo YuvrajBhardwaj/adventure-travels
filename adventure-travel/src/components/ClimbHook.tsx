@@ -12,25 +12,29 @@ import { cn } from "@/lib/utils";
 /**
  * "The climb": one pinned, scroll-driven moment right after the home hero (owner request, Dec 2026).
  * As you scroll, a glowing route draws up from Joshimath to Kuari Pass, the altitude counts up the
- * real itinerary, three of our own trek photos cross-fade (forest, camp, summit) under a slow zoom,
+ * real itinerary day by day (up to the pass and back down), one of our own photos per day cross-fades under a slow zoom,
  * and it lands on a "View dates" card. Every number comes from the Kuari Pass entry in treks.ts.
  *
- * Reduced motion: no pin and no zoom; the finished route, the summit photo and the card show at once.
+ * Reduced motion: the same scroll-driven story (you control it, nothing moves on its own), without
+ * the zoom and with instant photo and caption changes. Before hydration the finished state shows.
  * The card and the first caption are visible in the static HTML; only decoration waits for scroll.
  */
 
 const SLUG = "kuari-pass";
 const trek = treks.find((t) => t.slug === SLUG);
 
-// Our own photos from this trek: snowy forest trail, the camp, the summit cairn above the range.
+// One of our own photos from this trek per itinerary day: the team, the forest trail, the summit
+// cairn, the snowy meadows on the way down, the green trail out.
 const PHOTOS = [
+  "/assets/kuari-pass-trek/8a7f3f68-76f9-4945-98cc-8734fc98063c.jpeg",
   "/assets/kuari-pass-trek/017bfe93-d6e9-4c29-841d-e55ba276be2b.jpeg",
-  "/assets/kuari-pass-trek/43025720-b05f-48e4-91cd-9d6783d428b2.jpeg",
   "/assets/kuari-pass-trek/886a82c1-6760-4244-9124-ac856341552c.jpeg",
+  "/assets/kuari-pass-trek/564c4289-af50-4c8b-be21-3e209be853cc.jpeg",
+  "/assets/kuari-pass-trek/f7d8168c-15e8-4766-946e-74358e954af2.jpeg",
 ];
 
 // The route is drawn in the section's own pixel box (no stretching, so the line stays even and
-// the stops stay round): from the bottom left (Joshimath) to the upper right (the pass).
+// the stops stay round), one stop per day, its height set by that day's altitude.
 
 const noSubscribe = () => () => {};
 const fmt = (m: number) => Math.round(m).toLocaleString("en-IN");
@@ -42,37 +46,34 @@ export default function ClimbHook() {
 
 function Climb() {
   const t = trek!;
-  // The walking days: leave Joshimath (day 1 ends there), camp at Khulara, top out at the pass.
-  const start = t.itinerary[0].altitude;
-  const camp = t.itinerary[1];
-  const summit = t.itinerary[2];
-  const lo = start;
-  const hi = t.maxAltitude;
+  // Every day of the real itinerary (treks.ts): title, altitude, hours, first line of the plan.
+  const days = t.itinerary;
+  const last = days.length - 1;
+  const summitIdx = days.reduce((m, d, i) => (d.altitude > days[m].altitude ? i : m), 0);
+  const lo = Math.min(...days.map((d) => d.altitude));
+  const hi = Math.max(...days.map((d) => d.altitude));
   const [box, setBox] = useState({ w: 1000, h: 600 });
   const narrow = box.w < 640;
   const X0 = box.w * (narrow ? 0.1 : 0.06);
-  const X1 = box.w * (narrow ? 0.9 : 0.86);
-  const Y_LOW = box.h * (narrow ? 0.7 : 0.8);
-  const Y_HIGH = box.h * (narrow ? 0.36 : 0.24);
+  const X1 = box.w * (narrow ? 0.9 : 0.9);
+  const Y_LOW = box.h * (narrow ? 0.74 : 0.82);
+  const Y_HIGH = box.h * (narrow ? 0.38 : 0.26);
   const yAt = (alt: number) => Y_LOW - ((alt - lo) / (hi - lo)) * (Y_LOW - Y_HIGH);
-  const pts = [
-    { x: X0, y: yAt(start) },
-    { x: X0 + (X1 - X0) * 0.48, y: yAt(camp.altitude) },
-    { x: X1, y: yAt(summit.altitude) },
-  ];
+  const pts = days.map((d, i) => ({ x: X0 + ((X1 - X0) * i) / last, y: yAt(d.altitude) }));
   const routeD = trail(pts, box.h / 600);
-  // Share of the route walked by camp, for the altitude counter and the caption switch.
-  const CAMP_AT = 0.5;
 
-  const stages = [
-    { kicker: `Day ${camp.day} · ${fmt(start)} m`, title: "Leave Joshimath on foot", body: "Through Garhwali villages, then oak and rhododendron forest." },
-    { kicker: `Day ${camp.day} · ${fmt(camp.altitude)} m`, title: "Camp at Khulara meadows", body: `${fmt(camp.altitude - start)} m above where you set out. Tents up, dinner hot.` },
-    { kicker: `Day ${summit.day} · ${fmt(summit.altitude)} m`, title: "Stand on Kuari Pass", body: "Nanda Devi, Dronagiri, Trishul and Kamet in one sweep." },
-  ];
+  const firstLine = (text: string) => (text.match(/^.*?[.!?](\s|$)/)?.[0] ?? text).trim();
+  const stages = days.map((d) => ({
+    kicker: `Day ${d.day} · ${fmt(d.altitude)} m${d.hours ? ` · ${d.hours} hrs` : ""}`,
+    title: d.title.replace(/\s*\(.*\)\s*$/, ""),
+    body: firstLine(d.description),
+  }));
 
   const reduce = useReducedMotion() ?? false;
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const animate = mounted && !reduce;
+  // Scroll-driven once hydrated, for everyone: with reduced motion the visitor still drives every
+  // change by scrolling; only the zoom and the cross-fades are dropped (see `reduce` below).
+  const animate = mounted;
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLElement>(null);
@@ -91,7 +92,7 @@ function Climb() {
   }, []);
 
   const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start start", "end end"] });
-  const drawn = useTransform(scrollYProgress, [0.06, 0.74], [0, 1], { clamp: true });
+  const drawn = useTransform(scrollYProgress, [0.04, 0.8], [0, 1], { clamp: true });
   const zoom = useTransform(scrollYProgress, [0, 1], [1.04, 1.22]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
@@ -103,24 +104,28 @@ function Climb() {
       tipRef.current.setAttribute("cx", String(p.x));
       tipRef.current.setAttribute("cy", String(p.y));
     }
-    const alt = d < CAMP_AT ? start + (camp.altitude - start) * (d / CAMP_AT) : camp.altitude + (summit.altitude - camp.altitude) * ((d - CAMP_AT) / (1 - CAMP_AT));
+    const seg = Math.min(last - 1, Math.floor(d * last));
+    const local = d * last - seg;
+    const alt = days[seg].altitude + (days[seg + 1].altitude - days[seg].altitude) * local;
     if (altRef.current) altRef.current.textContent = fmt(alt);
   };
   useMotionValueEvent(drawn, "change", (d) => {
     if (!animate) return;
     place(d);
-    setStage(d < 0.4 ? 0 : d < 0.9 ? 1 : 2);
+    // The nearest day to the walker: each day holds for an even share of the pin.
+    setStage(Math.round(d * last));
   });
-  useMotionValueEvent(scrollYProgress, "change", (p) => animate && setDone(p > 0.78));
+  useMotionValueEvent(scrollYProgress, "change", (p) => animate && setDone(p > 0.84));
   useLayoutEffect(() => {
-    place(animate ? drawn.get() : 1);
+    place(animate ? drawn.get() : summitIdx / last);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [animate, box.w, box.h]);
 
-  const shown = animate ? stage : 2;
+  // Before hydration (and so in the static HTML) the summit day shows.
+  const shown = animate ? stage : summitIdx;
 
   return (
-    <div ref={wrapRef} className={cn("relative", animate && "h-[200vh] sm:h-[260vh]")}>
+    <div ref={wrapRef} className={cn("relative", animate && "h-[300vh] sm:h-[360vh]")}>
       <section
         ref={boxRef}
         aria-labelledby="climb-heading"
@@ -130,7 +135,7 @@ function Climb() {
         )}
       >
         {/* Photos: cross-fade by stage under one slow zoom. */}
-        <motion.div className="absolute inset-0 -z-10" style={animate ? { scale: zoom } : undefined}>
+        <motion.div className="absolute inset-0 -z-10" style={animate && !reduce ? { scale: zoom } : undefined}>
           {PHOTOS.map((src, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -142,7 +147,7 @@ function Climb() {
               loading="lazy"
               decoding="async"
               className={cn(
-                "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out motion-reduce:transition-none",
+                "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out motion-reduce:duration-150",
                 i === shown ? "opacity-100" : "opacity-0"
               )}
             />
@@ -181,7 +186,7 @@ function Climb() {
             <div className="max-w-md">
               <p className="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-lime">The climb</p>
               <h2 id="climb-heading" className="mt-3 text-3xl leading-[1.05] text-white sm:text-5xl">
-                {t.days} days. {fmt(summit.altitude - start)} metres up.
+                {t.days} days. Up to {fmt(t.maxAltitude)} m.
               </h2>
               {/* Captions: all in the HTML, the active one shown. */}
               <div className="relative mt-5 min-h-[5.5rem]">
@@ -190,7 +195,7 @@ function Climb() {
                     key={s.title}
                     aria-hidden={i !== shown}
                     className={cn(
-                      "absolute inset-x-0 top-0 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none",
+                      "absolute inset-x-0 top-0 transition-[opacity,transform] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:duration-150",
                       i === shown ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"
                     )}
                   >
@@ -204,7 +209,7 @@ function Climb() {
 
             <div className="text-right">
               <p className="font-heading text-5xl leading-none tabular-nums text-white sm:text-7xl lg:text-8xl">
-                <span ref={altRef}>{fmt(animate ? start : summit.altitude)}</span>
+                <span ref={altRef}>{fmt(animate ? days[0].altitude : days[summitIdx].altitude)}</span>
                 <span className="ml-1 font-nav text-base text-white/70 sm:text-xl">m</span>
               </p>
               <p className="mt-2 font-nav text-xs font-medium uppercase tracking-[0.16em] text-white/60">Altitude</p>

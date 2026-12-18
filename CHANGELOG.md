@@ -17,7 +17,11 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
-- **18 Dec 2026 · "The climb": a scroll moment after the home hero** (branch `claude/project-thread-fov8kt`, PR 5, owner request; he wants to see it on the preview before it ships).
+- **18 Dec 2026 · Fix: "The climb" days and photos didn't change for some visitors** (branch `claude/project-thread-fov8kt`, PR 6, owner bug report).
+  - **Visitors:** the climb now steps through all 5 real itinerary days (Rishikesh → Joshimath, Khulara, Kuari Pass, the descent via Gorson Bugyal, the drive out), with that day's altitude, hours and first line of the plan, and one of our own photos per day. Each day holds for an even share of the scroll, and the pin is longer (3 screens on phones, 3.6 from tablet up), so a quick scroll no longer jumps from the first day to the last. With "reduce motion" switched on in the device settings (common on Windows), the climb used to show one static summit frame; now it still changes day by day as you scroll, with only the zoom and the fades dropped.
+  - **Checked:** in a production build (`next build`, static export served locally) at 1280 px with mouse-wheel scrolling, with and without reduced motion: captions, photos and the altitude counter change day by day. Recordings in `/mnt/project-files/design/climb/climb-fix-*.mp4`.
+
+- **18 Dec 2026 · "The climb": a scroll moment after the home hero** (PR #5, merged to `main` and live 18 Dec; owner request).
   - **Visitors:** right after the hero, the page pins one framed photo panel while you scroll: a glowing lime route draws from Joshimath to Kuari Pass, the altitude counts up the real itinerary (1,875 → 3,357 → 3,815 m), the caption follows the days (leave Joshimath, camp at Khulara, stand on the pass), three of our own Kuari Pass photos cross-fade under a slow zoom, and it ends on a card with the trek's days, top altitude and price and a lime "View dates" button. About two screens of scroll on phones, two and a half on larger screens. With "reduce motion" it shows the finished route, the summit photo and the card at once, with no pinning.
   - **Code:** new `ClimbHook.tsx` (framer-motion `useScroll`; the route is drawn in the panel's own pixel box so the line stays even; everything comes from the `kuari-pass` entry in `treks.ts`). Recordings in `/mnt/project-files/design/climb/`.
 
