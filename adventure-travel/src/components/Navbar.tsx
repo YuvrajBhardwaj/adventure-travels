@@ -14,7 +14,7 @@ import { ElevationLine } from "@/components/ElevationLine";
 import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
 
 const WHATSAPP = "https://wa.me/917817912062";
 
@@ -105,9 +105,9 @@ const MOBILE_NAV: (MobileLink & { sub?: MobileLink[] })[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-/** Phone-menu rows: light uppercase with open tracking, no boxes or chevrons. */
+/** Phone-menu rows: iOS grouped-list rows, sentence case, a press tint instead of hover boxes. */
 const MOBILE_ROW =
-  "flex min-h-11 w-full items-center gap-2 rounded-sm py-2.5 text-left text-[15px] font-light uppercase tracking-[0.08em] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500";
+  "flex min-h-12 w-full items-center gap-2 px-4 text-left text-[17px] font-medium tracking-[-0.01em] transition-colors duration-150 ease-out active:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime";
 
 /** Keyboard focus for rows inside the menus: inset, so the panels' overflow-hidden can't clip it. */
 const ROW_FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400";
@@ -124,6 +124,12 @@ const ChevronDown = ({ open }: { open: boolean }) => (
     aria-hidden
   >
     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+  </svg>
+);
+
+const ChevronRight = ({ className = "" }: { className?: string }) => (
+  <svg className={cn("h-4 w-4 text-white/35", className)} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
   </svg>
 );
 
@@ -253,7 +259,11 @@ export default function Navbar() {
         aria-label="Main"
         onPointerLeave={(e) => e.pointerType === "mouse" && closeSoon()}
         // On the home page it sits inside the framed hero, so it is inset a little further there.
-        className={cn("fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3", pathname === "/" && "md:px-6 md:pt-6")}
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 px-2 pt-2 transition-[padding] duration-300 ease-out motion-reduce:transition-none sm:px-3 sm:pt-3",
+          // Over the framed home hero it sits inside the frame; once scrolled it takes the site gutter.
+          pathname === "/" && !scrolled && "px-4 pt-4 sm:px-5 sm:pt-5 md:px-6 md:pt-6"
+        )}
       >
         <div
           className={`relative mx-auto max-w-7xl rounded-2xl transition-[background-color,border-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
@@ -582,155 +592,175 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu: a light panel that drops from the top. Logo and a thin close, a hairline,
-          plain uppercase links, then a navy band with popular treks and a WhatsApp button. */}
-      <SheetContent side="top" tone="light" title="Menu" hideTitle hideClose className="border-b-0 lg:hidden">
-        <div className="flex h-[72px] shrink-0 items-center justify-between px-5">
+      {/* Phone menu: an inset forest-glass card that pops out of the menu button, iOS-style.
+          Grouped rows in sentence case, lime for the current page and the main action. */}
+      <SheetContent
+        side="top"
+        tone="dark"
+        title="Menu"
+        hideTitle
+        hideClose
+        popFrom="top right"
+        className="glass-forest inset-x-2 top-2 w-auto max-h-[calc(100dvh-1rem)] rounded-[28px] pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden"
+      >
+        <div className="flex h-16 shrink-0 items-center justify-between pl-4 pr-3">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
             aria-label="Himalayan Arc Adventure home"
-            className="flex items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/badge.png" alt="" width={192} height={192} className="h-11 w-auto rounded-full ring-1 ring-slate-200" />
+            <img src="/brand/badge.png" alt="" width={192} height={192} className="h-10 w-auto rounded-full ring-1 ring-white/20" />
             <span className="flex flex-col leading-none">
-              <span className="whitespace-nowrap font-nav text-[15px] font-bold tracking-[-0.02em] text-navy">Himalayan Arc</span>
-              <span className="mt-1 whitespace-nowrap font-nav text-[9px] font-semibold uppercase tracking-[0.26em] text-emerald-600">Adventure</span>
+              <span className="whitespace-nowrap font-nav text-[15px] font-bold tracking-[-0.02em] text-white">Himalayan Arc</span>
+              <span className="mt-1 whitespace-nowrap font-nav text-[9px] font-semibold uppercase tracking-[0.26em] text-lime">Adventure</span>
             </span>
           </Link>
           <SheetClose
             aria-label="Close menu"
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-navy transition-colors duration-150 ease-out hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/15 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
           >
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.25} aria-hidden>
-              <path strokeLinecap="round" d="M5 5l14 14M19 5L5 19" />
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
+              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
             </svg>
           </SheetClose>
         </div>
-        <div className="mx-5 h-px shrink-0 bg-slate-300" aria-hidden />
 
         <motion.div
           initial="hidden"
           animate="show"
-          variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.035, delayChildren: reduce ? 0 : 0.08 } } }}
-          className="flex flex-col px-5 pb-3 pt-4"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.03, delayChildren: reduce ? 0 : 0.06 } } }}
+          className="flex flex-col gap-3 px-3 pb-1"
         >
-          {MOBILE_NAV.map((item) => {
-            const active = isActive(item.href);
-            const tone = active ? "font-normal text-emerald-700" : "text-navy hover:text-emerald-700";
-            if (!item.sub) {
-              return (
-                <MobileItem key={item.label} reduce={reduce}>
-                  <Link href={item.href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={cn(MOBILE_ROW, tone)}>
-                    {item.label}
+          <MobileItem reduce={reduce} className="overflow-hidden rounded-2xl bg-white/[0.07]">
+            <ul className="divide-y divide-white/10">
+              {MOBILE_NAV.map((item) => {
+                const active = isActive(item.href);
+                const tone = active ? "text-lime" : "text-white";
+                if (!item.sub) {
+                  return (
+                    <li key={item.label}>
+                      <Link href={item.href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={cn(MOBILE_ROW, tone)}>
+                        {item.label}
+                        <ChevronRight className="ml-auto" />
+                      </Link>
+                    </li>
+                  );
+                }
+                const open = mobileSub === item.label;
+                return (
+                  <li key={item.label}>
+                    <button type="button" onClick={() => setMobileSub(open ? null : item.label)} aria-expanded={open} className={cn(MOBILE_ROW, tone)}>
+                      {item.label}
+                      <span className="ml-auto text-white/50">
+                        <ChevronDown open={open} />
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {open && (
+                        <motion.div
+                          initial={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                          animate={reduce ? { opacity: 1 } : { opacity: 1, height: "auto" }}
+                          exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                          transition={reduce ? transition("base") : SPRING.sheet}
+                          className="overflow-hidden"
+                        >
+                          <ul className="pb-2 pl-4">
+                            {item.sub.map((s) => (
+                              <li key={s.label}>
+                                <Link
+                                  href={s.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className={cn("flex min-h-11 items-center gap-2 rounded-xl px-3 text-[15px] text-white/75 transition-colors duration-150 ease-out hover:text-white active:bg-white/10", ROW_FOCUS)}
+                                >
+                                  {s.label}
+                                  {s.count !== undefined && <span className="ml-auto pr-2 text-[13px] tabular-nums text-white/40">{s.count}</span>}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                );
+              })}
+            </ul>
+          </MobileItem>
+
+          <MobileItem reduce={reduce} className="overflow-hidden rounded-2xl bg-white/[0.07]">
+            {user ? (
+              <ul className="divide-y divide-white/10">
+                <li>
+                  <Link href="/dashboard" onClick={() => setMobileOpen(false)} className={cn(MOBILE_ROW, "gap-3 text-white")}>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-lime font-nav text-xs font-bold text-forest-deep">{initial}</span>
+                    My bookings
+                    <ChevronRight className="ml-auto" />
                   </Link>
-                </MobileItem>
-              );
-            }
-            const open = mobileSub === item.label;
-            return (
-              <MobileItem key={item.label} reduce={reduce}>
-                <button type="button" onClick={() => setMobileSub(open ? null : item.label)} aria-expanded={open} className={cn(MOBILE_ROW, tone)}>
-                  {item.label}
-                  <ChevronDown open={open} />
-                </button>
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div
-                      initial={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                      animate={reduce ? { opacity: 1 } : { opacity: 1, height: "auto" }}
-                      exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                      transition={transition("base")}
-                      className="overflow-hidden"
-                    >
-                      <ul className="mb-2 ml-0.5 border-l border-slate-200 pl-4">
-                        {item.sub.map((s) => (
-                          <li key={s.label}>
-                            <Link
-                              href={s.href}
-                              onClick={() => setMobileOpen(false)}
-                              className="flex min-h-10 items-center gap-2 rounded-sm text-[13px] font-light uppercase tracking-[0.07em] text-slate-600 transition-colors duration-150 ease-out hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                            >
-                              {s.label}
-                              {s.count !== undefined && <span className="font-nav text-[11px] tabular-nums text-slate-400">{s.count}</span>}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </MobileItem>
-            );
-          })}
+                </li>
+                {isAdmin && (
+                  <li>
+                    <Link href="/admin/bookings" onClick={() => setMobileOpen(false)} className={cn(MOBILE_ROW, "text-white")}>
+                      Admin
+                      <ChevronRight className="ml-auto" />
+                    </Link>
+                  </li>
+                )}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleLogout();
+                      setMobileOpen(false);
+                    }}
+                    className={cn(MOBILE_ROW, "text-white/60")}
+                  >
+                    Log out
+                  </button>
+                </li>
+              </ul>
+            ) : (
+              <div className="grid grid-cols-2 divide-x divide-white/10">
+                <Link href="/login" onClick={() => setMobileOpen(false)} className={cn(MOBILE_ROW, "justify-center text-white")}>
+                  Log in
+                </Link>
+                <Link href="/signup" onClick={() => setMobileOpen(false)} className={cn(MOBILE_ROW, "justify-center text-lime")}>
+                  Sign up
+                </Link>
+              </div>
+            )}
+          </MobileItem>
+
+          <MobileItem reduce={reduce}>
+            <p className="px-1 pb-2 font-nav text-xs font-medium text-white/55">Popular treks</p>
+            <ul className="flex flex-wrap gap-2">
+              {MENU_TREKS.map((t) => (
+                <li key={t.slug}>
+                  <Link
+                    href={`/treks/${t.slug}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-[13px] text-white/85 transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
+                  >
+                    {t.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </MobileItem>
+
+          <MobileItem reduce={reduce}>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime px-4 text-[15px] font-semibold text-forest-deep transition-[background-color,transform] duration-150 ease-out hover:bg-lime-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:active:scale-100"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Chat with us on WhatsApp
+            </a>
+          </MobileItem>
         </motion.div>
-
-        <div className="mx-5 h-px shrink-0 bg-slate-200" aria-hidden />
-        <div className="flex flex-wrap items-center gap-x-7 px-5 py-2">
-          {user ? (
-            <>
-              <Link href="/dashboard" onClick={() => setMobileOpen(false)} className={cn(MOBILE_ROW, "w-auto gap-2.5 text-[13px] text-navy hover:text-emerald-700")}>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 font-nav text-xs font-bold tracking-normal text-white">{initial}</span>
-                My bookings
-              </Link>
-              {isAdmin && (
-                <Link href="/admin/bookings" onClick={() => setMobileOpen(false)} className={cn(MOBILE_ROW, "w-auto text-[13px] text-navy hover:text-emerald-700")}>
-                  Admin
-                </Link>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  void handleLogout();
-                  setMobileOpen(false);
-                }}
-                className={cn(MOBILE_ROW, "w-auto text-[13px] text-slate-500 hover:text-navy")}
-              >
-                Log out
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" onClick={() => setMobileOpen(false)} className={cn(MOBILE_ROW, "w-auto text-[13px] text-navy hover:text-emerald-700")}>
-                Log in
-              </Link>
-              <Link
-                href="/signup"
-                onClick={() => setMobileOpen(false)}
-                className={cn(MOBILE_ROW, "w-auto text-[13px] font-normal text-emerald-700 underline decoration-emerald-500/40 underline-offset-[6px] hover:decoration-emerald-600")}
-              >
-                Sign up
-              </Link>
-            </>
-          )}
-        </div>
-
-        <div className="relative mt-2 shrink-0 bg-navy-deep px-5 pb-6 pt-6 text-white">
-          <p className="font-nav text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">Popular treks</p>
-          <ul className="mt-2 pr-20">
-            {MENU_TREKS.map((t) => (
-              <li key={t.slug}>
-                <Link
-                  href={`/treks/${t.slug}`}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-10 items-center rounded-sm text-[13px] font-light uppercase tracking-[0.08em] text-white/80 transition-colors duration-150 ease-out hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-                >
-                  {t.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat with us on WhatsApp"
-            className="absolute right-5 top-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white transition-[transform,background-color] duration-150 ease-out hover:bg-emerald-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep motion-reduce:active:scale-100"
-          >
-            <WhatsAppIcon className="h-8 w-8" />
-          </a>
-        </div>
       </SheetContent>
     </Sheet>
   );

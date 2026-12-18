@@ -155,7 +155,7 @@ export default function JourneyStory() {
     document.getElementById(`journey-ch-${i}`)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 
   return (
-    <section ref={sectionRef} aria-labelledby="journey-h" className="relative bg-navy-deep text-white">
+    <section ref={sectionRef} aria-labelledby="journey-h" className="frame relative bg-navy-deep text-white">
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 md:pt-28 lg:px-8">
         <h2 id="journey-h" className="max-w-3xl font-heading text-4xl font-medium leading-[1.04] tracking-[-0.025em] sm:text-5xl lg:text-6xl">
           Walk the Kuari Pass in {trek.days} days

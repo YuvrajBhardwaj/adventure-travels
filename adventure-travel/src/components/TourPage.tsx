@@ -158,7 +158,7 @@ export function TourPage({
 
       {/* Full-bleed slideshow of the tour's photos under the fixed navbar. A dark scrim (heavier on the
           left, where the copy sits) keeps the white text readable on bright snow and dark forest alike. */}
-      <header className="bg-navy text-white">
+      <header className="frame mt-2 sm:mt-3 bg-navy text-white">
         <WallpaperCarousel
           slides={heroSlides}
           label={`Photos from the ${name} tour`}

@@ -51,7 +51,7 @@ export default function CoursesPageClient() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero — full-bleed media, one big line, bottom-left. Copy is visible from the first paint. */}
-      <section ref={heroRef} className="relative flex min-h-[88vh] items-end overflow-hidden bg-navy-hero">
+      <section ref={heroRef} className="frame mt-2 sm:mt-3 relative flex min-h-[88vh] items-end overflow-hidden bg-navy-hero">
         {/* Media layer (parallax zoom on scroll) */}
         <motion.div style={reduceMotion ? undefined : { scale: mediaScale }} className="absolute inset-0 will-change-transform">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -252,7 +252,7 @@ export default function CoursesPageClient() {
       </section>
 
       {/* CTA — navy band, left aligned */}
-      <section className="bg-navy py-section-sm">
+      <section className="frame bg-navy py-section-sm">
         <FadeUp className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="mb-4 font-heading text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">

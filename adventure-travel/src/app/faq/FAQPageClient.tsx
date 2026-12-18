@@ -712,7 +712,7 @@ export default function FAQPage() {
       <HowItWorks />
 
       {/* ─── Final CTA Section ─── */}
-      <section className="bg-navy py-section-sm px-4 sm:px-6 lg:px-8">
+      <section className="frame bg-navy py-section-sm px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <FadeUp className="max-w-2xl">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-white mb-4">

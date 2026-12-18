@@ -103,7 +103,7 @@ export default function ActivitiesPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-background">
       {/* Header — split: words on the left, one tall photo on the right */}
-      <section className="bg-navy-hero text-white">
+      <section className="frame mt-2 sm:mt-3 bg-navy-hero text-white">
         <div className={cn(CONTAINER, "grid items-end gap-10 pb-12 pt-28 sm:pt-32 lg:grid-cols-12 lg:gap-14 lg:pb-20 lg:pt-36")}>
           <div className="lg:col-span-6">
             <p className="mb-5 text-sm text-white/70">From our Joshimath base</p>
@@ -273,7 +273,7 @@ export default function ActivitiesPage() {
       </section>
 
       {/* Restricted Border Treasures - ILP Section */}
-      <section className="bg-navy-deep py-section-sm">
+      <section className="frame bg-navy-deep py-section-sm">
         <div className={CONTAINER}>
           <FadeUp className="mb-10 max-w-2xl sm:mb-14">
             <p className="mb-4 flex items-center gap-2 text-sm text-amber-300">
@@ -367,7 +367,7 @@ export default function ActivitiesPage() {
       <ActivityRequestForm />
 
       {/* CTA Section */}
-      <section className="bg-navy py-section-sm">
+      <section className="frame bg-navy py-section-sm">
         <div className={CONTAINER}>
           <FadeUp className="max-w-2xl">
             <h2 className={cn(H2, "mb-5 text-white")}>Plan Your Trip With Us</h2>
