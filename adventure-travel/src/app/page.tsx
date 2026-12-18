@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import ClimbHook from "@/components/ClimbHook";
 import AscentHero from "@/components/AscentHero";
 import TheRange from "@/components/TheRange";
 import FindYourTrek from "@/components/FindYourTrek";
@@ -35,6 +36,7 @@ export default function Home() {
       <main className="relative overflow-x-clip">
         <AscentHero />
         <div className="relative z-10">
+          <ClimbHook />
           <WelcomeChooser />
           <FindYourTrek />
           <SnowSchool />
