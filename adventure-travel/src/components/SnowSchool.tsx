@@ -50,7 +50,7 @@ export default function SnowSchool() {
           {/* Featured course: its dates and duration are the headline */}
           <Link
             href={`/courses/${featured.slug}`}
-            className="group block rounded-3xl bg-card p-5 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)] ring-1 ring-foreground/[0.07] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:p-7 lg:col-span-8 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0"
+            className="group block rounded-3xl bg-card p-5 shadow-[0_18px_40px_-24px_rgba(7,28,21,0.35)] ring-1 ring-foreground/[0.07] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:p-7 lg:col-span-8 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0"
           >
             <p className="font-nav text-xs font-semibold uppercase tracking-[0.14em] text-sky-700">
               <span className="lg:hidden">Featured · </span>

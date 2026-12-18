@@ -4,6 +4,12 @@ What's left, most urgent first. Tick items off here and record the change in [CH
 **You** = the business owner (accounts, dashboards, decisions). **Dev** = code work Claude or a developer can do.
 Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the code and the list was rewritten: finished items were removed, duplicates merged and the rest ordered by priority. Finished work is recorded in the CHANGELOG.
 
+## 0. Redesign ("Alpine Liquid Glass", Dec 2026)
+- [x] ~~**Dev PR 1:** palette, glass materials, two fonts, floating glass navbar, framed hero with adventure finder, fewer home sections.~~ (18 Dec, branch `claude/project-thread-fov8kt`.)
+- [ ] **You:** review PR 1 on its Vercel preview and merge when happy (merging puts it live).
+- [ ] **Dev PR 2:** trek list filters with a phone filter sheet; trek page sticky booking summary; Snow School glacier variant (Winter/Summer switch, facts strip from our data only); a phone glass action dock replacing the floating WhatsApp and search buttons.
+- [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
+
 ## 1. Before real customers can pay (You)
 - [ ] **You: privacy decisions from the 24 Nov audit** (Claude can build each once you choose):
   - **Minors:** sign-up and booking don't ask age. Under India's DPDP Act, a child's (under 18) data needs a parent's verifiable consent. Options: an "I am 18 or older" tick at sign-up and a note that minors book through a parent, or ask age per traveller.

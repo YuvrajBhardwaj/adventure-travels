@@ -96,10 +96,10 @@ export default function DestinationsPage() {
           <p className="mb-4 text-sm text-white/80">Explore Our Treks</p>
           <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
-              <h1 className="font-heading text-6xl font-semibold leading-[0.98] tracking-[-0.03em] text-white sm:text-7xl lg:text-8xl [text-shadow:0_2px_30px_rgba(2,6,23,0.55)]">
+              <h1 className="font-heading text-6xl font-semibold leading-[0.98] tracking-[-0.03em] text-white sm:text-7xl lg:text-8xl [text-shadow:0_2px_30px_rgba(4,16,12,0.55)]">
                 Destinations
               </h1>
-              <p className="mt-6 max-w-xl text-lg text-white/85 [text-shadow:0_1px_12px_rgba(2,6,23,0.7)]">
+              <p className="mt-6 max-w-xl text-lg text-white/85 [text-shadow:0_1px_12px_rgba(4,16,12,0.7)]">
                 Himalayan peaks in Uttarakhand and valleys in Himachal Pradesh, and the trekking routes we run in each region.
               </p>
             </div>

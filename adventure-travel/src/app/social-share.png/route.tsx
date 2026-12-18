@@ -18,7 +18,7 @@ export async function GET() {
         alignItems: "center",
         padding: "56px 72px",
         color: "white",
-        background: "linear-gradient(120deg, #0F172A 0%, #13263B 58%, #064E4B 100%)",
+        background: "linear-gradient(120deg, #0E2B21 0%, #12382A 58%, #28644C 100%)",
         fontFamily: "Arial, sans-serif",
       }}
     >

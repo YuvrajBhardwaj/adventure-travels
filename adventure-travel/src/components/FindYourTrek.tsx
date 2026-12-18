@@ -71,7 +71,7 @@ export default function FindYourTrek() {
             <RailItem key={l.difficulty}>
               <Link
                 href={`/treks?difficulty=${encodeURIComponent(l.difficulty)}`}
-                className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.6)] transition-transform duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:active:scale-100"
+                className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-[0_18px_40px_-22px_rgba(7,28,21,0.6)] transition-transform duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:active:scale-100"
               >
                 {l.photos.length > 0 && <CardSlideshow images={l.photos} alt="" className="z-0" />}
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/55 to-navy-deep/5" />

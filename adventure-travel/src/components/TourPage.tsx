@@ -163,7 +163,7 @@ export function TourPage({
           slides={heroSlides}
           label={`Photos from the ${name} tour`}
           className="min-h-[88vh]"
-          scrimClassName="bg-[linear-gradient(to_right,rgba(2,6,23,0.85)_0%,rgba(2,6,23,0.6)_45%,rgba(2,6,23,0.25)_100%),linear-gradient(to_top,rgba(2,6,23,0.7),transparent_45%)]"
+          scrimClassName="bg-[linear-gradient(to_right,rgba(4,16,12,0.85)_0%,rgba(4,16,12,0.6)_45%,rgba(4,16,12,0.25)_100%),linear-gradient(to_top,rgba(4,16,12,0.7),transparent_45%)]"
           fallback={<NoPhoto profile={profile} className="absolute inset-0 h-full w-full opacity-40" />}
         >
           <div className="mx-auto flex min-h-[88vh] max-w-7xl items-end px-4 pb-24 pt-28 sm:px-6 lg:px-8 lg:pb-28 lg:pt-36">
@@ -178,13 +178,13 @@ export function TourPage({
             <p className="font-nav text-sm uppercase tracking-[0.14em] text-white/75">
               {length} · {route.join(" – ")}
             </p>
-            <h1 className="mt-3 font-heading text-5xl [text-shadow:0_2px_30px_rgba(2,6,23,0.6)] font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl xl:text-7xl">{name}</h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg [text-shadow:0_1px_12px_rgba(2,6,23,0.7)]">{intro}</p>
+            <h1 className="mt-3 font-heading text-5xl [text-shadow:0_2px_30px_rgba(4,16,12,0.6)] font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl xl:text-7xl">{name}</h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg [text-shadow:0_1px_12px_rgba(4,16,12,0.7)]">{intro}</p>
             <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-4">
               {heroPrices.map((p) => (
                 <p key={p.label}>
                   <span className="block text-sm text-white/75">{p.label}</span>
-                  <span className={`font-heading text-4xl font-medium tabular-nums ${p.accent ? "text-emerald-300 [text-shadow:0_1px_12px_rgba(2,6,23,0.7)]" : ""}`}><Price inr={p.inr} /></span>
+                  <span className={`font-heading text-4xl font-medium tabular-nums ${p.accent ? "text-emerald-300 [text-shadow:0_1px_12px_rgba(4,16,12,0.7)]" : ""}`}><Price inr={p.inr} /></span>
                   {p.note && <span className="ml-2 text-sm text-white/75">{p.note}</span>}
                 </p>
               ))}

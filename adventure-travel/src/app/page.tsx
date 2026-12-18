@@ -6,14 +6,10 @@ import TheRange from "@/components/TheRange";
 import FindYourTrek from "@/components/FindYourTrek";
 import JourneyStory from "@/components/JourneyStory";
 import WhyTrekWithUs from "@/components/WhyTrekWithUs";
-import HowItWorks from "@/components/HowItWorks";
 import SnowSchool from "@/components/SnowSchool";
-import SkillsAcademy from "@/components/SkillsAcademy";
-import CampingSection from "@/components/CampingSection";
 import VideoShowcase from "@/components/VideoShowcase";
 import StoriesTestimonials from "@/components/StoriesTestimonials";
 import CallToActionV2 from "@/components/CallToActionV2";
-import UnlockRestrictedUttarakhand from "@/components/UnlockRestrictedUttarakhand";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileSearchButton from "@/components/MobileSearchButton";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
@@ -31,6 +27,8 @@ const FAQV2 = dynamic(() => import("@/components/FAQV2"), {
   ),
 });
 
+// Home page order (Dec 2026 redesign): fewer, calmer sections. Skills Academy and camping
+// live on /activities, restricted-area treks on /treks, and "how it works" on /faq.
 export default function Home() {
   return (
     <SmoothScrollProvider>
@@ -41,16 +39,10 @@ export default function Home() {
           <FindYourTrek />
           <JourneyStory />
           <SnowSchool />
-          <section aria-label="Skills Academy" className="bg-background py-section-sm">
-            <SkillsAcademy />
-          </section>
           <TheRange />
           <WhyTrekWithUs />
-          <CampingSection />
           <StoriesTestimonials />
           <VideoShowcase />
-          <UnlockRestrictedUttarakhand />
-          <HowItWorks />
           <FAQV2 />
           <CallToActionV2 />
         </div>

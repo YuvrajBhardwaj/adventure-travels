@@ -8,31 +8,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: #F8FAFC;
-  --color-foreground: #0F172A;
-  --color-primary: #10B981;
+  /* Alpine palette (Dec 2026 redesign, "Alpine Liquid Glass"): forest green is the brand,
+     alpine lime is for the main action on a screen, snow white for reading. */
+  --color-background: #F5F7F3; /* snow white */
+  --color-foreground: #101A16; /* pine black */
+  --color-primary: #10B981; /* emerald: supporting accent (icons, small highlights) */
   --color-accent: #F59E0B;
   --color-secondary: #0EA5E9;
-  --color-cta: #F97316;
+  --color-cta: #CBE88B; /* = lime */
   --color-card: #FFFFFF;
-  --color-muted: #64748B;
-  --color-surface: #F1F5F9;
+  --color-muted: #5B6862;
+  --color-surface: #ECF0EA;
 
-  /* Navy chrome (navbar, footer, dark account pages, dark heroes). Named so no
-     component hard-codes the hex. */
-  --color-navy: #0F172A;
-  --color-navy-deep: #0B1222;
-  --color-navy-hero: #0B1D33;
+  --color-forest: #12382A;
+  --color-forest-deep: #071C15; /* deep alpine */
+  --color-moss: #28644C; /* emerald moss */
+  --color-sage: #B4C8BA; /* sage mist */
+  --color-snow: #F5F7F3;
+  --color-glacier: #D8EFE5; /* glacier mint */
+  --color-pine: #101A16;
+  --color-lime: #CBE88B; /* alpine lime: dark text on it, never white */
+  --color-lime-strong: #B6D96A; /* lime hover */
+  --color-stone: #87938C;
+
+  /* Dark site chrome (navbar, footer, dark sections, checkout/admin/account shells).
+     Kept under the old "navy" names so every component follows the palette; they are
+     forest tones now. */
+  --color-navy: #0E2B21;
+  --color-navy-deep: #071C15;
+  --color-navy-hero: #12382A;
+
+  /* Tailwind's slate greys, re-tinted toward the palette's green-grey, so the many
+     slate-* classes match the forest chrome instead of reading blue. 500 and darker
+     pass 4.5:1 on white and on snow white. */
+  --color-slate-50: #F5F7F3;
+  --color-slate-100: #ECF0EA;
+  --color-slate-200: #DCE3DC;
+  --color-slate-300: #C2CCC4;
+  --color-slate-400: #94A199;
+  --color-slate-500: #63706A;
+  --color-slate-600: #4E5B55;
+  --color-slate-700: #3A4640;
+  --color-slate-800: #25302B;
+  --color-slate-900: #16201C;
+  --color-slate-950: #0B1410;
 
   /* Motion easing (src/lib/motion.ts mirrors these): `ease-out` for anything
      entering or moving into place, `ease-in-out` for leaving and cross-fades. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
+  /* Two families: Fraunces for headings, Inter for everything else (Space Grotesk was
+     dropped in the redesign; `font-nav` now means Inter at UI weights). */
   --font-heading: "Fraunces", Georgia, serif;
   --font-body: "Inter", sans-serif;
   --font-display: "Fraunces", serif;
-  --font-nav: "Space Grotesk", sans-serif;
+  --font-nav: "Inter", sans-serif;
 }
 
 html {
@@ -65,297 +96,68 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.015em;
 }
 
-/* ========== ANIMATIONS ========== */
+/* ========== ALPINE LIQUID GLASS ==========
+   Three materials, for controls that float over photos: never for cards, sections or
+   blocks of text. A translucent tint, a blur, a brighter top edge and a soft inner light.
+   Without backdrop-filter they fall back to a near-solid tint, so text stays readable.
+   Never animate the blur itself; move or fade the element instead. */
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+.glass-clear,
+.glass-forest,
+.glass-glacier {
+  border: 1px solid var(--glass-edge);
+  border-top-color: var(--glass-edge-top);
+  background: var(--glass-solid);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 30px -12px rgb(7 28 21 / 0.45);
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px) translateX(0px); }
-  33% { transform: translateY(-15px) translateX(10px); }
-  66% { transform: translateY(-5px) translateX(-10px); }
+/* Over photos: nearly clear, for the navbar at the top of the hero. */
+.glass-clear {
+  --glass-tint: rgb(7 28 21 / 0.28);
+  --glass-solid: rgb(7 28 21 / 0.82);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --glass-edge-top: rgb(255 255 255 / 0.34);
+  color: #fff;
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+/* Forest tint: the finder, segmented controls, menus, the scrolled navbar. */
+.glass-forest {
+  --glass-tint: rgb(18 56 42 / 0.82);
+  --glass-solid: rgb(18 56 42 / 0.96);
+  --glass-edge: rgb(203 232 139 / 0.18);
+  --glass-edge-top: rgb(255 255 255 / 0.32);
+  color: #fff;
 }
 
-@keyframes snowfall {
-  0% { transform: translateY(-10vh) translateX(0); opacity: 1; }
-  50% { opacity: 0.8; }
-  100% { transform: translateY(110vh) translateX(20px); opacity: 0; }
+/* Glacier: light and cool, for Snow School controls. Dark text. */
+.glass-glacier {
+  --glass-tint: rgb(216 239 229 / 0.62);
+  --glass-solid: rgb(216 239 229 / 0.96);
+  --glass-edge: rgb(255 255 255 / 0.55);
+  --glass-edge-top: rgb(255 255 255 / 0.9);
+  color: var(--color-pine);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 10px 30px -14px rgb(7 28 21 / 0.3);
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
-  50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.4); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-clear,
+  .glass-forest,
+  .glass-glacier {
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
 }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes blob {
-  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-  50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
-  75% { border-radius: 60% 30% 60% 40% / 60% 40% 30% 60%; }
-}
-
-@keyframes particle-float {
-  0%, 100% { transform: translateY(0) translate3d(0,0,0); opacity: 0; }
-  10% { opacity: 0.6; }
-  90% { opacity: 0.6; }
-  50% { transform: translateY(-100px) translate3d(0,0,0); opacity: 0.3; }
-}
-
-@keyframes scroll-dot {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(10px); opacity: 0.2; }
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.3); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.2); }
-}
-
-@keyframes ripple {
-  0% { transform: scale(0); opacity: 0.6; }
-  100% { transform: scale(4); opacity: 0; }
-}
-
-@keyframes slide-up-in {
-  0% { transform: translateY(20px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes fade-in-scale {
-  0% { transform: scale(0.95); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes rotate-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes bounce-subtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes cloud-drift {
-  0% { transform: translateX(-10%); }
-  50% { transform: translateX(10%); }
-  100% { transform: translateX(-10%); }
-}
-
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.8; }
-}
-
-@keyframes card-lift {
-  0% { transform: translateY(0) scale(1); }
-  100% { transform: translateY(-12px) scale(1.02); }
-}
-
-/* ========== UTILITY ANIMATIONS ========== */
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: float-slow 8s ease-in-out infinite;
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 4s ease infinite;
-}
-
-.animate-blob {
-  animation: blob 8s ease-in-out infinite;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 30s linear infinite;
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-.animate-heartbeat {
-  animation: heartbeat 0.6s ease-in-out;
-}
-
-.animate-ripple {
-  animation: ripple 0.6s ease-out;
-}
-
-.animate-cloud-drift {
-  animation: cloud-drift 20s ease-in-out infinite;
-}
-
-.animate-glow-pulse {
-  animation: glow-pulse 3s ease-in-out infinite;
-}
-
-/* ========== GLASS EFFECTS ========== */
-
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-}
-
-.glass-panel {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-}
-
-.glass-accent {
-  background: rgba(16, 185, 129, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-}
-
-/* ========== BACKGROUND GRADIENTS ========== */
-
-.bg-gradient-hero {
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
-}
-
-.bg-gradient-accent {
-  background: linear-gradient(135deg, #10B981, #059669);
-}
-
-.bg-gradient-warm {
-  background: linear-gradient(135deg, #F97316, #F59E0B);
-}
-
-.bg-gradient-snow {
-  background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 30%, #7DD3FC 60%, #38BDF8 100%);
-}
-
-.bg-gradient-ocean {
-  background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 50%, #BAE6FD 100%);
-}
-
-.bg-gradient-mesh {
-  background:
-    radial-gradient(at 20% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
-    radial-gradient(at 80% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
-}
-
-/* ========== SNOWFLAKES ========== */
-
-.snowflake {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: white;
-  border-radius: 50%;
-  opacity: 0;
-  animation: snowfall linear infinite;
-  pointer-events: none;
-}
-
-/* ========== CARD HOVER EFFECTS ========== */
-
-.trek-card-hover {
-  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.trek-card-hover:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-}
-
-.trek-card-hover:hover .trek-card-img {
-  transform: scale(1.08);
-}
-
-.trek-card-img {
-  transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.trek-card-hover:hover .trek-card-arrow {
-  transform: translateX(4px);
-}
-
-.trek-card-arrow {
-  transition: transform 0.3s ease;
-}
-
-/* ========== PREMIUM CARD HOVER ========== */
-
-.card-premium {
-  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.card-premium:hover {
-  transform: translateY(-12px) scale(1.02);
-  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.2);
-}
-
-.card-premium:hover .card-img-zoom {
-  transform: scale(1.1);
-}
-
-.card-img-zoom {
-  transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+/* Someone who asked the OS for less transparency gets the solid fallback. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-clear,
+  .glass-forest,
+  .glass-glacier {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* ========== SCROLLBAR ========== */
@@ -422,70 +224,12 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.01em;
 }
 
-.text-section {
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  line-height: 1.3;
-}
-
-/* ========== RING & FOCUS STATES ========== */
-
-.focus-ring {
-  outline: none;
-}
-
-.focus-ring:focus-visible {
-  outline: 2px solid #10B981;
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
 /* ========== LAYER UTILITIES ========== */
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
-}
-
-/* ========== HERO ANIMATIONS ========== */
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.8s ease-out forwards;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out 0.3s forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-up-delay {
-  animation: fade-in-up 0.8s ease-out 0.5s forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-up-delay-2 {
-  animation: fade-in-up 0.8s ease-out 0.7s forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-up-delay-3 {
-  animation: fade-in-up 0.8s ease-out 0.9s forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-delay {
-  animation: fade-in 0.8s ease-out 1.5s forwards;
-  opacity: 0;
 }
 
 /* ========== ACCESSIBILITY: REDUCED MOTION ========== */
@@ -587,43 +331,6 @@ img, video {
   -webkit-touch-callout: none;
 }
 
-/* ========== SHINE SWEEP (buttons / cards) ========== */
-/* Add `.shine` to a relatively-positioned element; a light streak sweeps on hover.
-   Keep the button's own label in a higher stacking layer (e.g. `relative z-10`). */
-
-.shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.shine::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  z-index: 1;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
-  pointer-events: none;
-}
-
-.shine:hover::before {
-  left: 140%;
-}
-
-/* ========== HOVER GLOW ========== */
-
-.hover-glow {
-  transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.hover-glow:hover {
-  box-shadow: 0 20px 60px -15px rgba(16, 185, 129, 0.35);
-}
-
 /* ─── Dropdowns: one look for every <select> on the site ───
    The open option list is normally drawn by the OS (blue highlight). Browsers with customizable
    <select> (Chrome/Edge 135+) let us style it: rounded panel, green hover, solid green for the
@@ -649,11 +356,11 @@ img, video {
     margin-block: 0.25rem;
     max-height: min(20rem, 60vh);
     padding: 0.375rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce3dc;
     border-radius: 0.75rem;
     background: #fff;
-    color: #0f172a;
-    box-shadow: 0 16px 40px -12px rgb(15 23 42 / 0.3);
+    color: #101a16;
+    box-shadow: 0 16px 40px -12px rgb(7 28 21 / 0.3);
   }
   select option {
     min-height: 2.5rem;
@@ -668,23 +375,23 @@ img, video {
   }
   select option:hover,
   select option:focus-visible {
-    background: rgb(16 185 129 / 0.12);
-    color: #065f46;
+    background: rgb(40 100 76 / 0.12);
+    color: #12382a;
     outline: none;
   }
   select option:checked {
-    background: #047857;
+    background: #12382a;
     color: #fff;
     font-weight: 600;
   }
   select option:disabled {
-    color: #94a3b8;
+    color: #94a199;
     cursor: default;
   }
   /* Dark scopes (checkout, admin, account pages, the navy navbar). */
   .dark select::picker(select) {
     border-color: rgb(255 255 255 / 0.15);
-    background: var(--color-navy-deep, #0b1222);
+    background: var(--color-navy-deep, #071c15);
     color: #fff;
   }
   .dark select option:hover,

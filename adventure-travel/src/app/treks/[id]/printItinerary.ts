@@ -50,7 +50,7 @@ export function printItinerary(trek: Trek): boolean {
 <style>
   @page { margin: 16mm 14mm; }
   * { box-sizing: border-box; }
-  body { font: 13px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 24px auto; max-width: 760px; padding: 0 16px; }
+  body { font: 13px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0E2B21; margin: 24px auto; max-width: 760px; padding: 0 16px; }
   header { border-bottom: 3px solid #10b981; padding-bottom: 12px; margin-bottom: 16px; }
   .brand { color: #059669; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
   h1 { font-size: 26px; margin: 4px 0 8px; }

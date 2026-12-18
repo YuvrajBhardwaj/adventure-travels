@@ -3,20 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Spinner } from "./spinner";
 
-// shadcn/ui-style Button, wired to this site's emerald palette (no Radix dependency).
+// shadcn/ui-style Button, wired to the site's forest palette (no Radix dependency).
+// `default` is emerald moss for ordinary actions (it reads on snow-white and on the dark forest chrome); `lime` is the one main action on a screen
+// (hero, navbar "Book a trek", finder), and always carries dark text.
 // Links that look like buttons use buttonVariants(...) on the <a>/<Link>.
 const baseButtonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       variant: {
         default:
-          "bg-emerald-700 text-white shadow-sm shadow-emerald-900/20 hover:bg-emerald-800 hover:shadow-md hover:shadow-emerald-900/20",
+          "bg-moss text-white shadow-sm shadow-forest-deep/20 hover:bg-emerald-800 hover:shadow-md hover:shadow-forest-deep/20",
+        lime: "bg-lime text-forest-deep shadow-sm shadow-forest-deep/20 hover:bg-lime-strong",
         outline:
           "border border-slate-500 bg-transparent text-slate-800 hover:bg-slate-100 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10",
         ghost: "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10",
         destructive: "bg-red-600 text-white shadow-sm shadow-red-900/20 hover:bg-red-700",
-        link: "text-emerald-700 underline-offset-4 hover:underline active:scale-100 dark:text-emerald-400",
+        link: "text-moss underline-offset-4 hover:underline active:scale-100 dark:text-emerald-400",
       },
       size: {
         default: "h-11 px-5",

@@ -53,7 +53,7 @@ node scripts/setup-backend.mjs [--dry-run]   # Supabase migrations + auth config
 Next.js 16 App Router with **`output: "export"`** (fully static: no runtime server, no `headers()` or middleware, `images.unoptimized`) · React 19 · TypeScript (strict) · Tailwind CSS v4 · framer-motion (+ gsap) · Supabase (Auth + Postgres) · Vercel Node functions + Cron · Razorpay · nodemailer.
 
 - **Tailwind:** v4 has no `tailwind.config`. The theme is the `@theme inline { … }` block in `src/app/globals.css`.
-- **Fonts:** headings use Fraunces (variable serif, theme token plus an `h1–h6` base style); Space Grotesk for nav and small data labels; Inter for body text.
+- **Fonts:** two families. Headings use Fraunces (variable serif, theme token plus an `h1–h6` base style); Inter for everything else. `font-nav` is kept as a class name but now means Inter (Space Grotesk was dropped in the Dec 2026 redesign).
 - **Path alias:** `@/*` → `src/*`.
 
 ## Architecture
@@ -106,13 +106,15 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 - **Missing photos:** treks without a photo render `NoPhoto`; don't add stock photos to new treks. Some older treks still use Unsplash covers.
 
 ### Design system
-`globals.css` defines the visual language; prefer its tokens and utilities to ad-hoc values:
-- **Colour tokens:** `primary` `#10B981` (emerald), `accent` `#F59E0B`, `secondary` `#0EA5E9`, `cta` `#F97316`, plus `background`, `foreground`, `card`, `muted` and `surface`.
-- **Utilities:** `glass*`, `bg-gradient-*`, `py-section*`, `text-display-*`, and many `animate-*` keyframes. No gradient text (the old `text-gradient*` utilities were removed).
-- **Type:** headings use Fraunces (soft serif, variable) via `font-heading` and the h1–h6 base rule; Space Grotesk (`font-nav`) is for nav and small data labels, Inter for body. `ElevationLine` (`src/components/ElevationLine.tsx`) draws a trek's `elevationProfile` as the site's signature graphic.
-- **Dark site chrome:** the `navy` / `navy-deep` / `navy-hero` tokens (`#0F172A` / `#0B1222` / `#0B1D33`). No hex colours or `cyan-*` in class names.
+`globals.css` defines the visual language ("Alpine Liquid Glass", Dec 2026; brief in `specs/004-alpine-liquid-glass/brief.md`); prefer its tokens and utilities to ad-hoc values:
+- **Colour tokens:** forest palette: `forest` `#12382A` (the brand), `forest-deep` `#071C15`, `moss` `#28644C`, `sage`, `glacier` `#D8EFE5`, `pine` `#101A16`, `stone`, and `lime` `#CBE88B` (alias `cta`) for the one main action on a screen, always with dark text. `background` is snow white `#F5F7F3`, `foreground` pine. `primary` `#10B981` (emerald) stays as a supporting accent; `accent` `#F59E0B`, `secondary` `#0EA5E9`.
+- **Greys:** Tailwind's `slate-*` scale is overridden in `@theme` with green-tinted greys, so existing `slate-*` classes match the palette; 500 and darker pass 4.5:1 on white and snow white.
+- **Glass:** `glass-clear` (navbar over the home hero photo), `glass-forest` (finder, segmented controls, scrolled navbar), `glass-glacier` (Snow School controls). Only for controls floating over photos, never for cards, sections or text blocks; they fall back to a near-solid tint without `backdrop-filter` or under `prefers-reduced-transparency`. Don't animate the blur.
+- **Utilities:** `py-section*`, `text-display-*`. The old decorative keyframes (`animate-float`, `blob`, glows, shine sweeps, `bg-gradient-*`, `card-premium`) were unused and removed; don't bring them back. No gradient text.
+- **Type:** headings use Fraunces (soft serif, variable) via `font-heading` and the h1–h6 base rule; Inter for body, nav and data labels (`font-nav`). `ElevationLine` (`src/components/ElevationLine.tsx`) draws a trek's `elevationProfile` as the site's signature graphic.
+- **Dark site chrome:** the `navy` / `navy-deep` / `navy-hero` tokens, which are forest tones now (`#0E2B21` / `#071C15` / `#12382A`); the names stayed so every component followed the palette. No hex colours or `cyan-*` in class names.
 - **Dark mode** is fixed, with no toggle: `ThemeScope` (checkout and admin, navy page shell) and `DarkScope` (account pages) force `.dark` on their subtree. Elsewhere `dark:` variants are inert.
-- **UI kit** in `src/components/ui/` (shadcn-style, cva + `cn()`): `button` (variants `default|outline|ghost|destructive|link`, `loading`; use `buttonVariants` for links styled as buttons), `input`, `textarea`, `label`, `select` (native), `checkbox`, `card`, `badge`, `skeleton`, `spinner`, `empty-state`, `dialog` and `sheet` (Radix + framer-motion), `avatar`, `theme-scope`, `dark-scope`. Use these instead of hand-styled controls: controls `rounded-xl`, surfaces `rounded-2xl`, pills `rounded-full`.
+- **UI kit** in `src/components/ui/` (shadcn-style, cva + `cn()`): `button` (variants `default` (moss) `|lime|outline|ghost|destructive|link`, `loading`; use `buttonVariants` for links styled as buttons), `input`, `textarea`, `label`, `select` (native), `checkbox`, `card`, `badge`, `skeleton`, `spinner`, `empty-state`, `dialog` and `sheet` (Radix + framer-motion), `avatar`, `theme-scope`, `dark-scope`. Use these instead of hand-styled controls: controls `rounded-xl`, surfaces `rounded-2xl`, pills `rounded-full`.
 - **Loading:** layout-true `<Skeleton>` shapes (never "Loading…" text); a spinner only inside a busy control (`Button loading`). Nothing may hide content on first paint (no full-screen overlay, no `opacity:0` entrance for content in the static HTML).
 - **Motion tokens:** `src/lib/motion.ts` (`DURATION`, `EASE`, `SPRING`, `transition()`); Tailwind `ease-out` and `ease-in-out` use the same curves. Spec and audit: `specs/002-ui-polish-consistency/`.
 
@@ -122,6 +124,7 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 
 ### Conventions
 - **Enquiries** go through WhatsApp deep links (`wa.me/917817912062`).
+- **Navbar** (`Navbar.tsx`) is a floating glass bar, inset from the window edges; the home hero (`AscentHero.tsx`) is framed with rounded corners from `md` up and carries the `AdventureFinder` (activity, month, level → `/treks?month=&difficulty=`, `/courses`, `/tours`).
 - **Naming:** newer sections use a `V2` suffix (`HeroV2`, `PopularTreksV2`, …).
 - **Deliberate shortcuts** are marked `// ponytail:`.
 

@@ -183,8 +183,8 @@ export function ElevationLine({
           {shade && (
             <>
               <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#0b1222" stopOpacity="0.26" />
-                <stop offset="1" stopColor="#0b1222" stopOpacity="0" />
+                <stop offset="0" stopColor="#071C15" stopOpacity="0.26" />
+                <stop offset="1" stopColor="#071C15" stopOpacity="0" />
               </linearGradient>
               <clipPath id={`${id}-clip`}>
                 <use href={`#${id}-front`} />

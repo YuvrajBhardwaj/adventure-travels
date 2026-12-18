@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, type ReactNode } from "react";
+import HowItWorks from "@/components/HowItWorks";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   FadeUp,
@@ -706,6 +707,9 @@ export default function FAQPage() {
           </div>
         </div>
       </section>
+
+      {/* How a booking works: moved here from the home page in the Dec 2026 redesign. */}
+      <HowItWorks />
 
       {/* ─── Final CTA Section ─── */}
       <section className="bg-navy py-section-sm px-4 sm:px-6 lg:px-8">
