@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 // Three levels per track, shown as coloured dots (beginner / intermediate / advanced).
-const LEVEL_DOTS = ["bg-emerald-500", "bg-sky-500", "bg-red-500"];
+const LEVEL_DOTS = ["bg-emerald-500", "bg-amber-500", "bg-red-500"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced"];
 
 const waLink = (text: string) => `https://wa.me/917817912062?text=${encodeURIComponent(text)}`;

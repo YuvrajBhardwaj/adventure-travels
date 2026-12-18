@@ -38,4 +38,4 @@ Business logic, prices, backend, payments, content rewrites, SEO overhaul. No au
 
 ## Plan
 - **PR 1 (shared look + home):** palette tokens, glass materials, two font families, floating glass navbar, framed hero with the adventure finder, fewer home sections (Skills Academy and camping on /activities, restricted-area treks on /treks, "how it works" on /faq), unused decorative CSS removed.
-- **PR 2 (inner pages):** trek list filters with a mobile filter sheet, trek detail sticky booking summary, Snow School glacier variant (season switch, facts strip from real data), mobile glass action dock replacing the floating WhatsApp and search buttons.
+- **PR 2 (inner pages):** trek list filter sheet + filters in the URL, glass booking bars on trek and course pages, Snow School glacier colours and facts strip from real data, phone glass dock replacing the floating WhatsApp and search buttons. The Winter/Summer switch waits for real summer content.

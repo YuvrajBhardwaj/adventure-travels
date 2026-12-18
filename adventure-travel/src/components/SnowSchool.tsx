@@ -9,9 +9,19 @@ import CardSlideshow from "./CardSlideshow";
 import { SwipeRail, RailItem } from "./SwipeRail";
 import Price from "@/components/Price";
 
+// Facts for the glacier-glass strip on the photo; all from the course data.
+const FROM_PRICE = Math.min(...courses.map((c) => c.price));
+const RATIO = courses.map((c) => c.instructorRatio?.match(/\d+:\d+/)?.[0]).find(Boolean);
+
 export default function SnowSchool() {
   const featured = courses.find((c) => c.featured) ?? courses[0];
   const rest = courses.filter((c) => c.slug !== featured.slug).slice(0, 3);
+  const facts = [
+    { label: "Season", value: "Dec – Mar" },
+    { label: "Courses", value: String(courses.length) },
+    { label: "From", value: <Price inr={FROM_PRICE} /> },
+    ...(RATIO ? [{ label: "Instructor ratio", value: RATIO }] : []),
+  ];
 
   return (
     <section className="relative bg-background py-20 md:py-28">
@@ -27,6 +37,15 @@ export default function SnowSchool() {
                 The Auli Snow School
               </h2>
             </FadeUp>
+            {/* Facts strip in glacier glass (the Snow School's own material). */}
+            <dl className="glass-glacier mt-5 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl sm:mt-6 sm:grid-cols-4">
+              {facts.map((f) => (
+                <div key={f.label} className="px-4 py-3 sm:px-5">
+                  <dt className="text-[11px] font-medium text-slate-600">{f.label}</dt>
+                  <dd className="mt-0.5 font-heading text-lg font-semibold tabular-nums text-forest-deep sm:text-xl">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
 
@@ -86,7 +105,7 @@ export default function SnowSchool() {
                 </dd>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <span className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(2,132,199,0.7)] transition-colors duration-150 ease-out group-hover:bg-sky-700 lg:w-auto lg:justify-start lg:rounded-none lg:bg-transparent lg:px-0 lg:text-sky-700 lg:shadow-none lg:group-hover:bg-transparent lg:group-hover:underline">
+                <span className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(45,125,101,0.6)] transition-colors duration-150 ease-out group-hover:bg-sky-700 lg:w-auto lg:justify-start lg:rounded-none lg:bg-transparent lg:px-0 lg:text-sky-700 lg:shadow-none lg:group-hover:bg-transparent lg:group-hover:underline">
                   Book this course
                   <svg className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3" />

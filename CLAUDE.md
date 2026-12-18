@@ -108,7 +108,7 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 ### Design system
 `globals.css` defines the visual language ("Alpine Liquid Glass", Dec 2026; brief in `specs/004-alpine-liquid-glass/brief.md`); prefer its tokens and utilities to ad-hoc values:
 - **Colour tokens:** forest palette: `forest` `#12382A` (the brand), `forest-deep` `#071C15`, `moss` `#28644C`, `sage`, `glacier` `#D8EFE5`, `pine` `#101A16`, `stone`, and `lime` `#CBE88B` (alias `cta`) for the one main action on a screen, always with dark text. `background` is snow white `#F5F7F3`, `foreground` pine. `primary` `#10B981` (emerald) stays as a supporting accent; `accent` `#F59E0B`, `secondary` `#0EA5E9`.
-- **Greys:** Tailwind's `slate-*` scale is overridden in `@theme` with green-tinted greys, so existing `slate-*` classes match the palette; 500 and darker pass 4.5:1 on white and snow white.
+- **Greys and glacier:** Tailwind's `slate-*` scale is overridden in `@theme` with green-tinted greys (500 and darker pass 4.5:1 on white and snow white), and `sky-*` with glacier tones (the Snow School's winter accent; 600 and darker take white text). Use `blue-*` for anything that must stay blue (brand chips). After editing `@theme`, restart `npm run dev`: its CSS cache can keep the old values.
 - **Glass:** `glass-clear` (navbar over the home hero photo), `glass-forest` (finder, segmented controls, scrolled navbar), `glass-glacier` (Snow School controls). Only for controls floating over photos, never for cards, sections or text blocks; they fall back to a near-solid tint without `backdrop-filter` or under `prefers-reduced-transparency`. Don't animate the blur.
 - **Utilities:** `py-section*`, `text-display-*`. The old decorative keyframes (`animate-float`, `blob`, glows, shine sweeps, `bg-gradient-*`, `card-premium`) were unused and removed; don't bring them back. No gradient text.
 - **Type:** headings use Fraunces (soft serif, variable) via `font-heading` and the h1–h6 base rule; Inter for body, nav and data labels (`font-nav`). `ElevationLine` (`src/components/ElevationLine.tsx`) draws a trek's `elevationProfile` as the site's signature graphic.
@@ -124,7 +124,7 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 
 ### Conventions
 - **Enquiries** go through WhatsApp deep links (`wa.me/917817912062`).
-- **Navbar** (`Navbar.tsx`) is a floating glass bar, inset from the window edges; the home hero (`AscentHero.tsx`) is framed with rounded corners from `md` up and carries the `AdventureFinder` (activity, month, level → `/treks?month=&difficulty=`, `/courses`, `/tours`).
+- **Navbar** (`Navbar.tsx`) is a floating glass bar, inset from the window edges; the home hero (`AscentHero.tsx`) is framed with rounded corners from `md` up and carries the `AdventureFinder` (activity, month, level → `/treks?month=&difficulty=`, `/courses`, `/tours`). `/treks` keeps its filters in the URL (replaceState) and opens them in a bottom sheet on phones. Phones get `MobileDock` on the home page and floating glass booking bars (`data-fixed-bottom-bar`) on trek and course pages. Sticky bars under the navbar use `top-[4.25rem] sm:top-[4.5rem]`.
 - **Naming:** newer sections use a `V2` suffix (`HeroV2`, `PopularTreksV2`, …).
 - **Deliberate shortcuts** are marked `// ponytail:`.
 

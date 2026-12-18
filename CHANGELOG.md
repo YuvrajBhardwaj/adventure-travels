@@ -17,7 +17,18 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
-- **18 Dec 2026 · Redesign part 1: "Alpine Liquid Glass" look and a calmer home page** (branch `claude/project-thread-fov8kt`, PR 1 of 2, owner request; brief in `specs/004-alpine-liquid-glass/brief.md`).
+- **18 Dec 2026 · Redesign part 2: inner pages** (branch `claude/project-thread-fov8kt`, PR 2 of 2, owner request; part 1 is live).
+  - **Visitors:**
+    - **Trek list (/treks):** on phones a "Filters" button (with the number of filters in use) opens all filters in a bottom sheet whose button shows the live count ("Show 6 treks"); desktop keeps the sticky filter column. Filters are now kept in the address bar, so Back from a trek page returns to the same filtered list and a filtered list can be shared (`?month=`, `?difficulty=`, `?region=`, `?destination=`, `?search=`, plus new `?duration=` and `?price=`). Active filter chips are glacier green.
+    - **Trek pages:** the phone booking bar is now a floating forest-glass bar with a lime "View Dates & Register" button. On desktop the sticky booking column starts below the sticky tab bar instead of sliding under it.
+    - **Snow School (home section) and course pages:** the winter accent moved from sky blue to glacier mint and moss (Tailwind's `sky-*` scale is re-tinted in the theme, so every snow page follows). The home Snow School photo now carries a glacier-glass facts strip: season Dec – Mar, number of courses, lowest course price and the 6:1 instructor ratio, all from `courses.ts`. The course page's phone booking bar is glacier glass.
+    - **Home page on phones:** one floating glass dock (Treks, Search, Snow School, WhatsApp) replaces the separate round WhatsApp and search buttons. It appears after the hero. Tablets and desktop keep the round WhatsApp button.
+    - The trek and course tab bars stick just below the floating navbar (they slid 4px under it after part 1).
+  - **Not done, on purpose:** the Winter / Summer switch from the ski-resort reference. Auli has no summer courses in our data, so a switch would have nothing true to show; the facts strip uses only real data.
+  - **Code:** new `MobileDock.tsx` (replaces `MobileSearchButton.tsx`, same search sheet); `FloatingWhatsApp` takes a `className`; SkillsAcademy's middle level dot is amber and the GPay chip blue, so they don't turn green with the sky re-tint.
+  - **Checked:** `tsc`, lint, 122 unit tests and the 6 browser tests pass. In Chromium at 390 and 1440 px: the filter sheet (Moderate + December → "Show 2 treks", URL `?month=12&difficulty=Moderate`), both booking bars, the dock and the Snow School strip. Screenshots in the PR and `adventure-travel/docs/ux-qa/2026-12-18-alpine-glass/pr2-*`.
+
+- **18 Dec 2026 · Redesign part 1: "Alpine Liquid Glass" look and a calmer home page** (PR #1, merged to `main` and live 18 Dec, `427389f`; PR 1 of 2, owner request; brief in `specs/004-alpine-liquid-glass/brief.md`).
   - **Visitors:**
     - New colours site-wide: forest green replaces the navy navbar, footer and dark sections; alpine lime marks the one main action (navbar "Book a trek", the finder button, the closing call to action); snow white page background; greys re-tinted green.
     - The navbar floats as a rounded glass bar inset from the window edge. It is nearly clear over the home photo and forest glass elsewhere or once you scroll; it shrinks a little on scroll. The active-link underline is lime (the blue glow is gone). The Treks menu panel is rounded to match.

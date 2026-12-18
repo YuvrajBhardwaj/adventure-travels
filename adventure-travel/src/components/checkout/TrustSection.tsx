@@ -4,7 +4,7 @@ import { Lock, ShieldCheck, Smartphone } from "lucide-react";
 // permission to use them and swap them in here.
 const UPI_APPS = [
   { name: "PhonePe", color: "bg-violet-600" },
-  { name: "GPay", color: "bg-sky-500" },
+  { name: "GPay", color: "bg-blue-500" },
   { name: "Paytm", color: "bg-blue-600" },
   { name: "BHIM", color: "bg-orange-500" },
 ];
