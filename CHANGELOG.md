@@ -17,7 +17,11 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
-- **18 Dec 2026 · Redesign part 4: one gutter and one vertical rhythm on every page** (branch `claude/project-thread-fov8kt`, PR 4, owner request: "every component … the same padding from left and right and top/bottom like the header/hero").
+- **18 Dec 2026 · "The climb": a scroll moment after the home hero** (branch `claude/project-thread-fov8kt`, PR 5, owner request; he wants to see it on the preview before it ships).
+  - **Visitors:** right after the hero, the page pins one framed photo panel while you scroll: a glowing lime route draws from Joshimath to Kuari Pass, the altitude counts up the real itinerary (1,875 → 3,357 → 3,815 m), the caption follows the days (leave Joshimath, camp at Khulara, stand on the pass), three of our own Kuari Pass photos cross-fade under a slow zoom, and it ends on a card with the trek's days, top altitude and price and a lime "View dates" button. About two screens of scroll on phones, two and a half on larger screens. With "reduce motion" it shows the finished route, the summit photo and the card at once, with no pinning.
+  - **Code:** new `ClimbHook.tsx` (framer-motion `useScroll`; the route is drawn in the panel's own pixel box so the line stays even; everything comes from the `kuari-pass` entry in `treks.ts`). Recordings in `/mnt/project-files/design/climb/`.
+
+- **18 Dec 2026 · Redesign part 4: one gutter and one vertical rhythm on every page** (PR #4, merged to `main` and live 18 Dec; owner request: "every component … the same padding from left and right and top/bottom like the header/hero").
   - **Visitors:**
     - **Same edges and spacing everywhere:** every page and the footer now sit 8px in from the window edge (12px from tablet up), the same inset as the floating navbar, so section text lines up on every page. Any section with its own colour (heroes, dark bands, white sections, the footer, the login and checkout screens) is a rounded card with the same gap above and below. Every section has the same top and bottom spacing (64px on phones, 96px from tablet up), and pages use the snow background instead of white. On the home page the navbar sits inside the framed hero until you scroll.
     - **Home page:** the "Walk the Kuari Pass in 5 days" scroll story is gone (owner's call: it felt generic). The day-by-day plan is still on the Kuari Pass trek page's Itinerary tab. The home page is down to 9 sections.
