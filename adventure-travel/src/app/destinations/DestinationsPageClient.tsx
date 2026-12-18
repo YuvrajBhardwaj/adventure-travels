@@ -84,7 +84,7 @@ export default function DestinationsPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-background">
       {/* Hero — full-bleed photo, one big line, bottom-left. Visible from the first paint (no entrance animation). */}
-      <section className="relative flex min-h-[460px] items-end overflow-hidden bg-navy-hero sm:min-h-[56vh]">
+      <section className="frame mt-2 sm:mt-3 relative flex min-h-[460px] items-end overflow-hidden bg-navy-hero sm:min-h-[56vh]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/panpatia-col-trek/9ecb69c4-00c7-4116-a312-ad393182f10e.jpeg"
@@ -257,7 +257,7 @@ export default function DestinationsPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-navy py-section-sm">
+      <section className="frame bg-navy py-section-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeUp className="max-w-2xl">
             <h2 className="mb-5 font-heading text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">

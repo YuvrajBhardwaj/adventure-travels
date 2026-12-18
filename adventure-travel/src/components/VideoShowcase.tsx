@@ -63,7 +63,7 @@ export default function VideoShowcase() {
   const rest = REELS.slice(1, 5);
 
   return (
-    <section className="relative bg-navy-deep text-white">
+    <section className="frame relative bg-navy-deep text-white">
       {/* Full-bleed band: the featured reel's poster with one big line */}
       <div className="relative isolate flex min-h-[36rem] items-end overflow-hidden md:min-h-[46rem]">
         <SmartImage src={featured.poster} alt={featured.title} className="absolute inset-0 z-0 h-full w-full object-cover" />

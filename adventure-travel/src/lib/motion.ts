@@ -17,9 +17,12 @@ export const EASE: { out: Bezier; inOut: Bezier } = {
   inOut: [0.65, 0, 0.35, 1],
 };
 
-/** Sheets, drawers and drag-to-dismiss. */
+/** sheet: sheets, drawers and drag-to-dismiss · pop: a panel growing out of the button that
+ *  opened it, with a little iOS-style settle · pill: a selection indicator sliding between options. */
 export const SPRING = {
   sheet: { type: "spring", stiffness: 420, damping: 38 },
+  pop: { type: "spring", stiffness: 480, damping: 32, mass: 0.9 },
+  pill: { type: "spring", stiffness: 500, damping: 40 },
 } as const satisfies Record<string, Transition>;
 
 export const transition = (d: keyof typeof DURATION, e: keyof typeof EASE = "out"): Transition => ({

@@ -53,6 +53,9 @@ type SheetContentProps = Omit<
   closeClassName?: string;
   /** Drag toward the edge to close (left/right sheets only; top/bottom ones scroll). */
   swipeToClose?: boolean;
+  /** iOS-style "pop": grow out of the control that opened it (this CSS transform-origin,
+   *  e.g. "top right" for a menu button) instead of sliding in from the edge. */
+  popFrom?: string;
 };
 
 export function SheetContent({
@@ -64,6 +67,7 @@ export function SheetContent({
   hideClose = false,
   closeClassName,
   swipeToClose = false,
+  popFrom,
   className,
   children,
   ...props
@@ -100,10 +104,17 @@ export function SheetContent({
                     SIDES[side],
                     className
                   )}
-                  initial={reduce ? { opacity: 0 } : OFFSCREEN[side]}
-                  animate={reduce ? { opacity: 1 } : { x: 0, y: 0 }}
-                  exit={reduce ? { opacity: 0 } : { ...OFFSCREEN[side], transition: transition("slow", "inOut") }}
-                  transition={reduce ? transition("base") : SPRING.sheet}
+                  style={popFrom ? { transformOrigin: popFrom } : undefined}
+                  initial={reduce ? { opacity: 0 } : popFrom ? { opacity: 0, scale: 0.4 } : OFFSCREEN[side]}
+                  animate={reduce ? { opacity: 1 } : popFrom ? { opacity: 1, scale: 1 } : { x: 0, y: 0 }}
+                  exit={
+                    reduce
+                      ? { opacity: 0 }
+                      : popFrom
+                        ? { opacity: 0, scale: 0.4, transition: transition("base", "inOut") }
+                        : { ...OFFSCREEN[side], transition: transition("slow", "inOut") }
+                  }
+                  transition={reduce ? transition("base") : popFrom ? SPRING.pop : SPRING.sheet}
                   drag={canDrag ? "x" : false}
                   dragDirectionLock
                   dragConstraints={{ left: 0, right: 0 }}

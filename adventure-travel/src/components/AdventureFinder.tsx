@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { treks } from "@/data/treks";
 import { courses } from "@/data/courses";
@@ -10,6 +11,7 @@ import { seasonMonths } from "@/lib/season";
 import { Select } from "@/components/ui/select";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { SPRING } from "@/lib/motion";
 
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const LEVELS = ["Easy", "Moderate", "Challenging", "Strenuous"] as const;
@@ -31,6 +33,7 @@ const ACTIVITIES: { id: Activity; label: string }[] = [
  */
 export default function AdventureFinder({ className }: { className?: string }) {
   const router = useRouter();
+  const reduce = useReducedMotion();
   const id = useId();
   const [activity, setActivity] = useState<Activity>("treks");
   const [month, setMonth] = useState(-1); // -1 = any month, else 0-11
@@ -90,7 +93,16 @@ export default function AdventureFinder({ className }: { className?: string }) {
                 onChange={() => setActivity(a.id)}
                 className="peer sr-only"
               />
-              <span className="flex h-10 cursor-pointer items-center justify-center rounded-lg px-2 text-center text-[13px] font-semibold leading-tight text-white/75 transition-[background-color,color] duration-200 ease-out hover:text-white peer-checked:bg-white peer-checked:text-forest-deep peer-focus-visible:ring-2 peer-focus-visible:ring-lime motion-reduce:transition-none sm:text-sm">
+              {/* The white pill slides between options on a spring, like an iOS segmented control. */}
+              {activity === a.id && (
+                <motion.span
+                  layoutId={`${id}-pill`}
+                  transition={reduce ? { duration: 0 } : SPRING.pill}
+                  className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                  aria-hidden
+                />
+              )}
+              <span className="relative flex h-10 cursor-pointer items-center justify-center rounded-lg px-2 text-center text-[13px] font-semibold leading-tight text-white/75 transition-colors duration-200 ease-out hover:text-white peer-checked:text-forest-deep peer-checked:hover:text-forest-deep peer-focus-visible:ring-2 peer-focus-visible:ring-lime motion-reduce:transition-none sm:text-sm">
                 {a.label}
               </span>
             </label>

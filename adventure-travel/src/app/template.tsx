@@ -3,15 +3,17 @@
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
 
 const noSubscribe = () => () => {};
 
 /**
- * App Router template re-mounts on every navigation, so this gives each route a
- * smooth cross-fade entrance. We animate OPACITY ONLY (never transform/filter):
+ * App Router template re-mounts on every navigation, so this gives each route an
+ * iOS-style entrance: a fade plus a short rise. We NEVER animate transform/filter here:
  * a transformed ancestor would become the containing block for `position: fixed`
- * descendants (scroll-progress bar, popups, mobile menu), silently breaking them.
+ * descendants (scroll-progress bar, booking bars, the dock), silently breaking them.
+ * The rise uses `top` on a relatively positioned box instead, which leaves fixed
+ * children alone.
  *
  * The first page load is never faded: the static HTML and the hydration render start
  * fully visible, so content and the LCP image paint without waiting for JavaScript.
@@ -28,9 +30,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       key={pathname}
-      initial={hydrated && !reduceMotion ? { opacity: 0 } : false}
-      animate={{ opacity: 1 }}
-      transition={transition("slow")}
+      className="relative"
+      initial={hydrated && !reduceMotion ? { opacity: 0, top: 14 } : false}
+      animate={{ opacity: 1, top: 0 }}
+      transition={{ opacity: transition("slow"), top: SPRING.sheet }}
     >
       {children}
     </motion.div>

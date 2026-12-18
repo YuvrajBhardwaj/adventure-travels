@@ -274,7 +274,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
         slides={heroSlides}
         label={`Photos from the ${trek.name}`}
         controls="top"
-        className="h-[50vh] min-h-[350px]"
+        className="frame h-[50vh] min-h-[350px]"
         scrimClassName="bg-gradient-to-t from-black/80 via-black/40 to-black/20"
         fallback={<NoPhoto className="w-full h-full" profile={trek.elevationProfile} />}
       >

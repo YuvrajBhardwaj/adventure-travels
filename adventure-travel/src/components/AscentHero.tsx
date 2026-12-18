@@ -148,12 +148,12 @@ export default function AscentHero() {
     <>
       {/* Framed hero (Alpine Liquid Glass): from tablets up the photo sits in a rounded frame
           inset from the window edge, with the glass navbar floating inside it. */}
-      <div className="md:px-3 md:pt-3">
+      <div className="px-2 pt-2 sm:px-3 sm:pt-3">
         <section
           ref={ref}
           aria-labelledby="hero-heading"
           aria-roledescription="carousel"
-          className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-navy-deep md:h-[calc(100svh-0.75rem)] md:rounded-[28px]"
+          className="relative isolate h-[calc(100svh-0.5rem)] min-h-[640px] overflow-hidden rounded-3xl bg-navy-deep sm:h-[calc(100svh-0.75rem)] sm:rounded-[28px]"
         >
           <div aria-hidden>
             {SLIDES.map((s, i) => (
