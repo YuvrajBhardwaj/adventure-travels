@@ -49,9 +49,9 @@ export default function CoursesPageClient() {
   }, [reduceMotion, idx]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       {/* Hero — full-bleed media, one big line, bottom-left. Copy is visible from the first paint. */}
-      <section ref={heroRef} className="frame mt-2 sm:mt-3 relative flex min-h-[88vh] items-end overflow-hidden bg-navy-hero">
+      <section ref={heroRef} className="frame relative flex min-h-[88vh] items-end overflow-hidden bg-navy-hero">
         {/* Media layer (parallax zoom on scroll) */}
         <motion.div style={reduceMotion ? undefined : { scale: mediaScale }} className="absolute inset-0 will-change-transform">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -230,7 +230,7 @@ export default function CoursesPageClient() {
       </section>
 
       {/* Why Choose Us — a plain ruled list, no icon tiles */}
-      <section className="bg-slate-50 py-section-sm">
+      <section className="frame bg-white py-section-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeUp className="mb-10 sm:mb-12">
             <h2 className={H2}>Why Learn With Us</h2>
@@ -275,7 +275,7 @@ export default function CoursesPageClient() {
       </section>
 
       {/* Course Film — playable with sound (native controls) */}
-      <section className="bg-white py-section-sm">
+      <section className="frame bg-white py-section-sm">
         <FadeUp className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 className={cn(H2, "mb-4")}>See the Slopes for Yourself</h2>
           <p className="mb-8 max-w-2xl text-lg text-slate-600">

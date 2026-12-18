@@ -148,7 +148,7 @@ export default function AscentHero() {
     <>
       {/* Framed hero (Alpine Liquid Glass): from tablets up the photo sits in a rounded frame
           inset from the window edge, with the glass navbar floating inside it. */}
-      <div className="px-2 pt-2 sm:px-3 sm:pt-3">
+      <div className="pt-2 sm:pt-3">
         <section
           ref={ref}
           aria-labelledby="hero-heading"

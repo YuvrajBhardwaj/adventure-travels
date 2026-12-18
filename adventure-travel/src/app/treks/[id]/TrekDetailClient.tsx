@@ -255,7 +255,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
   };
 
   return (
-    <main id="main" className="min-h-screen bg-white dark:bg-background">
+    <main id="main" className="min-h-screen bg-background">
       {/* Breadcrumb */}
       <div className="bg-slate-50 dark:bg-surface pt-20">
         <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
@@ -342,7 +342,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
       </WallpaperCarousel>
 
       {/* Trek Statistics Cards */}
-      <section className="bg-white dark:bg-background border-b border-slate-100 dark:border-white/10">
+      <section>
         <div className="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <StatCard icon="clock" label="Duration" value={`${trek.days} Days`} />

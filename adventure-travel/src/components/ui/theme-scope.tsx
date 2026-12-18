@@ -8,5 +8,5 @@ import { cn } from "@/lib/utils";
  * background; this one also sets the page background and text colour.
  */
 export function ThemeScope({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("dark relative min-h-screen bg-navy-deep text-slate-100", className)}>{children}</div>;
+  return <div className={cn("frame dark relative min-h-screen bg-navy-deep text-slate-100", className)}>{children}</div>;
 }

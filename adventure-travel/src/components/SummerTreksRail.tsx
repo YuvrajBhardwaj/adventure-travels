@@ -77,7 +77,7 @@ export function TrekPhotoCard({ trek, dark = false }: { trek: Trek; dark?: boole
 
 export default function SummerTreksRail() {
   return (
-    <section className="relative bg-card py-20 md:py-28">
+    <section className="frame relative bg-card py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">

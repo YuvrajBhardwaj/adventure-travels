@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import AscentHero from "@/components/AscentHero";
 import TheRange from "@/components/TheRange";
 import FindYourTrek from "@/components/FindYourTrek";
-import JourneyStory from "@/components/JourneyStory";
 import WhyTrekWithUs from "@/components/WhyTrekWithUs";
 import SnowSchool from "@/components/SnowSchool";
 import VideoShowcase from "@/components/VideoShowcase";
@@ -18,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const FAQV2 = dynamic(() => import("@/components/FAQV2"), {
   loading: () => (
-    <div className="bg-background py-20 md:py-28">
+    <div className="bg-background py-section">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Skeleton className="h-40 rounded-2xl lg:col-span-4" />
         <Skeleton className="h-64 rounded-2xl lg:col-span-8" />
@@ -28,7 +27,8 @@ const FAQV2 = dynamic(() => import("@/components/FAQV2"), {
 });
 
 // Home page order (Dec 2026 redesign): fewer, calmer sections. Skills Academy and camping
-// live on /activities, restricted-area treks on /treks, and "how it works" on /faq.
+// live on /activities, restricted-area treks on /treks, and "how it works" on /faq. The
+// Kuari Pass scroll story was removed at the owner's request; the trek page has the itinerary.
 export default function Home() {
   return (
     <SmoothScrollProvider>
@@ -37,7 +37,6 @@ export default function Home() {
         <div className="relative z-10">
           <WelcomeChooser />
           <FindYourTrek />
-          <JourneyStory />
           <SnowSchool />
           <TheRange />
           <WhyTrekWithUs />

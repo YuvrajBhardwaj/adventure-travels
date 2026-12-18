@@ -242,10 +242,13 @@ export default function RootLayout({
             </a>
             <LegacyDataNotice />
             <Navbar />
-            <div id="content" tabIndex={-1} className="outline-none">
-              {children}
+            {/* site-gutter: every page and the footer sit the navbar's inset in from the window edge. */}
+            <div className="site-gutter">
+              <div id="content" tabIndex={-1} className="outline-none">
+                {children}
+              </div>
+              <FooterV2 />
             </div>
-            <FooterV2 />
           </CurrencyProvider>
         </AuthProvider>
         <SiteAnalytics />

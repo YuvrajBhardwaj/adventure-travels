@@ -90,7 +90,7 @@ export default function ContactPage() {
     "group inline-flex min-h-11 items-center gap-3 font-heading text-2xl font-semibold text-foreground underline decoration-slate-300 decoration-1 underline-offset-[6px] transition-colors duration-150 ease-out hover:text-emerald-700 hover:decoration-emerald-600 sm:text-3xl";
 
   return (
-    <div className="min-h-screen bg-white dark:bg-background">
+    <div className="min-h-screen bg-background">
       {/* Header — words only. The form is the job; the human options sit right here, above it on phones. */}
       <section className="border-b border-slate-200 dark:border-white/10">
         <div className="mx-auto grid max-w-7xl items-end gap-8 px-4 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-36 lg:grid-cols-12 lg:gap-12 lg:px-8">
@@ -293,7 +293,7 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ Section — heading left, ruled questions right */}
-      <section className="bg-surface py-section-sm dark:bg-background">
+      <section className="frame bg-white py-section-sm dark:bg-background">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <FadeUp className="lg:col-span-4">
             <p className="text-sm text-muted">FAQ</p>

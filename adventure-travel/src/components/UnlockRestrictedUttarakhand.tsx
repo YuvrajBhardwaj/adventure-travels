@@ -20,7 +20,7 @@ export default function UnlockRestrictedUttarakhand() {
   const restricted = treks.filter((t) => t.permitTour);
 
   return (
-    <section className="frame relative bg-navy py-20 text-white md:py-28">
+    <section className="frame relative bg-navy py-section text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">

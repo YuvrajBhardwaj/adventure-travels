@@ -101,9 +101,9 @@ export default function ActivitiesPage() {
   const [placeFeature, ...placeRest] = RESTRICTED;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-background">
+    <div className="min-h-screen bg-background">
       {/* Header — split: words on the left, one tall photo on the right */}
-      <section className="frame mt-2 sm:mt-3 bg-navy-hero text-white">
+      <section className="frame bg-navy-hero text-white">
         <div className={cn(CONTAINER, "grid items-end gap-10 pb-12 pt-28 sm:pt-32 lg:grid-cols-12 lg:gap-14 lg:pb-20 lg:pt-36")}>
           <div className="lg:col-span-6">
             <p className="mb-5 text-sm text-white/70">From our Joshimath base</p>
@@ -132,7 +132,7 @@ export default function ActivitiesPage() {
       </section>
 
       {/* Skiing & Snowboarding feature */}
-      <section id="skiing" className="bg-sky-50 dark:bg-card">
+      <section id="skiing" className="frame bg-sky-50 dark:bg-card">
         <div className={cn(CONTAINER, "grid items-center gap-8 pb-12 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-14")}>
           <FadeUp className="lg:col-span-7">
             <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy">

@@ -76,7 +76,7 @@ export default function TheRange() {
   };
 
   return (
-    <section aria-labelledby="range-heading" className="frame relative overflow-hidden bg-navy-deep py-20 text-white md:py-28">
+    <section aria-labelledby="range-heading" className="frame relative overflow-hidden bg-navy-deep py-section text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

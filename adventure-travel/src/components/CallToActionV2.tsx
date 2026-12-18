@@ -16,7 +16,7 @@ export default function CallToActionV2() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-card pt-20 md:pt-28">
+      <section className="frame relative bg-card pt-16 md:pt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeUp>
             <h2 className="max-w-5xl font-heading text-5xl font-medium leading-[1.0] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-8xl">

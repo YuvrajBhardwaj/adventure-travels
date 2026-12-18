@@ -153,12 +153,12 @@ export function TourPage({
   const heroSlides = [...new Set([image, ...photos].filter((src): src is string => Boolean(src)))].map((src) => ({ src }));
 
   return (
-    <main id="main" className="min-h-screen bg-white">
+    <main id="main" className="min-h-screen bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* Full-bleed slideshow of the tour's photos under the fixed navbar. A dark scrim (heavier on the
           left, where the copy sits) keeps the white text readable on bright snow and dark forest alike. */}
-      <header className="frame mt-2 sm:mt-3 bg-navy text-white">
+      <header className="frame bg-navy text-white">
         <WallpaperCarousel
           slides={heroSlides}
           label={`Photos from the ${name} tour`}

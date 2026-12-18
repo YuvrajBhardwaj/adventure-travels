@@ -19,7 +19,7 @@ export default function HowItWorks() {
   const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   return (
-    <section className="relative bg-surface py-20 md:py-28">
+    <section className="frame relative bg-surface py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <p className="sr-only">HOW IT WORKS</p>
