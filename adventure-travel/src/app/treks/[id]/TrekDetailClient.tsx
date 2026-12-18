@@ -1592,7 +1592,7 @@ function GalleryTab({ trek }: { trek: Trek }) {
             {isVideo(img) ? (
               <LazyVideo src={img} muted className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             ) : (
-              <SmartImage src={img} alt={`${trek.name}, photo ${i + 1}`} className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+              <SmartImage src={img} alt={`${trek.name}, photo ${i + 1}`} sizes="(min-width: 768px) 33vw, 50vw" className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
               {isVideo(img) ? (
