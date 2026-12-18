@@ -356,7 +356,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
       {/* Main Content + Sticky Sidebar */}
       <div className="max-w-7xl mx-auto px-4 pt-8 pb-28 sm:px-6 lg:px-8 lg:pb-16">
         {/* Full-width sticky tab bar — sticks against the whole page, stays visible past the Trek Cost card */}
-        <div className="sticky top-16 z-30 -mx-4 mb-8 bg-white/95 dark:bg-background/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 sm:mx-0 sm:rounded-t-2xl sm:border-x sm:border-t">
+        <div className="sticky top-[4.25rem] z-30 -mx-4 mb-8 sm:top-[4.5rem] bg-white/95 dark:bg-background/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 sm:mx-0 sm:rounded-t-2xl sm:border-x sm:border-t">
           <div className="overflow-x-auto">
             <div role="tablist" aria-label="Trek details" className="flex min-w-max px-2">
               {TABS.map((tab, index) => (
@@ -449,7 +449,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
           <div className="lg:w-1/3">
             {/* Taller than the screen (picker + inclusions + contact), so on desktop the column scrolls on its own
                 while it sticks; otherwise its lower half stays out of view until the end of the page. */}
-            <div className="space-y-6 lg:sticky lg:top-24 lg:-mx-3 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:px-3 lg:pb-4 lg:[scrollbar-width:thin]">
+            <div className="space-y-6 lg:sticky lg:top-[8.25rem] lg:-mx-3 lg:max-h-[calc(100dvh-9.25rem)] lg:overflow-y-auto lg:px-3 lg:pb-4 lg:[scrollbar-width:thin]">
               {/* Booking Card */}
               <BookingCard
                 trek={trek}
@@ -479,29 +479,29 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
 
       {related}
 
-      {/* Fixed mobile details band */}
+      {/* Phones: a floating forest-glass booking bar (Alpine Liquid Glass), inset from the edges. */}
       <div
         data-fixed-bottom-bar
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-background/95 backdrop-blur border-t border-slate-200 dark:border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        className="glass-forest fixed inset-x-2 bottom-2 z-40 rounded-2xl lg:hidden"
+        style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="flex items-center gap-3 px-4 py-3">
-          <div className="flex-shrink-0 leading-tight">
-            <div className="text-[11px] leading-none text-muted mb-0.5">From</div>
-            <div className="text-base sm:text-lg font-bold leading-none text-foreground"><Price inr={trek.price} /></div>
+        <div className="flex items-center gap-2.5 px-3 pb-1.5 pt-2.5">
+          <div className="flex-shrink-0 pl-1 leading-tight">
+            <div className="mb-0.5 text-[11px] leading-none text-white/70">From</div>
+            <div className="text-base font-bold leading-none tabular-nums text-white sm:text-lg"><Price inr={trek.price} /></div>
           </div>
           <Button
-            variant="outline"
+            variant="ghost"
             onClick={() => setShowContact(true)}
-            className="flex-shrink-0 px-3.5 border-emerald-600/40 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+            className="flex-shrink-0 border border-white/20 px-3.5 text-white hover:bg-white/10 dark:text-white"
           >
             Info
           </Button>
-          <Button onClick={() => goToTab("Dates")} className="min-w-0 flex-1 px-3 font-bold">
+          <Button variant="lime" onClick={() => goToTab("Dates")} className="min-w-0 flex-1 px-3 font-bold focus-visible:ring-offset-forest">
             <span className="truncate">View Dates &amp; Register →</span>
           </Button>
         </div>
-        <PriceRoute trek={trek} className="-mt-2 px-4 pb-2 text-[11px] font-medium text-muted" />
+        <PriceRoute trek={trek} className="px-4 pb-2 text-[11px] font-medium text-white/70 [&_svg]:text-lime" />
       </div>
 
       <ContactPopup

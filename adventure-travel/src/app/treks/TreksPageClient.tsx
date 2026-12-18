@@ -2,7 +2,7 @@
 
 import EnquireTab from "@/components/EnquireTab";
 import UnlockRestrictedUttarakhand from "@/components/UnlockRestrictedUttarakhand";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "@/components/Link";
 import { treks, REGIONS, priceRoute, byPopularity, type Trek } from "@/data/treks";
 import { destinations } from "@/data/destinations";
@@ -14,7 +14,8 @@ import { ElevationLine } from "@/components/ElevationLine";
 import { cn } from "@/lib/utils";
 import { transition } from "@/lib/motion";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { SearchX } from "lucide-react";
+import { SearchX, SlidersHorizontal } from "lucide-react";
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -71,6 +72,8 @@ export default function TreksPage() {
   const [region, setRegion] = useState("All Regions");
   const [difficulty, setDifficulty] = useState("All Levels");
   const [month, setMonth] = useState(-1); // -1 = any month
+  const [durationIdx, setDurationIdx] = useState(0);
+  const [priceIdx, setPriceIdx] = useState(0);
 
   // Deep links from the hero search, navbar, destination cards and footer
   // (?search=, ?destination=, ?region=, ?difficulty=) are applied after mount.
@@ -85,11 +88,13 @@ export default function TreksPage() {
     if (difficultyParam && (DIFFICULTIES as readonly string[]).includes(difficultyParam)) setDifficulty(difficultyParam);
     const monthParam = Number(params.get("month"));
     if (Number.isInteger(monthParam) && monthParam >= 1 && monthParam <= 12) setMonth(monthParam - 1);
+    const durationParam = Number(params.get("duration"));
+    if (Number.isInteger(durationParam) && durationParam > 0 && durationParam < DURATION_OPTIONS.length) setDurationIdx(durationParam);
+    const priceParam = Number(params.get("price"));
+    if (Number.isInteger(priceParam) && priceParam > 0 && priceParam < PRICE_OPTIONS.length) setPriceIdx(priceParam);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  const [durationIdx, setDurationIdx] = useState(0);
-  const [priceIdx, setPriceIdx] = useState(0);
   const [sort, setSort] = useState("Sort by Popularity");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -162,6 +167,26 @@ export default function TreksPage() {
     priceIdx > 0 && { label: PRICE_OPTIONS[priceIdx].label, clear: () => setPriceIdx(0) },
   ].filter((f): f is { label: string; clear: () => void } => Boolean(f));
 
+  // Keep the filters in the address bar, so Back from a trek page returns to the same list
+  // and a filtered list can be shared. replaceState: no extra history entries per change.
+  const urlReady = useRef(false);
+  useEffect(() => {
+    if (!urlReady.current) {
+      urlReady.current = true; // the first run is the mount, before the URL's filters are applied
+      return;
+    }
+    const params = new URLSearchParams();
+    if (search.trim()) params.set("search", search.trim());
+    if (month >= 0) params.set("month", String(month + 1));
+    if (destination) params.set("destination", destination);
+    if (region !== "All Regions") params.set("region", region);
+    if (difficulty !== "All Levels") params.set("difficulty", difficulty);
+    if (durationIdx > 0) params.set("duration", String(durationIdx));
+    if (priceIdx > 0) params.set("price", String(priceIdx));
+    const q = params.toString();
+    window.history.replaceState(window.history.state, "", q ? `?${q}` : window.location.pathname);
+  }, [search, month, destination, region, difficulty, durationIdx, priceIdx]);
+
   const clearFilters = () => {
     setDestination("");
     setSearch("");
@@ -172,6 +197,60 @@ export default function TreksPage() {
     setPriceIdx(0);
     setSort("Sort by Popularity");
   };
+
+  // The filter fields, rendered in the desktop column and (with other ids) in the phone sheet.
+  const filterFields = (idp: string) => (
+    <>
+      <div>
+        <Label htmlFor={`${idp}-search`}>Search</Label>
+        <Input
+          id={`${idp}-search`}
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search treks, regions…"
+        />
+      </div>
+      <div>
+        <Label htmlFor={`${idp}-month`}>When are you travelling?</Label>
+        <Select id={`${idp}-month`} value={month} onChange={(e) => setMonth(Number(e.target.value))}>
+          <option value={-1}>Any month</option>
+          {MONTH_NAMES.map((m, i) => <option key={m} value={i}>{m}</option>)}
+        </Select>
+      </div>
+      <div>
+        <Label htmlFor={`${idp}-destination`}>Destination</Label>
+        <Select id={`${idp}-destination`} value={destination} onChange={(e) => setDestination(e.target.value)}>
+          <option value="">All Destinations</option>
+          {destinations.map((d) => <option key={d.slug} value={d.slug}>{d.name}</option>)}
+        </Select>
+      </div>
+      <div>
+        <Label htmlFor={`${idp}-region`}>Region</Label>
+        <Select id={`${idp}-region`} value={region} onChange={(e) => setRegion(e.target.value)}>
+          {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+        </Select>
+      </div>
+      <div>
+        <Label htmlFor={`${idp}-difficulty`}>Difficulty</Label>
+        <Select id={`${idp}-difficulty`} value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
+          {DIFFICULTIES.map((d) => <option key={d} value={d}>{d}</option>)}
+        </Select>
+      </div>
+      <div>
+        <Label htmlFor={`${idp}-duration`}>Duration</Label>
+        <Select id={`${idp}-duration`} value={durationIdx} onChange={(e) => setDurationIdx(Number(e.target.value))}>
+          {DURATION_OPTIONS.map((d, i) => <option key={i} value={i}>{d.label}</option>)}
+        </Select>
+      </div>
+      <div>
+        <Label htmlFor={`${idp}-price`}>Price Range</Label>
+        <Select id={`${idp}-price`} value={priceIdx} onChange={(e) => setPriceIdx(Number(e.target.value))}>
+          {PRICE_OPTIONS.map((p, i) => <option key={i} value={i}>{p.label}</option>)}
+        </Select>
+      </div>
+    </>
+  );
 
   return (
     <main id="main" className="min-h-screen bg-white dark:bg-background">
@@ -205,79 +284,15 @@ export default function TreksPage() {
       {/* Main Content */}
       <section className="py-section-sm mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-12">
-          {/* Filters: hairlines, no panel. A collapsible row on phones, a sticky column on desktop. */}
-          <aside className="lg:w-60 lg:shrink-0">
-            <div className="border-y border-slate-200 lg:sticky lg:top-24 lg:border-y-0">
-              <button
-                type="button"
-                onClick={() => setFiltersOpen((open) => !open)}
-                aria-expanded={filtersOpen}
-                aria-controls="trek-filter-controls"
-                className="flex min-h-12 w-full items-center justify-between rounded-xl lg:hidden"
-              >
-                <span className="flex items-center gap-2 font-semibold text-foreground">
-                  <svg className="h-5 w-5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-                  </svg>
-                  Filters
-                </span>
-                <svg className={`h-4 w-4 text-muted transition-transform duration-150 ease-out motion-reduce:transition-none ${filtersOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
-              </button>
-              <div className="mb-5 hidden border-b border-slate-200 pb-3 lg:block">
+          {/* Filters: a sticky column on desktop; on phones a "Filters" button opens them in a bottom sheet. */}
+          <aside className="hidden lg:block lg:w-60 lg:shrink-0">
+            <div className="lg:sticky lg:top-24">
+              <div className="mb-5 border-b border-slate-200 pb-3">
                 <h3 className="text-2xl font-medium text-foreground">Filters</h3>
               </div>
-              <div id="trek-filter-controls" className={`${filtersOpen ? "block" : "hidden"} space-y-5 pb-5 pt-1 lg:block lg:pb-0 lg:pt-0`}>
-                <div>
-                  <Label htmlFor="trek-search">Search</Label>
-                  <Input
-                    id="trek-search"
-                    type="search"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search treks, regions…"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="trek-month">When are you travelling?</Label>
-                  <Select id="trek-month" value={month} onChange={(e) => setMonth(Number(e.target.value))}>
-                    <option value={-1}>Any month</option>
-                    {MONTH_NAMES.map((m, i) => <option key={m} value={i}>{m}</option>)}
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="trek-destination">Destination</Label>
-                  <Select id="trek-destination" value={destination} onChange={(e) => setDestination(e.target.value)}>
-                    <option value="">All Destinations</option>
-                    {destinations.map((d) => <option key={d.slug} value={d.slug}>{d.name}</option>)}
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="trek-region">Region</Label>
-                  <Select id="trek-region" value={region} onChange={(e) => setRegion(e.target.value)}>
-                    {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="trek-difficulty">Difficulty</Label>
-                  <Select id="trek-difficulty" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
-                    {DIFFICULTIES.map((d) => <option key={d} value={d}>{d}</option>)}
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="trek-duration">Duration</Label>
-                  <Select id="trek-duration" value={durationIdx} onChange={(e) => setDurationIdx(Number(e.target.value))}>
-                    {DURATION_OPTIONS.map((d, i) => <option key={i} value={i}>{d.label}</option>)}
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="trek-price">Price Range</Label>
-                  <Select id="trek-price" value={priceIdx} onChange={(e) => setPriceIdx(Number(e.target.value))}>
-                    {PRICE_OPTIONS.map((p, i) => <option key={i} value={i}>{p.label}</option>)}
-                  </Select>
-                </div>
-                <Button variant="link" onClick={clearFilters} className="h-11 px-0 text-emerald-700 hover:text-emerald-800">
+              <div className="space-y-5">
+                {filterFields("trek")}
+                <Button variant="link" onClick={clearFilters} className="h-11 px-0">
                   Clear All Filters
                 </Button>
               </div>
@@ -288,6 +303,34 @@ export default function TreksPage() {
           <div className="min-w-0 flex-1">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <p className="text-sm text-muted sm:text-base">Showing <span className="font-heading text-lg font-medium tabular-nums text-foreground">{filtered.length}</span> of {treks.length} adventures</p>
+              {/* Phones: filters open in a bottom sheet, with the live count on its button. */}
+              <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="outline" className="w-full gap-2 sm:w-auto lg:hidden">
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden />
+                    Filters
+                    {activeFilters.length > 0 && (
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-xs font-semibold tabular-nums text-white">
+                        {activeFilters.length}
+                      </span>
+                    )}
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="bottom" tone="light" title="Filters" className="lg:hidden">
+                  <div className="space-y-5 px-6 pb-4 pt-2">{filterFields("trek-sheet")}</div>
+                  {/* Sticky footer: the result count is the button, so the sheet never hides what a change did. */}
+                  <div className="sticky bottom-0 mt-auto flex items-center gap-3 border-t border-slate-200 bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+                    <Button variant="ghost" onClick={clearFilters} className="shrink-0">
+                      Clear all
+                    </Button>
+                    <SheetClose asChild>
+                      <Button variant="lime" className="flex-1">
+                        {filtered.length === 0 ? "No treks match" : `Show ${filtered.length} ${filtered.length === 1 ? "trek" : "treks"}`}
+                      </Button>
+                    </SheetClose>
+                  </div>
+                </SheetContent>
+              </Sheet>
               <Select aria-label="Sort treks" value={sort} onChange={(e) => setSort(e.target.value)} wrapperClassName="w-full sm:w-auto" className="sm:w-64">
                 {SORT_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
               </Select>
@@ -300,7 +343,7 @@ export default function TreksPage() {
                     key={f.label}
                     type="button"
                     onClick={f.clear}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 text-sm text-emerald-800 transition-colors duration-150 ease-out hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-forest/15 bg-glacier px-3 text-sm font-medium text-forest transition-colors duration-150 ease-out hover:bg-sage/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss"
                   >
                     {f.label}
                     <span aria-hidden>×</span>

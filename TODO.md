@@ -6,8 +6,9 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 
 ## 0. Redesign ("Alpine Liquid Glass", Dec 2026)
 - [x] ~~**Dev PR 1:** palette, glass materials, two fonts, floating glass navbar, framed hero with adventure finder, fewer home sections.~~ (18 Dec, branch `claude/project-thread-fov8kt`.)
-- [ ] **You:** review PR 1 on its Vercel preview and merge when happy (merging puts it live).
-- [ ] **Dev PR 2:** trek list filters with a phone filter sheet; trek page sticky booking summary; Snow School glacier variant (Winter/Summer switch, facts strip from our data only); a phone glass action dock replacing the floating WhatsApp and search buttons.
+- [x] ~~**Dev PR 2:** trek list filter sheet; glass booking bars; Snow School glacier colours and facts strip; phone glass dock.~~ (18 Dec, branch `claude/project-thread-fov8kt`.)
+- [ ] **You:** review PR 2 on its Vercel preview and merge when happy (merging puts it live).
+- [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
 
 ## 1. Before real customers can pay (You)

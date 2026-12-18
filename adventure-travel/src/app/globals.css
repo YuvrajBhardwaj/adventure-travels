@@ -14,7 +14,7 @@
   --color-foreground: #101A16; /* pine black */
   --color-primary: #10B981; /* emerald: supporting accent (icons, small highlights) */
   --color-accent: #F59E0B;
-  --color-secondary: #0EA5E9;
+  --color-secondary: #2D7D65; /* = sky-600 (glacier) */
   --color-cta: #CBE88B; /* = lime */
   --color-card: #FFFFFF;
   --color-muted: #5B6862;
@@ -52,6 +52,21 @@
   --color-slate-800: #25302B;
   --color-slate-900: #16201C;
   --color-slate-950: #0B1410;
+
+  /* Tailwind's sky scale, re-tinted to glacier tones: sky-* is the Snow School's winter
+     accent across the site, so this one swap moves it from blue to the palette's glacier
+     mint and moss. 600 and darker pass 4.5:1 with white text. */
+  --color-sky-50: #F0F8F4;
+  --color-sky-100: #E1F2EA;
+  --color-sky-200: #C6E6D8;
+  --color-sky-300: #9DD2BD;
+  --color-sky-400: #6BB89D;
+  --color-sky-500: #3F9A7E;
+  --color-sky-600: #2D7D65;
+  --color-sky-700: #236451;
+  --color-sky-800: #1C4F41;
+  --color-sky-900: #163F35;
+  --color-sky-950: #0C2620;
 
   /* Motion easing (src/lib/motion.ts mirrors these): `ease-out` for anything
      entering or moving into place, `ease-in-out` for leaving and cross-fades. */

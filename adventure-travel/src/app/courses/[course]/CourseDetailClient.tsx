@@ -583,7 +583,7 @@ export default function CourseDetailClient({ course }: Props) {
           {/* Main Content (min-w-0 lets the column shrink beside the sidebar instead of widening the page at 1024px) */}
           <div className="min-w-0 flex-1">
             {/* Tab Navigation */}
-            <div className="sticky top-16 z-30 mb-8 border-b border-slate-200 bg-background/90 backdrop-blur-md">
+            <div className="sticky top-[4.25rem] z-30 mb-8 border-b sm:top-[4.5rem] border-slate-200 bg-background/90 backdrop-blur-md">
               <div role="tablist" aria-label="Course details" className="flex overflow-x-auto">
                 {TAB_LIST.map((t, i) => (
                   <button
@@ -1295,16 +1295,16 @@ export default function CourseDetailClient({ course }: Props) {
         </div>
       </section>
 
-      {/* Fixed mobile booking band — price + CTA always reachable on phones */}
+      {/* Phones: a floating glacier-glass booking bar (the Snow School's light glass), inset from the edges. */}
       <div
         data-fixed-bottom-bar
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        className="glass-glacier fixed inset-x-2 bottom-2 z-40 rounded-2xl lg:hidden"
+        style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="flex items-center gap-3 px-4 py-3">
-          <div className="flex-shrink-0">
-            <div className="text-[11px] leading-none text-slate-500">{selectedTier ? (stay === "full" ? "With stay" : "No stay") : "From"}</div>
-            <div className="text-lg font-bold leading-tight text-slate-900">
+        <div className="flex items-center gap-2.5 px-3 py-2.5">
+          <div className="flex-shrink-0 pl-1">
+            <div className="text-[11px] leading-none text-slate-600">{selectedTier ? (stay === "full" ? "With stay" : "No stay") : "From"}</div>
+            <div className="text-lg font-bold leading-tight tabular-nums text-forest-deep">
               <Price inr={total} />
             </div>
           </div>
@@ -1312,11 +1312,11 @@ export default function CourseDetailClient({ course }: Props) {
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants({ variant: "outline" }), "flex-shrink-0 border-2 border-emerald-600 px-4 text-emerald-700 hover:bg-emerald-50")}
+            className={cn(buttonVariants({ variant: "outline" }), "flex-shrink-0 border-forest/30 bg-white/60 px-4 text-forest hover:bg-white")}
           >
             WhatsApp
           </a>
-          <Button onClick={() => goToTab("book")} className="min-w-0 flex-1 px-4 font-bold">
+          <Button onClick={() => goToTab("book")} className="min-w-0 flex-1 bg-forest px-4 font-bold hover:bg-forest-deep">
             Book Now →
           </Button>
         </div>

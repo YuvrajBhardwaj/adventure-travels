@@ -11,7 +11,7 @@ import VideoShowcase from "@/components/VideoShowcase";
 import StoriesTestimonials from "@/components/StoriesTestimonials";
 import CallToActionV2 from "@/components/CallToActionV2";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import MobileSearchButton from "@/components/MobileSearchButton";
+import MobileDock from "@/components/MobileDock";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import WelcomeChooser from "@/components/WelcomeChooser";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -46,8 +46,9 @@ export default function Home() {
           <FAQV2 />
           <CallToActionV2 />
         </div>
-        <FloatingWhatsApp />
-        <MobileSearchButton />
+        {/* Tablets and desktop keep the round WhatsApp button; phones get the dock instead. */}
+        <FloatingWhatsApp className="max-md:hidden" />
+        <MobileDock />
       </main>
     </SmoothScrollProvider>
   );
