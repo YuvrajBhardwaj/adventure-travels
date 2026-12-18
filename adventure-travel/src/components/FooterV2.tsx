@@ -183,7 +183,7 @@ export default function FooterV2() {
   );
 
   return (
-    <footer className="frame relative mb-2 bg-navy-deep text-white sm:mb-3">
+    <footer className="frame relative bg-navy-deep text-white">
       <div className="mx-auto max-w-7xl px-4 pb-6 pt-10 sm:px-6 md:pt-14 lg:px-8">
         {/* Desktop and tablet */}
         <StaggerContainer className="hidden gap-8 md:grid md:grid-cols-2 lg:grid-cols-12 lg:gap-10" staggerDelay={0.05}>

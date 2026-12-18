@@ -53,7 +53,7 @@ const STEP_HEIGHT = [
 
 export default function FindYourTrek() {
   return (
-    <section className="relative bg-background py-20 md:py-28">
+    <section className="relative bg-background py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeUp>
           <p className="sr-only">FIND YOUR TREK</p>

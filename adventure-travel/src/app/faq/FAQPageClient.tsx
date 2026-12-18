@@ -548,7 +548,7 @@ export default function FAQPage() {
     "inline-flex min-h-11 items-center gap-2.5 rounded-xl text-base font-semibold text-white underline underline-offset-4 outline-none transition-colors duration-150 ease-out hover:text-white/80 focus-visible:ring-2 focus-visible:ring-white";
 
   return (
-    <div className="min-h-screen bg-white dark:bg-background">
+    <div className="min-h-screen bg-background">
       {/* ─── Header: words only, left aligned ─── */}
       <section className="border-b border-slate-200 dark:border-white/10">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-36 lg:px-8">
@@ -564,7 +564,7 @@ export default function FAQPage() {
       </section>
 
       {/* ─── Search & Navigation Bar ─── */}
-      <section className="sticky top-20 z-30 bg-white dark:bg-card border-b border-slate-100 dark:border-white/10 py-3 sm:py-4 shadow-sm">
+      <section className="sticky top-20 z-30 rounded-2xl border border-slate-200 bg-white py-3 shadow-sm sm:py-4 dark:border-white/10 dark:bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
           {/* Search Bar */}
           <div className="relative w-full sm:w-72 flex-shrink-0">

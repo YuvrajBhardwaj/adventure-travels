@@ -17,9 +17,9 @@ const a = "font-semibold text-emerald-700 underline underline-offset-4 hover:tex
 
 export default function PrivacyPage() {
   return (
-    <main id="main" className="min-h-screen bg-white">
+    <main id="main" className="min-h-screen bg-background">
       <JsonLd graph={[webPageLd("WebPage", "/privacy", "Privacy Policy", DESCRIPTION), breadcrumbLd([["Privacy Policy", "/privacy"]])]} />
-      <header className="frame mt-2 sm:mt-3 bg-navy text-white">
+      <header className="frame bg-navy text-white">
         <div className="mx-auto max-w-3xl px-4 pb-12 pt-28 sm:px-6 lg:pb-16 lg:pt-36">
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-white/60">
             <Link href="/" className="inline-flex min-h-11 items-center transition-colors duration-150 ease-out hover:text-white">Home</Link>

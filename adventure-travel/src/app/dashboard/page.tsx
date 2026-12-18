@@ -344,7 +344,7 @@ export default function DashboardPage() {
   );
 
   return (
-    <DarkScope className="min-h-screen bg-navy px-4 pb-12 pt-24 sm:px-6">
+    <DarkScope className="frame min-h-screen bg-navy px-4 pb-12 pt-24 sm:px-6">
       <div className="mx-auto max-w-4xl">
         {/* Header */}
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

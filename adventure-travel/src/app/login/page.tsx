@@ -85,7 +85,7 @@ export default function LoginPage() {
   };
 
   return (
-    <DarkScope className="flex min-h-screen items-center justify-center bg-navy px-4 pb-12 pt-24 sm:px-6">
+    <DarkScope className="frame flex min-h-screen items-center justify-center bg-navy px-4 pb-12 pt-24 sm:px-6">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <h1 className="font-heading text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">Welcome Back</h1>

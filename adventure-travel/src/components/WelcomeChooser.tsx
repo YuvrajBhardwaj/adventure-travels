@@ -96,7 +96,7 @@ export default function WelcomeChooser() {
   const active = tiles.find((t) => t.id === activeId) ?? tiles[0];
 
   return (
-    <section aria-labelledby="where-to-heading" className="relative bg-background py-20 md:py-28">
+    <section aria-labelledby="where-to-heading" className="relative bg-background py-section">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="min-w-0 lg:col-span-4">
           {/* the page's one small label */}

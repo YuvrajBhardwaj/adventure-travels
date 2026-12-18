@@ -22,7 +22,7 @@ const HAIRLINE = "border-slate-200 dark:border-white/10";
 
 export default function CancellationPolicyPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-background">
+    <div className="min-h-screen bg-background">
       {/* ─── Header: words only, left aligned ─── */}
       <section className={`border-b ${HAIRLINE}`}>
         <div className="mx-auto max-w-6xl px-4 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-36 lg:px-8">

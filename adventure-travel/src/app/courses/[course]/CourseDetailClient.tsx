@@ -523,7 +523,7 @@ export default function CourseDetailClient({ course }: Props) {
       <WallpaperCarousel
         slides={heroSlides}
         label={`Photos from the ${course.name}`}
-        className="frame mt-2 min-h-[82vh] sm:mt-3"
+        className="frame min-h-[82vh]"
         scrimClassName="bg-gradient-to-t from-black/80 via-black/35 to-black/45"
         controlsClassName="bottom-7 sm:bottom-12"
       >

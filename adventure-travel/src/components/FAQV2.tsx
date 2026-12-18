@@ -64,7 +64,7 @@ export default function FAQV2() {
   }, [searchQuery]);
 
   return (
-    <section className="bg-background py-20 md:py-28">
+    <section className="bg-background py-section">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <FadeUp className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">

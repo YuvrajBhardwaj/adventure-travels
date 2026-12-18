@@ -201,23 +201,41 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ========== PAGE FRAME ==========
-   One gutter for the whole site: the floating navbar sits 0.5rem (0.75rem from sm) in from
-   the window, so every full-width dark or photo block (heroes, dark bands, the footer) does
-   the same, with the same rounded corners. Light sections stay full width: they are the page.
+/* ========== PAGE GUTTER AND FRAME ==========
+   One inset for the whole site, the same as the floating navbar: 0.5rem on phones,
+   0.75rem from sm. `site-gutter` (layout.tsx) pads every page and the footer by it, so
+   no section touches the window edge. Any block with its own background (heroes, dark
+   bands, white or tinted sections, the footer) takes `frame`: rounded corners, and the
+   same gutter above and below, so blocks stack like cards with even gaps.
    overflow: clip (not hidden) rounds the corners without breaking sticky children. */
+:root {
+  --gutter: 0.5rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 0.75rem;
+  }
+}
 @layer components {
+  .site-gutter {
+    padding-inline: var(--gutter);
+  }
   .frame {
-    margin-inline: 0.5rem;
+    margin-block: var(--gutter);
     border-radius: 1.5rem;
     overflow: clip;
   }
   @media (min-width: 40rem) {
     .frame {
-      margin-inline: 0.75rem;
       border-radius: 1.75rem;
     }
   }
+}
+
+/* One vertical rhythm for every section: 4rem on phones, 6rem from md. */
+/* Two plain (unframed) sections in a row share one gap instead of stacking two. */
+section.py-section:not(.frame) + section.py-section:not(.frame) {
+  padding-top: 0;
 }
 
 /* ========== SCROLLBAR ========== */
@@ -241,26 +259,26 @@ h1, h2, h3, h4, h5, h6 {
 /* ========== SECTION SPACING ========== */
 
 .py-section {
-  padding-top: 100px;
-  padding-bottom: 100px;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 768px) {
   .py-section {
-    padding-top: 140px;
-    padding-bottom: 140px;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
   }
 }
 
 .py-section-sm {
-  padding-top: 60px;
-  padding-bottom: 60px;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 768px) {
   .py-section-sm {
-    padding-top: 80px;
-    padding-bottom: 80px;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
   }
 }
 

@@ -14,7 +14,7 @@ const LINKS = [
 
 export default function NotFound() {
   return (
-    <main id="main" className="flex min-h-screen items-center bg-navy text-white">
+    <main id="main" className="frame flex min-h-screen items-center bg-navy text-white">
       <div className="mx-auto max-w-2xl px-4 pb-16 pt-28 sm:px-6 lg:pt-36">
         <p className="font-nav text-xs uppercase tracking-[0.14em] text-white/60">Error 404</p>
         <h1 className="mt-3 font-heading text-4xl font-medium tracking-[-0.02em] sm:text-5xl">This trail doesn&apos;t go anywhere</h1>

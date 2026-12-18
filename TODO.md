@@ -8,7 +8,9 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**Dev PR 1:** palette, glass materials, two fonts, floating glass navbar, framed hero with adventure finder, fewer home sections.~~ (18 Dec, branch `claude/project-thread-fov8kt`.)
 - [x] ~~**Dev PR 2:** trek list filter sheet; glass booking bars; Snow School glacier colours and facts strip; phone glass dock.~~ Merged and live 18 Dec. (18 Dec, branch `claude/project-thread-fov8kt`.)
 - [x] ~~**Dev PR 3:** compact footer, iOS-style phone menu, one page gutter, phone press and page motion.~~ (18 Dec, branch `claude/project-thread-fov8kt`.)
-- [ ] **You:** review PR 3 on its Vercel preview and merge when happy (merging puts it live).
+- [x] ~~**Dev PR 3**~~ merged and live 18 Dec.
+- [x] ~~**Dev PR 4:** one side gutter and one vertical rhythm on every page.~~ (18 Dec, branch `claude/project-thread-fov8kt`.)
+- [ ] **You:** review PR 4 on its Vercel preview and merge when happy (merging puts it live).
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
 

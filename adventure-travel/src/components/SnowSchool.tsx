@@ -24,7 +24,7 @@ export default function SnowSchool() {
   ];
 
   return (
-    <section className="relative bg-background py-20 md:py-28">
+    <section className="relative bg-background py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* The section opens on the mountain: the title sits on the photo */}
         <div className="relative isolate aspect-[4/5] overflow-hidden rounded-2xl bg-navy sm:aspect-[16/9] lg:aspect-[2/1]">

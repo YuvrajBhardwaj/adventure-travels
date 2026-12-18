@@ -11,7 +11,7 @@ export default function StoriesTestimonials() {
   const [firstStory, ...moreStories] = featuredStories;
 
   return (
-    <section className="relative bg-card py-20 md:py-28">
+    <section className="frame relative bg-card py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="sr-only">FROM THE TRAIL</p>
         <FadeUp>

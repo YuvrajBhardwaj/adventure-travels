@@ -18,7 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const FAQV2 = dynamic(() => import("@/components/FAQV2"), {
   loading: () => (
-    <div className="bg-background py-20 md:py-28">
+    <div className="bg-background py-section">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <Skeleton className="h-40 rounded-2xl lg:col-span-4" />
         <Skeleton className="h-64 rounded-2xl lg:col-span-8" />

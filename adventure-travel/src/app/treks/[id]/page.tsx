@@ -15,7 +15,7 @@ function TrekGuides({ trek }: { trek: (typeof treks)[number] }) {
   );
   if (!list.length) return null;
   return (
-    <section aria-labelledby="trek-guides" className="border-t border-slate-200 bg-white">
+    <section aria-labelledby="trek-guides" className="frame bg-white">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <h2 id="trek-guides" className="font-heading text-2xl font-medium tracking-[-0.02em] text-slate-900 sm:text-3xl">Guides</h2>
         <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
