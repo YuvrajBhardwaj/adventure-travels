@@ -646,7 +646,7 @@ export default function Navbar() {
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[24px] bg-lime px-4 text-[15px] font-semibold text-forest-deep transition-[background-color,transform] duration-150 ease-out hover:bg-lime-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:active:scale-100"
+              className="liquid-glass flex min-h-12 w-full items-center justify-center gap-2 rounded-[24px] bg-lime px-4 text-[15px] font-semibold text-forest-deep transition-[background-color,transform] duration-150 ease-out hover:bg-lime-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:active:scale-100"
             >
               <WhatsAppIcon className="h-5 w-5" />
               Chat with us on WhatsApp

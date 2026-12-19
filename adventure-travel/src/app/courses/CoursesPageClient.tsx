@@ -90,30 +90,28 @@ export default function CoursesPageClient() {
         <div className="absolute inset-0 bg-gradient-to-b from-navy-hero/80 via-navy-hero/25 to-navy-hero/95" />
         <Snowfall />
 
-        {/* Slide dots — the visible bar sits inside a 44px-tall hit area */}
-        <div className="absolute right-4 top-24 z-20 flex sm:right-5">
-          <span aria-hidden className="flex h-11 items-center gap-1.5 sm:hidden">
-            {HERO_MEDIA.map((_, i) => (
-              <span key={i} className={cn("block h-1.5 rounded-full", i === idx ? "w-6 bg-white" : "w-1.5 bg-white/40")} />
-            ))}
+        {/* Slide counter (polish pass 2): too many photos for a row of dots, so "3 / 30" with
+            previous / next buttons (44px targets). */}
+        <div className="absolute right-3 top-24 z-20 flex items-center rounded-full bg-black/20 backdrop-blur-sm sm:right-5">
+          <button
+            type="button"
+            aria-label="Previous photo"
+            onClick={() => setIdx((i) => (i - 1 + HERO_MEDIA.length) % HERO_MEDIA.length)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 transition-colors duration-150 ease-out hover:text-white"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <span className="font-nav text-xs font-semibold tabular-nums text-white">
+            {idx + 1} <span className="text-white/60">/ {HERO_MEDIA.length}</span>
           </span>
-          {HERO_MEDIA.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Go to slide ${i + 1}`}
-              onClick={() => setIdx(i)}
-              // 24px-wide hit areas (WCAG 2.5.8); phones get the indicator below instead, too many to fit as targets.
-              className="group hidden h-11 min-w-6 items-center justify-center rounded-full sm:flex"
-            >
-              <span
-                className={cn(
-                  "block h-1.5 rounded-full transition-colors duration-150 ease-out motion-reduce:transition-none",
-                  i === idx ? "w-6 bg-white" : "w-1.5 bg-white/40 group-hover:bg-white/70"
-                )}
-              />
-            </button>
-          ))}
+          <button
+            type="button"
+            aria-label="Next photo"
+            onClick={() => setIdx((i) => (i + 1) % HERO_MEDIA.length)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 transition-colors duration-150 ease-out hover:text-white"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+          </button>
         </div>
 
         {/* Copy */}
@@ -164,7 +162,7 @@ export default function CoursesPageClient() {
           </p>
         </FadeUp>
 
-        <StaggerContainer className="flex flex-col gap-8 sm:gap-14">
+        <StaggerContainer className="grid gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-1 lg:gap-14">
           {courses.map((course, i) => {
             const displayPrice = course.tiers ? Math.min(...course.tiers.map((t) => t.priceBase)) : course.price;
             const flip = i % 2 === 1;
@@ -197,15 +195,15 @@ export default function CoursesPageClient() {
                   </div>
 
                   <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
-                    <p className="font-heading text-4xl font-semibold leading-none tracking-[-0.03em] text-slate-900 sm:text-6xl">
-                      {course.duration}
-                    </p>
-                    <p className="mt-2 font-heading text-lg text-sky-700 sm:mt-3 sm:text-2xl">{course.dates}</p>
-
-                    <h3 className="mt-4 font-heading text-xl sm:mt-6 font-semibold text-slate-900 underline-offset-4 group-hover:underline">
+                    {/* The course name leads; duration and season are the facts under it (polish pass 2). */}
+                    <h3 className="font-heading text-2xl font-semibold leading-tight tracking-[-0.02em] text-slate-900 underline-offset-4 group-hover:underline sm:text-3xl lg:text-4xl">
                       {course.name}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                      <span className="rounded-full bg-sky-100 px-2.5 py-1 font-semibold text-sky-800">{course.duration}</span>
+                      <span className="text-slate-600">{course.dates}</span>
+                    </p>
+                    <p className="mt-2 text-sm text-slate-500">
                       {course.type} <span aria-hidden className="mx-1.5 text-slate-300">·</span> {course.level}
                     </p>
                     <p className="mt-3 line-clamp-2 text-slate-600">{course.shortDescription}</p>

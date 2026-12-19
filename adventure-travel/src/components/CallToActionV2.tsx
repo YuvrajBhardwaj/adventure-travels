@@ -35,7 +35,7 @@ export default function CallToActionV2() {
                 href="/treks"
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "bg-cta px-8 text-navy-deep shadow-none hover:bg-lime-strong hover:shadow-none"
+                  "bg-cta px-8 text-navy-deep hover:bg-lime-strong"
                 )}
               >
                 Explore Adventures

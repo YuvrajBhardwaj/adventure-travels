@@ -72,7 +72,7 @@ export default function MobileDock() {
             <Snowflake className="h-5 w-5" aria-hidden />
             Snow School
           </Link>
-          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={cn(ITEM, "bg-lime text-forest-deep hover:bg-lime-strong hover:text-forest-deep")}>
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={cn(ITEM, "liquid-glass bg-lime text-forest-deep hover:bg-lime-strong hover:text-forest-deep")}>
             <BrandIcon brand="whatsapp" className="h-5 w-5" />
             WhatsApp
           </a>

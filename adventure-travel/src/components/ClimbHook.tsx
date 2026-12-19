@@ -154,6 +154,12 @@ function Climb() {
           ))}
         </motion.div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep/90 via-forest-deep/35 to-forest-deep/55" aria-hidden />
+        {/* Polish pass 2: the day copy sits top-left over bright snow and the route line, so a
+            soft eased shade from that corner keeps it readable (5:1+ on the brightest photo). */}
+        <div
+          className="absolute inset-0 -z-10 [background:radial-gradient(120%_70%_at_0%_0%,rgb(7_28_21/0.78)_0%,rgb(7_28_21/0.55)_35%,rgb(7_28_21/0.18)_65%,transparent_85%)]"
+          aria-hidden
+        />
 
         {/* The route, its stops and the walker. */}
         <svg viewBox={`0 0 ${box.w} ${box.h}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
@@ -201,7 +207,7 @@ function Climb() {
                   >
                     <p className="font-nav text-sm font-medium text-white/70">{s.kicker}</p>
                     <p className="mt-1 font-heading text-xl text-white sm:text-2xl">{s.title}</p>
-                    <p className="mt-1 text-sm text-white/75 sm:text-base">{s.body}</p>
+                    <p className="mt-1 text-sm text-white/85 [text-shadow:0_1px_10px_rgb(7_28_21/0.6)] sm:text-base">{s.body}</p>
                   </div>
                 ))}
               </div>
