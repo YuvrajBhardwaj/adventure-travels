@@ -69,22 +69,23 @@ export default function WhyTrekWithUs() {
           </div>
         </FadeUp>
 
-        {/* Phones and tablets: icon tiles (first and last run full width on phones); desktop: a numbered, ruled list */}
+        {/* Phones: a row of icon tiles you swipe; tablets: a grid of tiles; desktop: a numbered, ruled list */}
         <motion.ol
           ref={ref}
           initial={false}
           animate={state}
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}
-          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:col-span-7 lg:block lg:border-t lg:border-foreground/20"
+          aria-label="How we keep you safe"
+          data-lenis-prevent-touch
+          className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-7 lg:block lg:border-t lg:border-foreground/20 [&::-webkit-scrollbar]:hidden"
         >
           {POINTS.map(({ title, text, Icon }, i) => (
             <motion.li
               key={title}
               variants={tile}
               className={cn(
-                "flex flex-col rounded-2xl bg-background p-4 ring-1 ring-foreground/[0.07] sm:p-5",
+                "flex w-[72%] max-w-[280px] shrink-0 snap-start flex-col rounded-2xl bg-background p-4 ring-1 ring-foreground/[0.07] sm:w-auto sm:max-w-none sm:p-5",
                 "lg:grid lg:grid-cols-[3.5rem_1fr] lg:gap-x-6 lg:gap-y-1 lg:rounded-none lg:border-b lg:border-foreground/15 lg:bg-transparent lg:p-0 lg:py-7 lg:ring-0",
-                (i === 0 || i === POINTS.length - 1) && "col-span-2 sm:col-span-1"
               )}
             >
               <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100 lg:hidden">

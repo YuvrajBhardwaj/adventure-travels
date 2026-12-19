@@ -154,7 +154,7 @@ export default function CoursesPageClient() {
           </p>
         </FadeUp>
 
-        <StaggerContainer className="flex flex-col gap-10 sm:gap-14">
+        <StaggerContainer className="flex flex-col gap-8 sm:gap-14">
           {courses.map((course, i) => {
             const displayPrice = course.tiers ? Math.min(...course.tiers.map((t) => t.priceBase)) : course.price;
             const flip = i % 2 === 1;
@@ -162,7 +162,7 @@ export default function CoursesPageClient() {
               <StaggerItem key={course.id}>
                 <Link
                   href={`/courses/${course.slug}`}
-                  className="group grid items-center gap-5 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 lg:grid-cols-12 lg:gap-10"
+                  className="group grid items-center gap-4 rounded-2xl sm:gap-5 outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 lg:grid-cols-12 lg:gap-10"
                 >
                   {/* Photo — navy box so there is never an empty white area while it loads */}
                   <div
@@ -187,12 +187,12 @@ export default function CoursesPageClient() {
                   </div>
 
                   <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
-                    <p className="font-heading text-5xl font-semibold leading-none tracking-[-0.03em] text-slate-900 sm:text-6xl">
+                    <p className="font-heading text-4xl font-semibold leading-none tracking-[-0.03em] text-slate-900 sm:text-6xl">
                       {course.duration}
                     </p>
-                    <p className="mt-3 font-heading text-xl text-sky-700 sm:text-2xl">{course.dates}</p>
+                    <p className="mt-2 font-heading text-lg text-sky-700 sm:mt-3 sm:text-2xl">{course.dates}</p>
 
-                    <h3 className="mt-6 font-heading text-xl font-semibold text-slate-900 underline-offset-4 group-hover:underline">
+                    <h3 className="mt-4 font-heading text-xl sm:mt-6 font-semibold text-slate-900 underline-offset-4 group-hover:underline">
                       {course.name}
                     </h3>
                     <p className="mt-1 text-sm text-slate-500">

@@ -980,17 +980,18 @@ function QuickInfo({ trek }: { trek: Trek }) {
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {/* Phones: one grouped list (like iOS Settings), so 11 facts take a third of the height; sm+: tiles. */}
+      <div className="grid grid-cols-1 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:divide-white/10 dark:border-white/10 dark:bg-card sm:grid-cols-3 sm:gap-3 sm:divide-y-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:shadow-none sm:dark:bg-transparent">
         {items.map((item) => (
           <button
             key={item.id}
             onClick={() => setOpenModal({ id: item.id, open: true })}
-            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-900/10 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 dark:border-white/10 dark:bg-card dark:hover:border-emerald-700"
+            className="group relative flex items-center gap-3 overflow-hidden bg-white px-4 py-3 text-left transition-[border-color,box-shadow,transform,background-color] duration-200 ease-out active:bg-slate-50 motion-reduce:transition-none dark:bg-card sm:block sm:rounded-2xl sm:border sm:border-slate-200 sm:p-4 sm:shadow-sm sm:hover:-translate-y-0.5 sm:hover:border-emerald-300 sm:hover:shadow-lg sm:hover:shadow-emerald-900/10 sm:active:translate-y-0 sm:active:bg-white motion-reduce:hover:translate-y-0 sm:dark:border-white/10 sm:dark:hover:border-emerald-700"
           >
-            <div className="flex items-start justify-between">
+            <div className="flex shrink-0 items-start justify-between sm:mb-3">
               <div
                 className={cn(
-                  "mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ring-1 transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+                  "flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ring-1 sm:h-11 sm:w-11 transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100",
                   !item.color && TILE_TONES[item.tone]
                 )}
                 style={
@@ -999,20 +1000,23 @@ function QuickInfo({ trek }: { trek: Trek }) {
                     : undefined
                 }
               >
-                <item.icon className="h-[22px] w-[22px]" strokeWidth={1.75} aria-hidden />
+                <item.icon className="h-5 w-5 sm:h-[22px] sm:w-[22px]" strokeWidth={1.75} aria-hidden />
               </div>
               <ChevronRight
-                className="mt-1 h-4 w-4 text-muted opacity-40 transition-[color,opacity,transform] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-emerald-600 group-hover:opacity-100 motion-reduce:transition-none"
+                className="mt-1 hidden h-4 w-4 sm:block text-muted opacity-40 transition-[color,opacity,transform] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-emerald-600 group-hover:opacity-100 motion-reduce:transition-none"
                 strokeWidth={2.25}
                 aria-hidden
               />
             </div>
-            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted">{item.label}</h4>
-            <p className="mt-0.5 break-words text-[15px] font-bold leading-snug text-foreground">{item.value}</p>
-            {/* Always shown on touch screens; a hover hint where there's a mouse. */}
-            <span className="mt-1 block text-[11px] font-semibold text-emerald-700 transition-opacity duration-150 ease-out pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100">
-              Know more
-            </span>
+            <div className="min-w-0 flex-1">
+              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted">{item.label}</h4>
+              <p className="mt-0.5 break-words text-[15px] font-bold leading-snug text-foreground">{item.value}</p>
+              {/* Tiles: always shown on touch screens; a hover hint where there's a mouse. The phone list uses the chevron. */}
+              <span className="mt-1 hidden text-[11px] font-semibold text-emerald-700 transition-opacity duration-150 ease-out pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100 sm:block">
+                Know more
+              </span>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-muted opacity-60 sm:hidden" strokeWidth={2.25} aria-hidden />
           </button>
         ))}
       </div>
@@ -1592,7 +1596,7 @@ function GalleryTab({ trek }: { trek: Trek }) {
             {isVideo(img) ? (
               <LazyVideo src={img} muted className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             ) : (
-              <SmartImage src={img} alt={`${trek.name}, photo ${i + 1}`} className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+              <SmartImage src={img} alt={`${trek.name}, photo ${i + 1}`} sizes="(min-width: 768px) 33vw, 50vw" className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
               {isVideo(img) ? (

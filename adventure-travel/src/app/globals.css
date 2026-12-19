@@ -175,28 +175,51 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ========== TOUCH PRESS FEEDBACK ==========
-   On phones and tablets, buttons and tappable cards dip slightly while pressed, like iOS.
+/* ========== PRESS FEEDBACK (compress, then spring back) ==========
+   Buttons dip slightly while pressed and spring back on release, like iOS. On phones and
+   tablets links and tappable cards do it too; with a mouse only buttons do, so text links
+   don't wobble. The dip is quick; the release uses a spring curve with a tiny overshoot.
    Uses the standalone `scale` property in the base layer, so any element with its own
-   scale or transition utility keeps those. Off with reduced motion and for mice. */
+   scale or transition utility keeps those. Off with reduced motion. */
 @layer base {
+  :root {
+    --ease-spring: linear(0, 0.3 6%, 0.86 16%, 1.08 25%, 1.1 30%, 1.05 40%, 0.99 52%, 1 70%, 1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button,
+    [role="button"] {
+      transition-property: scale, color, background-color, border-color, opacity, box-shadow;
+      transition-duration: 450ms, 150ms, 150ms, 150ms, 150ms, 150ms;
+      transition-timing-function: var(--ease-spring), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out);
+    }
+    button:active:not(:disabled),
+    [role="button"]:active {
+      scale: 0.97;
+      transition-duration: 90ms, 150ms, 150ms, 150ms, 150ms, 150ms;
+      transition-timing-function: var(--ease-out);
+    }
+  }
   @media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    a,
+    summary,
+    label:has(> input[type="radio"]) {
+      transition-property: scale, color, background-color, border-color, opacity;
+      transition-duration: 450ms, 150ms, 150ms, 150ms, 150ms;
+      transition-timing-function: var(--ease-spring), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out);
+    }
     a,
     button,
     summary,
     [role="button"],
     label:has(> input[type="radio"]) {
-      transition-property: scale, color, background-color, border-color, opacity;
-      transition-duration: 150ms;
-      transition-timing-function: var(--ease-out);
       -webkit-tap-highlight-color: transparent;
     }
     a:active,
-    button:active:not(:disabled),
     summary:active,
-    [role="button"]:active,
     label:has(> input[type="radio"]):active {
       scale: 0.97;
+      transition-duration: 90ms, 150ms, 150ms, 150ms, 150ms;
+      transition-timing-function: var(--ease-out);
     }
   }
 }
@@ -232,7 +255,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* One vertical rhythm for every section: 4rem on phones, 6rem from md. */
+/* One vertical rhythm for every section: 3rem on phones, 4rem from sm, 6rem from md. */
 /* Two plain (unframed) sections in a row share one gap instead of stacking two. */
 section.py-section:not(.frame) + section.py-section:not(.frame) {
   padding-top: 0;
@@ -258,24 +281,23 @@ section.py-section:not(.frame) + section.py-section:not(.frame) {
 
 /* ========== SECTION SPACING ========== */
 
-.py-section {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+/* 3rem on phones (shorter pages), 4rem from sm, 6rem from md. -sm is the same scale. */
+.py-section,
+.py-section-sm {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
-@media (min-width: 768px) {
-  .py-section {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+@media (min-width: 640px) {
+  .py-section,
+  .py-section-sm {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
   }
 }
 
-.py-section-sm {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
-
 @media (min-width: 768px) {
+  .py-section,
   .py-section-sm {
     padding-top: 6rem;
     padding-bottom: 6rem;
@@ -375,6 +397,11 @@ section.py-section:not(.frame) + section.py-section:not(.frame) {
   overflow: hidden;
   animation: skeleton-in 0.2s ease-out 150ms both;
 }
+/* This rule is unlayered, so it beat Tailwind's `absolute`: image placeholders collapsed to 0px
+   high and never showed. Keep an explicit `absolute` placeholder absolute. */
+.ui-skeleton.absolute {
+  position: absolute;
+}
 
 .ui-skeleton::after {
   content: "";
@@ -383,6 +410,21 @@ section.py-section:not(.frame) + section.py-section:not(.frame) {
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
   animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Photo slots: a solid, visible base and a soft diagonal sweep, like Apple's image placeholders. */
+.ui-skeleton-photo {
+  /* literal: @theme inline emits no --color-slate-* variables at runtime */
+  background-color: #dce3dc;
+  animation-delay: 0ms;
+}
+.ui-skeleton-photo::after {
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.55) 50%, transparent 80%);
+  animation-duration: 1.4s;
+}
+
+.dark .ui-skeleton-photo {
+  background-color: rgb(255 255 255 / 0.06);
 }
 
 .dark .ui-skeleton::after {

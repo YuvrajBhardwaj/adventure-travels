@@ -125,7 +125,7 @@ function Climb() {
   const shown = animate ? stage : summitIdx;
 
   return (
-    <div ref={wrapRef} className={cn("relative", animate && "h-[300vh] sm:h-[360vh]")}>
+    <div ref={wrapRef} className={cn("relative", animate && "h-[240vh] sm:h-[360vh]")}>
       <section
         ref={boxRef}
         aria-labelledby="climb-heading"

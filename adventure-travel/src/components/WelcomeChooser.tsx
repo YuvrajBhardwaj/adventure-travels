@@ -10,7 +10,8 @@ import Price from "@/components/Price";
 import CardSlideshow from "@/components/CardSlideshow";
 import NoPhoto from "@/components/NoPhoto";
 import { TrekPhotoCard } from "@/components/SummerTreksRail";
-import { transition } from "@/lib/motion";
+import CardSlider from "@/components/CardSlider";
+import { SPRING, transition } from "@/lib/motion";
 
 interface PreviewItem {
   key: string;
@@ -39,7 +40,6 @@ function buildTiles(): Tile[] {
   const trekItems = byPopularity(
     [...treks].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
   )
-    .slice(0, 8)
     .map<PreviewItem>((t) => ({
       key: t.slug,
       name: t.name,
@@ -130,12 +130,15 @@ export default function WelcomeChooser() {
                     {tile.label}
                   </span>
                   <span className="font-nav block text-xs tabular-nums text-muted">{tile.sub}</span>
-                  <span
-                    aria-hidden
-                    className={`absolute inset-x-0 bottom-0 h-[2px] origin-left bg-primary transition-transform duration-200 ease-out motion-reduce:transition-none lg:inset-x-0 lg:bottom-auto lg:top-[-1px] ${
-                      isActive ? "scale-x-100" : "scale-x-0"
-                    }`}
-                  />
+                  {/* the highlight slides over to the chosen door */}
+                  {isActive && (
+                    <motion.span
+                      layoutId="where-to-indicator"
+                      aria-hidden
+                      transition={reduceMotion ? { duration: 0 } : SPRING.pill}
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-primary lg:bottom-auto lg:top-[-1px]"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -145,27 +148,32 @@ export default function WelcomeChooser() {
         {/* What's inside the highlighted door */}
         {/* min-w-0: a grid column otherwise grows to fit the card row, so the row never scrolls on phones. */}
         <div className="min-w-0 lg:col-span-8">
-          <div className="flex items-end justify-between gap-4 border-b border-foreground/15 pb-3">
-            <p className="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-muted">Inside {active.label}</p>
-            <Link
-              href={active.href}
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              See all {active.label.toLowerCase()} →
-            </Link>
-          </div>
           <AnimatePresence mode="wait" initial={false}>
-            <motion.ul
+            <motion.div
               key={active.id}
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={reduceMotion ? undefined : { opacity: 0 }}
               transition={transition("base")}
-              data-lenis-prevent-touch
-              className={
+            >
+            <CardSlider
+              label={`Inside ${active.label}`}
+              headerClassName="items-end border-b border-foreground/15 pb-3 mb-5"
+              header={
+                <div className="flex flex-wrap items-center gap-x-5">
+                  <p className="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-muted">Inside {active.label}</p>
+                  <Link
+                    href={active.href}
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    See all {active.label.toLowerCase()} →
+                  </Link>
+                </div>
+              }
+              listClassName={
                 active.items[0]?.trek
-                  ? "mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  : "mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-0 sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden"
+                  ? "pb-3"
+                  : "pb-3 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-0 sm:overflow-visible sm:pb-0"
               }
             >
               {active.items.map((item) => item.trek ? (
@@ -211,7 +219,8 @@ export default function WelcomeChooser() {
                   </Link>
                 </li>
               ))}
-            </motion.ul>
+            </CardSlider>
+            </motion.div>
           </AnimatePresence>
         </div>
       </div>

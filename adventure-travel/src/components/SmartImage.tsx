@@ -19,30 +19,42 @@ export function photoSrcSet(src: unknown) {
 }
 
 /**
- * Drop-in replacement for a plain <img> (research R8). The image is visible
- * from the first paint, with no wait for scripts; until it decodes, a shimmer
- * placeholder shows through underneath and the image simply covers it. The
- * placeholder is removed once the image has loaded, so long lists don't keep
- * animating. The parent must be positioned (`relative`) and sized, so space is
- * reserved and nothing shifts — every image wrapper in this app already is.
+ * Drop-in replacement for a plain <img> (research R8). Until the photo arrives, an Apple-style
+ * shimmer fills its slot; the photo then fades in over it. If it fails, a calm "photo didn't load"
+ * panel takes its place instead of an empty gap. The parent must be positioned (`relative`) and
+ * sized, so space is reserved and nothing shifts — every image wrapper in this app already is.
+ *
+ * First paint: the static HTML shows the image normally (no opacity:0). Only an image still
+ * loading when the page hydrates is faded in, and one already decoded is shown as is.
  *
  * We keep a native <img> (not next/image) to match the existing Unsplash-URL
  * pattern across the site; the lint rule is intentionally suppressed here only.
- *
- * The mount-time `complete` check covers images that decode during hydration,
- * before React attaches onLoad.
  */
 export default function SmartImage({ className, alt = "", onLoad, onError, ...props }: SmartImageProps) {
-  const [settled, setSettled] = useState(false);
+  const [state, setState] = useState<"ssr" | "loading" | "loaded" | "error">("ssr");
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    if (imgRef.current?.complete) setSettled(true);
+    const img = imgRef.current;
+    if (!img) return;
+    // Only a decoded image counts as loaded. A lazy image that hasn't been fetched yet (for
+    // example in a hidden tab panel) also reports `complete` with no pixels: that was the
+    // empty-gallery bug, where the placeholder was dropped before the photo ever arrived.
+    const next = img.complete && img.naturalWidth > 0 ? "loaded" : "loading";
+    setState((s) => (s === "ssr" ? next : s));
   }, []);
 
   return (
     <>
-      {!settled && <Skeleton className="absolute inset-0 z-0 rounded-none" />}
+      {(state === "ssr" || state === "loading") && <Skeleton className="ui-skeleton-photo absolute inset-0 z-0 rounded-none" />}
+      {state === "error" && (
+        <span className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-1.5 bg-slate-100 text-slate-500 dark:bg-white/[0.04] dark:text-white/50" role="img" aria-label={alt ? `${alt} (photo didn't load)` : "Photo didn't load"}>
+          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3 19l6-9 4 6 2-3 6 6M3 19h18" />
+          </svg>
+          <span className="font-nav text-xs">Photo didn&apos;t load</span>
+        </span>
+      )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={imgRef}
@@ -54,14 +66,19 @@ export default function SmartImage({ className, alt = "", onLoad, onError, ...pr
         loading={props.loading ?? "lazy"}
         decoding={props.decoding ?? "async"}
         onLoad={(e) => {
-          setSettled(true);
+          setState("loaded");
           onLoad?.(e);
         }}
         onError={(e) => {
-          setSettled(true);
+          setState("error");
           onError?.(e);
         }}
-        className={cn("relative z-[1]", className)}
+        className={cn(
+          "relative z-[1] transition-opacity duration-500 ease-out motion-reduce:transition-none",
+          state === "loading" && "opacity-0",
+          state === "error" && "invisible",
+          className
+        )}
       />
     </>
   );

@@ -5,11 +5,13 @@ import Link from "@/components/Link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
-import { treks, DIFFICULTY_COLORS } from "@/data/treks";
+import { treks, byPopularity, DIFFICULTY_COLORS } from "@/data/treks";
+import CardSlider from "@/components/CardSlider";
 import { TOURS } from "@/data/tours";
 import DesktopSearch from "@/components/DesktopSearch";
 import Price from "@/components/Price";
 import NoPhoto from "@/components/NoPhoto";
+import SmartImage from "@/components/SmartImage";
 import { ElevationLine } from "@/components/ElevationLine";
 import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -29,7 +31,7 @@ const NAV: { label: string; href: string; menu?: MenuId }[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-// Shown in the Treks menu: treks with our own photos, so the menu shows real trails.
+// Quick chips in the phone menu: treks with our own photos.
 const MENU_TREK_SLUGS = ["kedarkantha", "valley-of-flowers", "har-ki-dun", "kuari-pass"];
 const MENU_TREKS = MENU_TREK_SLUGS.map((s) => treks.find((t) => t.slug === s)).filter((t): t is (typeof treks)[number] => Boolean(t));
 const REGION_LINKS = ["Uttarakhand", "Himachal Pradesh"].map((region) => ({
@@ -388,111 +390,7 @@ export default function Navbar() {
                             label="Treks"
                             className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-navy-deep shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]"
                           >
-                            <div className="mx-auto grid max-w-7xl grid-cols-[220px_1fr] gap-10 px-8 py-8 xl:grid-cols-[240px_1fr]">
-                              <div className="space-y-7">
-                                <div>
-                                  <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By region</p>
-                                  <ul className="space-y-0.5">
-                                    {REGION_LINKS.map((r) => (
-                                      <li key={r.region}>
-                                        <Link
-                                          href={`/treks?region=${encodeURIComponent(r.region)}`}
-                                          onClick={() => setOpenMenu(null)}
-                                          className={cn("-mx-2 flex items-center justify-between rounded-xl px-2 py-1.5 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-out hover:bg-white/[0.06] hover:text-white", ROW_FOCUS)}
-                                        >
-                                          {r.region}
-                                          <span className="text-xs tabular-nums text-white/40">{r.count}</span>
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                                <div>
-                                  <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By difficulty</p>
-                                  <ul className="space-y-0.5">
-                                    {DIFFICULTY_LINKS.map((d) => (
-                                      <li key={d.difficulty}>
-                                        <Link
-                                          href={`/treks?difficulty=${d.difficulty}`}
-                                          onClick={() => setOpenMenu(null)}
-                                          className={cn("-mx-2 flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-[15px] font-medium text-white/85 transition-colors duration-150 ease-out hover:bg-white/[0.06] hover:text-white", ROW_FOCUS)}
-                                        >
-                                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: DIFFICULTY_COLORS[d.difficulty] }} aria-hidden />
-                                          {d.difficulty}
-                                          <span className="ml-auto text-xs tabular-nums text-white/40">{d.count}</span>
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              </div>
-
-                              <div>
-                                <div className="mb-3 flex items-baseline justify-between">
-                                  <p className="font-nav text-xs font-semibold text-white/45">Featured treks</p>
-                                  <Link
-                                    href="/treks"
-                                    onClick={() => setOpenMenu(null)}
-                                    className="group/all flex items-center gap-1.5 rounded-full text-sm font-semibold text-emerald-300 transition-colors duration-150 ease-out hover:text-emerald-200"
-                                  >
-                                    All {treks.length} treks
-                                    <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-out group-hover/all:translate-x-0.5 motion-reduce:transition-none" />
-                                  </Link>
-                                </div>
-                                <ul className="grid grid-cols-4 gap-4">
-                                  {MENU_TREKS.map((t) => (
-                                    <li key={t.slug}>
-                                      <Link href={`/treks/${t.slug}`} onClick={() => setOpenMenu(null)} className="group/card block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
-                                        {/* Same card language as the home trek rail: photo, name over it, big numerals, real elevation line. */}
-                                        <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-white/5">
-                                          {t.image ? (
-                                            // eslint-disable-next-line @next/next/no-img-element
-                                            <img
-                                              src={t.image}
-                                              alt=""
-                                              loading="lazy"
-                                              decoding="async"
-                                              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
-                                            />
-                                          ) : (
-                                            <NoPhoto className="h-full w-full" />
-                                          )}
-                                          <span className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/35 to-transparent" aria-hidden />
-                                          <span className="absolute left-3 top-3 font-nav text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85">{t.difficulty}</span>
-                                          <span className="absolute inset-x-0 bottom-0 block px-3 pb-3">
-                                            <span className="block font-heading text-[17px] font-semibold leading-tight text-white transition-colors duration-150 ease-out group-hover/card:text-emerald-200">{t.name}</span>
-                                            <span className="mt-1.5 flex items-baseline gap-3 font-heading text-white">
-                                              <span className="text-xl font-semibold tabular-nums">{t.days}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> days</span></span>
-                                              <span className="text-xl font-semibold tabular-nums">{t.maxAltitude.toLocaleString("en-IN")}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> m</span></span>
-                                            </span>
-                                            <span className="mt-1.5 block h-5 text-white/80">
-                                              <ElevationLine profile={t.elevationProfile} compact strokeWidth={1.25} />
-                                            </span>
-                                          </span>
-                                        </span>
-                                        <span className="mt-2 block text-[13px] text-white/60">
-                                          from <Price inr={t.price} /> / person
-                                        </span>
-                                      </Link>
-                                    </li>
-                                  ))}
-                                </ul>
-                                <a
-                                  href={WHATSAPP}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/75 transition-colors duration-150 ease-out hover:border-emerald-400/30 hover:bg-emerald-400/[0.06] hover:text-white"
-                                >
-                                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">
-                                    <WhatsAppIcon />
-                                  </span>
-                                  <span>
-                                    <span className="font-semibold text-white">Not sure which trek suits you?</span> Ask our mountain experts on WhatsApp.
-                                  </span>
-                                  <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-white/40" />
-                                </a>
-                              </div>
-                            </div>
+                            <TreksMenu onNavigate={() => setOpenMenu(null)} />
                           </MenuPanel>
                         )}
                       </AnimatePresence>
@@ -778,5 +676,174 @@ function MobileItem({ reduce, className, children }: { reduce: boolean; classNam
     >
       {children}
     </motion.div>
+  );
+}
+
+type TrekFilter = { kind: "region"; value: string } | { kind: "difficulty"; value: string } | null;
+const MENU_ALL_TREKS = byPopularity(treks);
+
+/**
+ * The desktop Treks menu: regions and grades on the left, every trek in a swipeable row on the right.
+ * Pointing at (or tabbing to) a region or grade narrows the row to it; clicking still opens /treks
+ * filtered the same way.
+ */
+function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
+  const reduce = useReducedMotion();
+  const [filter, setFilter] = useState<TrekFilter>(null);
+  const list = filter
+    ? MENU_ALL_TREKS.filter((t) => (filter.kind === "region" ? t.region === filter.value : t.difficulty === filter.value))
+    : MENU_ALL_TREKS;
+  const isOn = (kind: "region" | "difficulty", value: string) => filter?.kind === kind && filter.value === value;
+  const rowClass = (on: boolean) =>
+    cn(
+      "relative isolate -mx-2 flex items-center rounded-xl px-2 py-1.5 text-[15px] font-medium transition-colors duration-150 ease-out hover:bg-white/[0.06] hover:text-white",
+      on ? "text-white" : "text-white/85",
+      ROW_FOCUS
+    );
+
+  return (
+    <div className="mx-auto grid max-w-7xl grid-cols-[220px_minmax(0,1fr)] gap-10 px-8 py-8 xl:grid-cols-[240px_minmax(0,1fr)]">
+      <div className="space-y-7">
+        <div>
+          <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By region</p>
+          <ul className="space-y-0.5">
+            {REGION_LINKS.map((r) => (
+              <li key={r.region}>
+                <Link
+                  href={`/treks?region=${encodeURIComponent(r.region)}`}
+                  onClick={onNavigate}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setFilter({ kind: "region", value: r.region })}
+                  onFocus={() => setFilter({ kind: "region", value: r.region })}
+                  className={cn(rowClass(isOn("region", r.region)), "justify-between")}
+                >
+                  {/* the highlight slides from row to row */}
+                  {isOn("region", r.region) && (
+                    <motion.span layoutId="treks-menu-filter" aria-hidden className="absolute inset-0 -z-10 rounded-xl bg-white/[0.1]" transition={reduce ? { duration: 0 } : SPRING.pill} />
+                  )}
+                  {r.region}
+                  <span className="text-xs tabular-nums text-white/40">{r.count}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By difficulty</p>
+          <ul className="space-y-0.5">
+            {DIFFICULTY_LINKS.map((d) => (
+              <li key={d.difficulty}>
+                <Link
+                  href={`/treks?difficulty=${d.difficulty}`}
+                  onClick={onNavigate}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setFilter({ kind: "difficulty", value: d.difficulty })}
+                  onFocus={() => setFilter({ kind: "difficulty", value: d.difficulty })}
+                  className={cn(rowClass(isOn("difficulty", d.difficulty)), "gap-2.5")}
+                >
+                  {/* the highlight slides from row to row */}
+                  {isOn("difficulty", d.difficulty) && (
+                    <motion.span layoutId="treks-menu-filter" aria-hidden className="absolute inset-0 -z-10 rounded-xl bg-white/[0.1]" transition={reduce ? { duration: 0 } : SPRING.pill} />
+                  )}
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: DIFFICULTY_COLORS[d.difficulty] }} aria-hidden />
+                  {d.difficulty}
+                  <span className="ml-auto text-xs tabular-nums text-white/40">{d.count}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="min-w-0">
+        <CardSlider
+          label={filter ? `${filter.value} treks` : "All treks"}
+          tone="dark"
+          resetKey={filter ? `${filter.kind}:${filter.value}` : "all"}
+          header={
+            <div className="flex items-center gap-3">
+              <p className="font-nav text-xs font-semibold text-white/45" aria-live="polite">
+                {filter ? `${filter.value} · ${list.length} ${list.length === 1 ? "trek" : "treks"}` : `All ${treks.length} treks`}
+              </p>
+              {filter && (
+                <button
+                  type="button"
+                  onClick={() => setFilter(null)}
+                  className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs font-semibold text-white/70 transition-colors duration-150 ease-out hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                >
+                  Show all
+                </button>
+              )}
+              <Link
+                href={filter ? (filter.kind === "region" ? `/treks?region=${encodeURIComponent(filter.value)}` : `/treks?difficulty=${filter.value}`) : "/treks"}
+                onClick={onNavigate}
+                className="group/all flex items-center gap-1.5 rounded-full text-sm font-semibold text-emerald-300 transition-colors duration-150 ease-out hover:text-emerald-200"
+              >
+                Open list
+                <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-out group-hover/all:translate-x-0.5 motion-reduce:transition-none" />
+              </Link>
+            </div>
+          }
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+          {list.map((t) => (
+            <motion.li
+              key={t.slug}
+              layout={!reduce}
+              initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.94 }}
+              transition={SPRING.pill}
+              className="w-[calc((100%-3rem)/4)] shrink-0 snap-start"
+            >
+              <Link href={`/treks/${t.slug}`} onClick={onNavigate} className="group/card block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+                {/* Same card language as the home trek rail: photo, name over it, big numerals, real elevation line. */}
+                <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-white/5">
+                  {t.image ? (
+                    <SmartImage
+                      src={t.image}
+                      alt=""
+                      loading="lazy"
+                      sizes="240px"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
+                    />
+                  ) : (
+                    <NoPhoto className="h-full w-full" />
+                  )}
+                  <span className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-deep via-navy-deep/35 to-transparent" aria-hidden />
+                  <span className="absolute left-3 top-3 z-[2] font-nav text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85">{t.difficulty}</span>
+                  <span className="absolute inset-x-0 bottom-0 z-[2] block px-3 pb-3">
+                    <span className="block font-heading text-[17px] font-semibold leading-tight text-white transition-colors duration-150 ease-out group-hover/card:text-emerald-200">{t.name}</span>
+                    <span className="mt-1.5 flex items-baseline gap-3 font-heading text-white">
+                      <span className="text-xl font-semibold tabular-nums">{t.days}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> days</span></span>
+                      <span className="text-xl font-semibold tabular-nums">{t.maxAltitude.toLocaleString("en-IN")}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> m</span></span>
+                    </span>
+                    <span className="mt-1.5 block h-5 text-white/80">
+                      <ElevationLine profile={t.elevationProfile} compact strokeWidth={1.25} />
+                    </span>
+                  </span>
+                </span>
+                <span className="mt-2 block text-[13px] text-white/60">
+                  from <Price inr={t.price} /> / person
+                </span>
+              </Link>
+            </motion.li>
+          ))}
+          </AnimatePresence>
+        </CardSlider>
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/75 transition-colors duration-150 ease-out hover:border-emerald-400/30 hover:bg-emerald-400/[0.06] hover:text-white"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">
+            <WhatsAppIcon />
+          </span>
+          <span>
+            <span className="font-semibold text-white">Not sure which trek suits you?</span> Ask our mountain experts on WhatsApp.
+          </span>
+          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-white/40" />
+        </a>
+      </div>
+    </div>
   );
 }
