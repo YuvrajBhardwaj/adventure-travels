@@ -17,6 +17,10 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Swipeable photo gallery on trek and course pages; phone menu matches the desktop nav** (branch `claude/project-thread-fov8kt`, PR 13; follow-ups from the master-prompt work in PR 10).
+  - **Visitors:** the Photo Gallery tab on trek and Snow School pages is now one large photo you can swipe, drag or step with arrows and ← / → keys, with a thumbnail strip below (the next photo slides in from the right, the previous from the left). Videos keep their tiles and full-screen player under a "Videos" heading. The phone menu now reads Home, Treks, Snow School, Tours & Holidays (tours, Destinations, Activities), Camping, About, Contact, the same as the desktop nav; FAQ stays in the footer.
+  - **Code:** `DetailGallery` used in `TrekDetailClient.tsx` (`GalleryTab`) and `CourseDetailClient.tsx`; `MOBILE_NAV` in `Navbar.tsx` (unused `activities` list and `icon` helper removed; anchor rows use `isNavActive`).
+
 - **19 Dec 2026 · Trek page accessibility touch-ups** (branch `claude/project-thread-fov8kt`, PR 12; from the master-prompt audit).
   - **Visitors:** the selected occupancy chip on trek pages is moss instead of emerald, so its white text passes contrast (was 3.65:1). The four key-fact tiles under the trek photo (duration, max elevation, group size, best season) share one icon colour. The Enquire tab's spoken name now starts with its visible word ("Enquire: Not sure which trek?").
   - **Code:** `TrekDetailClient.tsx` (`StatCard`, occupancy `pill`), `EnquireTab.tsx`.

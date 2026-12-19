@@ -9,6 +9,7 @@ import { motion, useAnimate, useReducedMotion, useScroll, useTransform } from "f
 import { coursePhotos, type Course, type CourseInclusion } from "@/data/courses";
 import EnquireTab from "@/components/EnquireTab";
 import WallpaperCarousel from "@/components/WallpaperCarousel";
+import DetailGallery from "@/components/DetailGallery";
 import SmartImage from "@/components/SmartImage";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import Price, { PriceNote } from "@/components/Price";
@@ -346,6 +347,7 @@ export default function CourseDetailClient({ course }: Props) {
   const typeTone = TYPE_TONES[course.type] ?? "sky";
   const days = courseDays(course.duration);
   const images = course.gallery || [course.image];
+  const galleryPhotos = images.filter((src) => !/\.(mp4|mov)$/i.test(src)).map((src, i) => ({ src, alt: `${course.name}, photo ${i + 1}` }));
   // Hero slideshow: the cover first, then the gallery photos (videos are left to the gallery tab).
   const heroSlides = [...new Set([course.image, ...images].filter((src) => !/\.(mp4|mov|webm)$/i.test(src)))].map((src) => ({ src }));
 
@@ -816,9 +818,13 @@ export default function CourseDetailClient({ course }: Props) {
                     <h2 className={cn(PANEL_H2, "mb-2")}>Photo Gallery</h2>
                     <p className="mb-8 text-slate-600">Moments from our skiing and snowboarding courses in Auli.</p>
                   </div>
+                  {galleryPhotos.length > 0 && <DetailGallery photos={galleryPhotos} label={`${course.name} photos`} />}
+                  {galleryPhotos.length < images.length && <h3 className="mb-3 mt-8 text-lg font-semibold text-foreground">Videos</h3>}
+                  {/* Photos are in the swipeable gallery above; videos keep their tiles and the full-screen player. */}
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
                     {images.map((img, i) => {
                       const isVideo = /\.(mp4|mov)$/i.test(img);
+                      if (!isVideo) return null;
                       return (
                       <button
                         key={i}

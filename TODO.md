@@ -28,6 +28,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **You:** Trek The Himalayas blocks automated browsers, so it isn't in the audit. If you want it compared, open it on your phone and laptop and send screenshots of its trek list and a trek page.
 - [x] ~~**Dev:** /treks wide card uses the same layout and edges as the other cards.~~ (19 Dec, PR 11.)
 - [x] ~~**Dev:** footer price line: currency and price list from location, small "Change" panel.~~ (19 Dec, PR 12.)
+- [x] ~~**Dev:** swipeable photo gallery on trek and course pages; phone menu labels match the desktop nav.~~ (19 Dec, PR 13.)
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
 
