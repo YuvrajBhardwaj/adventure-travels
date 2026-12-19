@@ -571,7 +571,7 @@ function PackagePicker({
   const pill = (active: boolean) =>
     cn(
       "min-h-9 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500",
-      active ? "bg-emerald-600 text-white" : "text-slate-600 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-white/5"
+      active ? "bg-moss text-white" : "text-slate-600 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-white/5"
     );
 
   return (
@@ -892,7 +892,8 @@ function StatCard({ icon, label, value, sub }: { icon: string; label: string; va
   return (
     <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-surface">
       {stat && (
-        <div className={cn("flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1", TILE_TONES[stat.tone])}>
+        // One icon colour for the four key facts, so the row reads as one group.
+        <div className={cn("flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1", TILE_TONES.emerald)}>
           <stat.Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
         </div>
       )}
