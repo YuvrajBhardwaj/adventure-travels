@@ -610,7 +610,7 @@ export default function CourseDetailClient({ course }: Props) {
                         layoutId="course-tab-pill"
                         transition={shouldReduceMotion ? { duration: 0 } : SPRING.pill}
                         aria-hidden
-                        className="absolute inset-0 -z-10 rounded-xl bg-sky-700"
+                        className="glass-pill absolute inset-0 -z-10 rounded-xl"
                       />
                     )}
                     {t.label}
@@ -753,10 +753,10 @@ export default function CourseDetailClient({ course }: Props) {
                             )}>
                             {selectedTier?.id === t.id &&
                               (shouldReduceMotion ? (
-                                <span className="absolute inset-0 rounded-full bg-white shadow-sm" />
+                                <span className="glass-pill-frost absolute inset-0 rounded-full" />
                               ) : (
                                 <motion.span layoutId="tier-pill" transition={transition("base")}
-                                  className="absolute inset-0 rounded-full bg-white shadow-sm" />
+                                  className="glass-pill-frost absolute inset-0 rounded-full" />
                               ))}
                             <span className="relative">{t.name}</span>
                           </button>

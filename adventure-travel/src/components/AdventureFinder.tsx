@@ -98,7 +98,7 @@ export default function AdventureFinder({ className }: { className?: string }) {
                 <motion.span
                   layoutId={`${id}-pill`}
                   transition={reduce ? { duration: 0 } : SPRING.pill}
-                  className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                  className="glass-pill-frost absolute inset-0 rounded-lg"
                   aria-hidden
                 />
               )}

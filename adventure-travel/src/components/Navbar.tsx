@@ -288,7 +288,7 @@ export default function Navbar() {
                       <motion.span
                         layoutId={reduce ? undefined : "nav-hover"}
                         transition={{ type: "spring", stiffness: 520, damping: 42 }}
-                        className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-lime"
+                        className="glass-pill-clear absolute inset-0 -z-10 rounded-full"
                         aria-hidden
                       />
                     )}
@@ -712,7 +712,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
                 >
                   {/* the highlight slides from row to row */}
                   {isOn("region", r.region) && (
-                    <motion.span layoutId="treks-menu-filter" aria-hidden className="absolute inset-0 -z-10 rounded-xl bg-white/[0.1]" transition={reduce ? { duration: 0 } : SPRING.pill} />
+                    <motion.span layoutId="treks-menu-filter" aria-hidden className="glass-pill-clear absolute inset-0 -z-10 rounded-xl" transition={reduce ? { duration: 0 } : SPRING.pill} />
                   )}
                   {r.region}
                   <span className="text-xs tabular-nums text-white/40">{r.count}</span>
@@ -735,7 +735,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
                 >
                   {/* the highlight slides from row to row */}
                   {isOn("difficulty", d.difficulty) && (
-                    <motion.span layoutId="treks-menu-filter" aria-hidden className="absolute inset-0 -z-10 rounded-xl bg-white/[0.1]" transition={reduce ? { duration: 0 } : SPRING.pill} />
+                    <motion.span layoutId="treks-menu-filter" aria-hidden className="glass-pill-clear absolute inset-0 -z-10 rounded-xl" transition={reduce ? { duration: 0 } : SPRING.pill} />
                   )}
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: DIFFICULTY_COLORS[d.difficulty] }} aria-hidden />
                   {d.difficulty}

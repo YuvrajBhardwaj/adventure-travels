@@ -200,6 +200,40 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Liquid glass pills: the selection that slides between tabs and segmented options (motion
+   rule 2). A small lens with a bright top edge and a soft shadow, so it reads as glass sitting
+   on the bar, not a flat fill. -pill (forest, white text) on light bars; -frost (white) for
+   light segmented controls; -clear on dark glass (navbar, menus, finder). Not for surfaces. */
+.glass-pill {
+  background: linear-gradient(180deg, rgb(52 122 94 / 0.92), rgb(18 56 42 / 0.95));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 -1px 1px rgb(0 0 0 / 0.22),
+    0 8px 18px -8px rgb(7 28 21 / 0.55);
+}
+.glass-pill-frost {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.7));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255),
+    inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    0 1px 1px rgb(7 28 21 / 0.06),
+    0 6px 16px -6px rgb(7 28 21 / 0.3);
+}
+.glass-pill-clear {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.08));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 6px 14px -6px rgb(0 0 0 / 0.45);
+}
+/* No backdrop-filter on pills: they sit inside masked scroll rows (the section tabs fade at
+   their edges), where Chromium drops a blurred child entirely. The bar under them is glass. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-pill { background: rgb(18 56 42); }
+  .glass-pill-frost { background: rgb(255 255 255); }
+  .glass-pill-clear { background: rgb(255 255 255 / 0.2); }
+}
+
 /* The phone menu's corners nest with its inner groups (24px + 12px padding = 36px). Browsers
    that know corner-shape get the continuous iOS curve, which needs a larger radius to match. */
 .menu-sheet {
@@ -646,6 +680,10 @@ html:has([data-snow-page]) .glass-forest:not(.glass-thin) {
   --glass-tint: rgb(17 50 64 / 0.82);
   --glass-solid: rgb(17 50 64 / 0.96);
   --glass-edge: rgb(186 230 244 / 0.24);
+}
+
+html:has([data-snow-page]) .glass-pill {
+  background: linear-gradient(180deg, rgb(74 146 172 / 0.92), rgb(26 86 110 / 0.95));
 }
 
 html:has([data-snow-page]) .glass-thin {

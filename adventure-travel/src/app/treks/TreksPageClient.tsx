@@ -513,7 +513,7 @@ function ViewToggle({ view, onChange, reduce }: { view: "list" | "photos"; onCha
               <motion.span
                 layoutId={reduce ? undefined : "trek-view-pill"}
                 transition={SPRING.pill}
-                className="absolute inset-0 -z-0 rounded-lg bg-white shadow-sm ring-1 ring-slate-200"
+                className="glass-pill-frost absolute inset-0 -z-0 rounded-lg"
                 aria-hidden
               />
             )}
