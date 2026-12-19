@@ -19,7 +19,8 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **Dev:** /treks on phones is still about 12,500 px (21 tall photo cards). Options: a compact list view toggle, or a two-column grid of smaller cards. Squaring the cards was tried and hid the photos under the text.
 - [ ] **Dev:** apply the rest of the 13 motion rules where the UI exists (counters, slide direction between steps, expanding cards); see project notes.
 - [x] ~~**Dev:** Snow School "chill" theme (glacier chrome, light snowfall).~~ (19 Dec, PR 9.)
-- [x] ~~**Dev:** /treks wide card uses the same layout and edges as the other cards.~~ (19 Dec, PR 10.)
+- [x] ~~**Dev:** /treks wide card uses the same layout and edges as the other cards.~~ (19 Dec, PR 11.)
+- [x] ~~**Dev:** footer price line: currency and price list from location, small "Change" panel.~~ (19 Dec, PR 12.)
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
 

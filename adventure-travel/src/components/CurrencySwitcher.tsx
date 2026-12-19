@@ -1,11 +1,89 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LocateFixed } from "lucide-react";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { BASE_CURRENCY, SWITCHER_CURRENCIES } from "@/lib/currency";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { SPRING, transition } from "@/lib/motion";
+
+/**
+ * The footer's price settings, folded into one quiet line: "Prices in USD · Foreign national
+ * rates · Change". Both follow the visitor's location on their own (CurrencyContext); "Change"
+ * opens a small glass panel with the two pickers and "Use my location" for a manual override,
+ * which is remembered.
+ */
+export function PriceSettings({ className = "" }: { className?: string }) {
+  const { currency, nationality } = useCurrency();
+  const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const panelId = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  // Close on a click outside or Escape (focus goes back to the button).
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={root} className={cn("relative inline-flex", className)}>
+      <button
+        ref={trigger}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((o) => !o)}
+        className="inline-flex min-h-11 items-center gap-1.5 text-white/50 transition-colors duration-150 ease-out hover:text-white md:min-h-0"
+      >
+        <span>
+          Prices in {currency} · {nationality === "foreign" ? "Foreign national" : "Indian"} rates ·{" "}
+          <span className="font-semibold text-white/75 underline underline-offset-2">Change</span>
+        </span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id={panelId}
+            role="group"
+            aria-label="Price settings"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 4 }}
+            transition={reduceMotion ? transition("fast") : SPRING.pop}
+            style={{ transformOrigin: "bottom center" }}
+            className="glass-forest glass-thin absolute bottom-full left-1/2 z-50 mb-2 w-[min(18rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl p-3 text-left text-xs text-white/70 shadow-2xl md:left-auto md:right-0 md:translate-x-0"
+          >
+            <p className="px-1 pb-2 text-white/65">Set from your location.</p>
+            <div className="grid gap-2">
+              <CurrencySwitcher className="[&_select]:w-full [&>*]:w-full" />
+              <NationalitySwitcher className="[&_select]:w-full [&>*]:w-full" />
+            </div>
+            <LocateButton className="mt-1 px-1 text-white/75 hover:text-white" />
+            <p className="px-1 pt-1 text-white/50">You&apos;re always billed in INR.</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 /**
  * Compact currency picker. "Auto" follows the visitor's location (so a VPN changes it);
@@ -58,9 +136,9 @@ export function NationalitySwitcher({ className = "" }: { className?: string }) 
         wrapperClassName="w-auto"
         className="h-11 w-auto pl-3 pr-9 font-nav font-semibold lg:h-10 lg:pl-2.5 lg:pr-8 lg:text-xs dark:hover:bg-white/10"
       >
-        <option value="auto">Auto ({autoForeign ? "foreign national" : "Indian"} prices)</option>
-        <option value="indian">Indian national prices</option>
-        <option value="foreign">Foreign national prices</option>
+        <option value="auto">Auto ({autoForeign ? "foreign" : "Indian"} rates)</option>
+        <option value="indian">Indian national rates</option>
+        <option value="foreign">Foreign national rates</option>
       </Select>
     </label>
   );
