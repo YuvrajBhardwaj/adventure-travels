@@ -59,6 +59,9 @@ const PRICE_OPTIONS = [
   { label: "Above 30,000", min: 30000, max: 999999 },
 ];
 const SORT_OPTIONS = ["Sort by Popularity", "Price: Low to High", "Price: High to Low", "Duration: Short to Long", "Difficulty: Easy to Hard", "Altitude: High to Low"];
+// Shorter words on screen (the values above stay as they are): "Sort by Popularity" didn't fit
+// beside the Filters button on a 320px phone.
+const SORT_LABELS: Record<string, string> = { "Sort by Popularity": "Most popular" };
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 // Month numbers each trek's best season covers, worked out once.
 const TREK_MONTHS = new Map(treks.map((t) => [t.slug, seasonMonths(t.bestSeason)]));
@@ -326,9 +329,9 @@ export default function TreksPage() {
               <p className="mt-2 text-sm text-white/60">Highest points of our routes, lowest to highest</p>
             </div>
           </div>
-          {/* Phones skip the slideshow so the first treks reach the first screen; every slide's
-              trek is in the list below, and the slideshow stays in the HTML for larger screens. */}
-          <div className="hidden sm:block lg:col-span-7">
+          {/* Phones and tablets skip the slideshow so the first treks reach the first screen; every
+              slide's trek is in the list below, and the slideshow stays in the HTML for desktop. */}
+          <div className="hidden lg:col-span-7 lg:block">
             <WallpaperCarousel
               slides={HERO_SLIDES}
               label="Photos from our treks"
@@ -361,7 +364,7 @@ export default function TreksPage() {
           <div className="min-w-0 flex-1">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
-                <p className="text-sm text-muted sm:text-base" aria-live="polite"><span className="max-sm:hidden">Showing </span><CountUp value={filtered.length} className="font-heading text-lg font-medium tabular-nums text-foreground" /> of {treks.length} treks</p>
+                <p className="whitespace-nowrap text-sm text-muted sm:text-base" aria-live="polite"><span className="max-sm:hidden">Showing </span><CountUp value={filtered.length} className="font-heading text-lg font-medium tabular-nums text-foreground" /> of {treks.length} treks</p>
                 <ViewToggle view={view} onChange={setView} reduce={Boolean(reduceMotion)} />
               </div>
               {/* Phones: filters open in a bottom sheet, with the live count on its button. */}
@@ -393,7 +396,7 @@ export default function TreksPage() {
                 </SheetContent>
               </Sheet>
               <Select aria-label="Sort treks" value={sort} onChange={(e) => setSort(e.target.value)} wrapperClassName="min-w-0 flex-1 sm:flex-none" className="truncate whitespace-nowrap max-sm:text-sm sm:w-64">
-                {SORT_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+                {SORT_OPTIONS.map((s) => <option key={s} value={s}>{SORT_LABELS[s] ?? s}</option>)}
               </Select>
             </div>
 
@@ -516,7 +519,8 @@ function ViewToggle({ view, onChange, reduce }: { view: "list" | "photos"; onCha
             )}
             <span className="relative flex items-center gap-1.5">
               {o.icon}
-              {o.label}
+              {/* Icons only on the narrowest phones, so the switch clears the Enquire tab. */}
+              <span className="max-[359px]:sr-only">{o.label}</span>
             </span>
           </button>
         );
