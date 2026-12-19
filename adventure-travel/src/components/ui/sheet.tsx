@@ -56,6 +56,8 @@ type SheetContentProps = Omit<
   /** iOS-style "pop": grow out of the control that opened it (this CSS transform-origin,
    *  e.g. "top right" for a menu button) instead of sliding in from the edge. */
   popFrom?: string;
+  /** Classes for the dimmed backdrop, e.g. a lighter one so a glass sheet shows the page through it. */
+  overlayClassName?: string;
 };
 
 export function SheetContent({
@@ -68,6 +70,7 @@ export function SheetContent({
   closeClassName,
   swipeToClose = false,
   popFrom,
+  overlayClassName,
   className,
   children,
   ...props
@@ -90,7 +93,7 @@ export function SheetContent({
         {open && (
           <DialogPrimitive.Portal forceMount>
             <div className={cn(dark && "dark")}>
-              <DialogOverlay />
+              <DialogOverlay className={overlayClassName} />
               <DialogPrimitive.Content
                 asChild
                 forceMount

@@ -164,6 +164,38 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Thin glass: a sheet that floats over the page (the phone menu). More see-through, stronger
+   blur and saturation, a bright top edge, like an iOS sheet. */
+.glass-thin {
+  --glass-tint: rgb(14 43 33 / 0.58);
+  --glass-edge: rgb(255 255 255 / 0.14);
+  --glass-edge-top: rgb(255 255 255 / 0.42);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04),
+    0 30px 70px -24px rgb(0 0 0 / 0.6);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-thin {
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+  }
+}
+
+/* The phone menu's corners nest with its inner groups (24px + 12px padding = 36px). Browsers
+   that know corner-shape get the continuous iOS curve, which needs a larger radius to match. */
+.menu-sheet {
+  border-radius: 36px;
+}
+
+@supports (corner-shape: squircle) {
+  .menu-sheet {
+    corner-shape: squircle;
+    border-radius: 56px;
+  }
+}
+
 /* Someone who asked the OS for less transparency gets the solid fallback. */
 @media (prefers-reduced-transparency: reduce) {
   .glass-clear,
@@ -526,5 +558,61 @@ img, video {
 @media (max-width: 1023.98px) {
   body:has([data-fixed-bottom-bar]) .enquire-tab {
     display: none;
+  }
+}
+
+/* ========== SNOW SCHOOL "CHILL" THEME ==========
+   On Snow School pages (src/app/courses/layout.tsx puts a [data-snow-page] marker in the HTML)
+   the site's chrome turns from forest and lime to glacier blue and ice: the navbar glass, the
+   footer and dark menus, the one main button, accents and the page background. The navbar's
+   own colour transition and the ones below cross-fade it when you move in or out. */
+:root {
+  --ice: #cdebf5;
+  --ice-strong: #b3dfee;
+  --ice-text: #bfe6f3;
+  --glacier-deep: rgb(10 33 43);
+}
+
+html:has([data-snow-page]) .glass-forest:not(.glass-thin) {
+  --glass-tint: rgb(17 50 64 / 0.82);
+  --glass-solid: rgb(17 50 64 / 0.96);
+  --glass-edge: rgb(186 230 244 / 0.24);
+}
+
+html:has([data-snow-page]) .glass-thin {
+  --glass-tint: rgb(14 44 58 / 0.58);
+}
+
+html:has([data-snow-page]) .bg-background {
+  background-color: #eef5f7;
+}
+
+html:has([data-snow-page]) .bg-navy-deep {
+  background-color: var(--glacier-deep);
+}
+
+html:has([data-snow-page]) .bg-lime {
+  background-color: var(--ice);
+}
+
+@media (hover: hover) {
+  html:has([data-snow-page]) .hover\:bg-lime-strong:hover {
+    background-color: var(--ice-strong);
+  }
+}
+
+html:has([data-snow-page]) .text-lime {
+  color: var(--ice-text);
+}
+
+html:has([data-snow-page]) .ring-offset-forest,
+html:has([data-snow-page]) .focus-visible\:ring-lime:focus-visible {
+  --tw-ring-color: var(--ice);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.bg-background,
+  footer.bg-navy-deep {
+    transition: background-color 700ms var(--ease-out);
   }
 }

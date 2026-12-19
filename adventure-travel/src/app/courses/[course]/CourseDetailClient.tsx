@@ -23,6 +23,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { SPRING, transition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import Snowfall from "@/components/Snowfall";
 import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
 import { BrandIcon } from "@/components/BrandIcon";
 import StartDatePicker from "@/components/StartDatePicker";
@@ -528,7 +529,8 @@ export default function CourseDetailClient({ course }: Props) {
         scrimClassName="bg-gradient-to-t from-black/80 via-black/35 to-black/45"
         controlsClassName="bottom-7 sm:bottom-12"
       >
-      <div className="flex min-h-[82vh] items-end">
+      <Snowfall />
+      <div className="relative flex min-h-[82vh] items-end">
         <motion.div
           style={shouldReduceMotion ? undefined : { y: heroContentY, opacity: heroContentOpacity }}
           className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 sm:pb-36 pt-32"

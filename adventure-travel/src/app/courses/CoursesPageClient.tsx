@@ -1,5 +1,6 @@
 "use client";
 
+import Snowfall from "@/components/Snowfall";
 import EnquireTab from "@/components/EnquireTab";
 import Link from "@/components/Link";
 import { useEffect, useRef, useState } from "react";
@@ -85,6 +86,7 @@ export default function CoursesPageClient() {
         </motion.div>
         {/* Scrims — dark top for the navbar, solid navy base melting into the page */}
         <div className="absolute inset-0 bg-gradient-to-b from-navy-hero/80 via-navy-hero/25 to-navy-hero/95" />
+        <Snowfall />
 
         {/* Slide dots — the visible bar sits inside a 44px-tall hit area */}
         <div className="absolute right-4 top-24 z-20 flex sm:right-5">
