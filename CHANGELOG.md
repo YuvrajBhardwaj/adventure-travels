@@ -17,6 +17,17 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Swipeable trek rows, photo shimmer, shorter phone pages, motion rules** (branch `claude/project-thread-fov8kt`, PR 7, stacked on PR 6; owner requests).
+  - **Visitors:**
+    - **Treks menu (desktop):** the four "Featured treks" are now all 21 treks in a row you swipe (trackpad) or page with arrow buttons. Pointing at a region or a grade on the left narrows the row to it, with the highlight sliding between rows and the cards re-sorting on a spring; "Show all" brings everything back, and clicking still opens /treks filtered the same way.
+    - **"More treks like this"** under every trek page: every other trek (20) in a swipeable row with arrows, the most similar first (same pickup town, region, grade, length), instead of 3.
+    - **Home "Where to today?":** the Treks row shows all 21 treks (was 8) and has arrow buttons; the highlight slides between Treks, Courses and Destinations.
+    - **Photos:** while a photo loads, its slot shows a soft Apple-style shimmer, and the photo fades in when ready. A photo that fails shows a calm "Photo didn't load" panel instead of an empty gap. Fixes the empty slots in trek galleries (a CSS rule made the placeholder 0 px high).
+    - **Buttons** compress slightly when pressed and spring back on release (mouse and touch); off with "reduce motion".
+    - **Shorter phone pages:** section spacing 48px on phones (64px from tablet, 96px from desktop); "Safety built into every route" is a swipe row; The Range shows the 6 highest treks with "Show all"; the climb pins for 2.4 screens on phones (was 3); trek pages list the 11 key facts as one grouped list (iOS Settings style) instead of tall tiles; course cards are tighter. Home at 390 px: 14,429 → 12,513 px (−13%); Kuari Pass page 6,253 → 5,845; /courses 6,030 → 5,730.
+  - **Code:** new `CardSlider.tsx` (scroll-snap row, arrow buttons that hide when nothing overflows, focusable list for arrow keys, `resetKey` to jump back after a filter). `TreksMenu` in `Navbar.tsx`. `SmartImage` gains loading / loaded / error states; `.ui-skeleton.absolute` and `.ui-skeleton-photo` in `globals.css`. Press feedback rule in the base layer uses a new `--ease-spring` curve. All content stays in the static HTML (hidden rows use `max-sm:hidden`).
+  - **Checked:** `tsc`, lint, 122 unit tests and the 6 browser tests pass; screenshots at 390 and 1440 px.
+
 - **18 Dec 2026 · Fix: "The climb" days and photos didn't change for some visitors** (branch `claude/project-thread-fov8kt`, PR 6, owner bug report).
   - **Visitors:** the climb now steps through all 5 real itinerary days (Rishikesh → Joshimath, Khulara, Kuari Pass, the descent via Gorson Bugyal, the drive out), with that day's altitude, hours and first line of the plan, and one of our own photos per day. Each day holds for an even share of the scroll, and the pin is longer (3 screens on phones, 3.6 from tablet up), so a quick scroll no longer jumps from the first day to the last. With "reduce motion" switched on in the device settings (common on Windows), the climb used to show one static summit frame; now it still changes day by day as you scroll, with only the zoom and the fades dropped.
   - **Checked:** in a production build (`next build`, static export served locally) at 1280 px with mouse-wheel scrolling, with and without reduced motion: captions, photos and the altitude counter change day by day. Recordings in `/mnt/project-files/design/climb/climb-fix-*.mp4`.

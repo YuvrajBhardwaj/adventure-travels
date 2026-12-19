@@ -11,6 +11,8 @@ import { transition } from "@/lib/motion";
 import { stats, treks, DIFFICULTY_COLORS, type Trek } from "@/data/treks";
 import Price from "@/components/Price";
 
+const PHONE_ROWS = 6;
+
 // Which treks sit in which part of the range (moved here from the old region map).
 const REGIONS = [
   { id: "all", name: "All regions", slugs: null as string[] | null },
@@ -64,6 +66,8 @@ export default function TheRange() {
   const reduce = useReducedMotion();
   const [regionId, setRegionId] = useState<(typeof REGIONS)[number]["id"]>("all");
   const [activeSlug, setActiveSlug] = useState(HIGHEST.slug);
+  // Phones show the first few rows; the rest stay in the HTML, hidden until "Show all".
+  const [showAll, setShowAll] = useState(false);
   const region = REGIONS.find((r) => r.id === regionId)!;
   const inRegion = (t: Trek) => !region.slugs || (region.slugs as readonly string[]).includes(t.slug);
   const list = BY_HEIGHT.filter(inRegion);
@@ -231,8 +235,8 @@ export default function TheRange() {
               {region.name} · {list.length} {list.length === 1 ? "trek" : "treks"}, highest first
             </p>
             <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
-              {list.map((t) => (
-                <li key={t.slug} className="border-b border-white/10">
+              {list.map((t, i) => (
+                <li key={t.slug} className={cn("border-b border-white/10", !showAll && i >= PHONE_ROWS && "max-sm:hidden")}>
                   <Link
                     href={`/treks/${t.slug}`}
                     onMouseEnter={() => setActiveSlug(t.slug)}
@@ -251,6 +255,15 @@ export default function TheRange() {
                 </li>
               ))}
             </ul>
+            {!showAll && list.length > PHONE_ROWS && (
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-4 text-sm font-semibold text-white/85 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:hidden"
+              >
+                Show all {list.length} treks
+              </button>
+            )}
           </div>
         </div>
       </div>

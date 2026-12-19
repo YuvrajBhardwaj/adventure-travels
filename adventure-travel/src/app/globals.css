@@ -255,7 +255,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* One vertical rhythm for every section: 4rem on phones, 6rem from md. */
+/* One vertical rhythm for every section: 3rem on phones, 4rem from sm, 6rem from md. */
 /* Two plain (unframed) sections in a row share one gap instead of stacking two. */
 section.py-section:not(.frame) + section.py-section:not(.frame) {
   padding-top: 0;
@@ -281,24 +281,23 @@ section.py-section:not(.frame) + section.py-section:not(.frame) {
 
 /* ========== SECTION SPACING ========== */
 
-.py-section {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+/* 3rem on phones (shorter pages), 4rem from sm, 6rem from md. -sm is the same scale. */
+.py-section,
+.py-section-sm {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
-@media (min-width: 768px) {
-  .py-section {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+@media (min-width: 640px) {
+  .py-section,
+  .py-section-sm {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
   }
 }
 
-.py-section-sm {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
-
 @media (min-width: 768px) {
+  .py-section,
   .py-section-sm {
     padding-top: 6rem;
     padding-bottom: 6rem;
