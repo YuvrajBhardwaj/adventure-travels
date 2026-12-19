@@ -22,8 +22,7 @@ export default function StoriesTestimonials() {
 
         {/* Phones and tablets: stories as tall photo cards */}
         <div className="mt-10 lg:hidden">
-          <p className="font-nav text-xs font-semibold uppercase tracking-[0.14em] text-muted">Stories</p>
-          <SwipeRail label="Stories" className="mt-5">
+          <SwipeRail label="Stories">
             {featuredStories.map((story) => (
               <RailItem key={story.id}>
                 <Link

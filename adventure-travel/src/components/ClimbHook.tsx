@@ -190,7 +190,7 @@ function Climb() {
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-between px-4 pb-24 pt-24 sm:px-6 sm:pb-8 sm:pt-28 lg:px-8">
           <div className="flex items-start justify-between gap-6">
             <div className="max-w-md">
-              <p className="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-lime">The climb</p>
+              <p className="font-nav text-xs font-semibold uppercase tracking-[0.18em] text-lime">The climb</p>
               <h2 id="climb-heading" className="mt-3 text-3xl leading-[1.05] text-white sm:text-5xl">
                 {t.days} days. Up to {fmt(t.maxAltitude)} m.
               </h2>

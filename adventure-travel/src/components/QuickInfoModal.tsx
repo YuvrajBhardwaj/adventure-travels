@@ -492,7 +492,7 @@ export function QuickInfoModal({
       <DialogContent size="lg" placement="bottom" tone="light" hideClose className="max-w-2xl">
         <DialogTitle className="sr-only">{`${label} details`}</DialogTitle>
         <div className="px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8">
-          <Badge className="mb-4 bg-emerald-600 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white ring-0">
+          <Badge className="mb-4 bg-emerald-600 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white ring-0">
             {label}
           </Badge>
           <DialogClose

@@ -20,7 +20,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **Dev (other thread):** the phone menu still lists Tours, Destinations, Courses, Activities; match the desktop labels (Snow School, Tours & Holidays, Camping, About) when that thread is done with the menu.
 - [x] ~~**Dev polish PR 1:** trek page spec strip and one icon tone; emerald re-tinted to moss; Enquire tab icon-only on phones; one button rule; hero word follows the mouse.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
 - [x] ~~**Dev polish PR 2:** liquid-glass buttons and Enquire tab; FAQ and Contact on the dark page band; floating filter bars; Snow School cards; "3 / 20" slideshow counter; /tours row; climb copy shade.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
-- [ ] **Dev polish PR 3:** an 11 px minimum for labels and 44 px tap areas (footer links, breadcrumbs, photo dots); Inter for FAQ chips; merge the three home trek-browse sections; the site's own player for the course video; one eyebrow style.
+- [x] ~~**Dev polish PR 3:** tap areas, 10–11 px label floor, Inter FAQ chips (PR 2), one home trek-browse fewer, glass play button on the course film, one eyebrow style.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
 - [ ] **You:** Vercel Web Analytics script 404s on every page (`/<id>/script.js`). Turn on Web Analytics in the Vercel project, or tell us to remove `<SiteAnalytics />`.
 - [ ] **You: decide** whether "Contact" in the navbar should be a button (an enquiry action) instead of a link. Today the one lime button is "Book a trek".
 - [x] ~~**Dev:** apply the rest of the 13 motion rules where the UI exists.~~ (19 Dec, PR 10: count-up, slide direction, undo; the rest explained in `docs/redesign/MOTION_SYSTEM.md`.)
@@ -34,7 +34,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**Dev:** footer price line: currency and price list from location, small "Change" panel.~~ (19 Dec, PR 12.)
 - [x] ~~**Dev:** swipeable photo gallery on trek and course pages; phone menu labels match the desktop nav.~~ (19 Dec, PR 13.)
 - [x] ~~**Dev:** gallery video tiles show a still frame instead of shimmering.~~ (19 Dec, PR 14.)
-- [x] ~~**Dev:** checkout and trek booking card restyled (lime Pay, forest Razorpay window, glacier Trek Cost card).~~ (19 Dec, PR 15.)
+- [x] ~~**Dev:** checkout and trek booking card restyled (lime Pay, forest Razorpay window, glacier Trek Cost card).~~ (19 Dec, PR 18.)
 - [ ] **You:** try a real checkout on the preview link (sign in, make a booking, open Pay) to see the new screens with live data; Claude could only check them with sample data.
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.

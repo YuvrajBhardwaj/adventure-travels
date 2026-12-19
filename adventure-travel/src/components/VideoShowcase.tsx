@@ -125,7 +125,7 @@ export default function VideoShowcase() {
                   </svg>
                 </span>
                 <span className="absolute inset-x-0 bottom-0 block p-4">
-                  <span className="font-nav block text-[10px] font-medium uppercase tracking-[0.16em] text-white/70">{reel.region}</span>
+                  <span className="font-nav block text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">{reel.region}</span>
                   <span className="mt-0.5 block font-heading text-lg font-medium leading-tight">{reel.title}</span>
                   {/* The button's name is its visible text plus this (WCAG 2.5.3 label in name). */}
                   <span className="sr-only">, play video</span>
