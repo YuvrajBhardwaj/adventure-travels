@@ -17,6 +17,11 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Master prompt round: checklist and competitor audit (docs only)** (branch `claude/project-thread-kd1b6l`, PR 10; owner request "run a subagent for the master prompt").
+  - **Business:** new `docs/redesign/` folder. `CHECKLIST.md` tracks all 20 sections of the Alpine Liquid Glass master prompt and its acceptance criteria; `UI_UX_AUDIT.md` scores our live site against Indiahikes (1–10 per category, only where observed, with screenshots); `COMPETITOR_DESIGN_ANALYSIS.md` lists the competitor patterns worth adapting and the ones to avoid. Trek The Himalayas could not be inspected (its bot checkpoint blocks automated browsers) and the inspiration sites are blocked in this environment; the docs say so instead of guessing.
+  - **Visitors:** no change.
+  - **Evidence:** screenshots and metrics in `/mnt/project-files/design/audit/competitors-v2/`; Lighthouse and axe "before" numbers on a local static build of `main` in `/mnt/project-files/design/audit/perf/before/` and `a11y/axe-before-v2.json`.
+
 - **19 Dec 2026 · Snow School "chill" theme** (branch `claude/project-thread-fov8kt`, PR 9; owner request: "can it transform to snow like a chill theme if the users switch to Snow School?").
   - **Visitors:** on /courses and every course page the whole site turns wintry: the navbar glass goes glacier blue, the lime "Book a trek" button and accents turn ice, the page background cools, and the footer and menus go deep glacier. Moving between the Snow School and the rest of the site cross-fades the colours. A light snowfall drifts over both Snow School heroes (it stops off screen, in background tabs and with "reduce motion").
   - **Code:** `src/app/courses/layout.tsx` adds a `[data-snow-page]` marker to the static HTML; `html:has([data-snow-page])` rules in `globals.css` re-tint the glass variables, `bg-lime`, `text-lime`, `bg-navy-deep` and `bg-background`. New `Snowfall.tsx` (one canvas, capped pixel ratio, about one flake per 9,000 px²). Recordings in `/mnt/project-files/design/pr7/snow-theme-*.mp4`.
