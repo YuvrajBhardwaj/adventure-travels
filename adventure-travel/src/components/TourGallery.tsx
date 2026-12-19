@@ -5,14 +5,15 @@ import { motion, useReducedMotion } from "framer-motion";
 import SmartImage from "@/components/SmartImage";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
 
 /** A tour's photo grid with a full-screen viewer (arrows, swipe, Esc), like the trek Photo Gallery tab. */
 export default function TourGallery({ name, photos }: { name: string; photos: readonly string[] }) {
   const reduceMotion = useReducedMotion();
   // The index is kept after closing so the viewer can animate out on the photo it showed.
-  const [viewer, setViewer] = useState({ index: 0, open: false });
-  const step = (by: number) => setViewer((v) => ({ ...v, index: (v.index + by + photos.length) % photos.length }));
+  // `dir` is the last step's direction: the next photo comes in from the right, the previous from the left.
+  const [viewer, setViewer] = useState({ index: 0, open: false, dir: 0 });
+  const step = (by: number) => setViewer((v) => ({ ...v, dir: by, index: (v.index + by + photos.length) % photos.length }));
   const navButton =
     "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-150 ease-out hover:bg-white/20";
 
@@ -38,7 +39,7 @@ export default function TourGallery({ name, photos }: { name: string; photos: re
           <button
             key={src}
             type="button"
-            onClick={() => setViewer({ index: i, open: true })}
+            onClick={() => setViewer({ index: i, open: true, dir: 0 })}
             aria-label={`View photo ${i + 1} of ${photos.length}`}
             className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-xl"
           >
@@ -89,9 +90,9 @@ export default function TourGallery({ name, photos }: { name: string; photos: re
               src={photos[viewer.index]}
               alt={`${name}, photo ${viewer.index + 1}`}
               draggable={false}
-              initial={reduceMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={transition("base")}
+              initial={reduceMotion ? { opacity: 0 } : viewer.dir ? { x: viewer.dir * 56, opacity: 0 } : { scale: 0.96, opacity: 0 }}
+              animate={{ x: 0, scale: 1, opacity: 1 }}
+              transition={viewer.dir && !reduceMotion ? { x: SPRING.sheet, opacity: transition("base") } : transition("base")}
               className="max-h-[85vh] max-w-[92vw] select-none rounded-xl object-contain shadow-2xl"
             />
             <button type="button" onClick={() => step(1)} aria-label="Next photo" className={`${navButton} right-2 sm:right-4`}>

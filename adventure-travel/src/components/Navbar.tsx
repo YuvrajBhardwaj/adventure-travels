@@ -20,15 +20,26 @@ import { SPRING, transition } from "@/lib/motion";
 
 const WHATSAPP = "https://wa.me/917817912062";
 
-type MenuId = "treks" | "activities" | "account";
+type MenuId = "treks" | "tours" | "account";
 
+// Desktop links (master prompt 11): the four experiences, then About and Contact. Every target is
+// an existing route or anchor: Snow School = /courses, Camping = the camping section of
+// /activities, About = the "why trek with us" section on the home page (id="about").
+// Destinations and Activities moved into the Tours & Holidays menu.
 const NAV: { label: string; href: string; menu?: MenuId }[] = [
   { label: "Treks", href: "/treks", menu: "treks" },
-  { label: "Tours", href: "/tours" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Courses", href: "/courses" },
-  { label: "Activities", href: "/activities", menu: "activities" },
+  { label: "Snow School", href: "/courses" },
+  { label: "Tours & Holidays", href: "/tours", menu: "tours" },
+  { label: "Camping", href: "/activities#camping" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
+];
+
+/** Rows of the desktop Tours & Holidays menu. */
+const TOURS_MENU = [
+  ...TOURS.map((t) => ({ label: t.name, description: `${t.days} days · ${t.route.join(" – ")}`, href: t.href })),
+  { label: "Destinations", description: "Where we trek and travel", href: "/destinations" },
+  { label: "Activities", description: "Camping, skiing, paragliding", href: "/activities" },
 ];
 
 // Quick chips in the phone menu: treks with our own photos.
@@ -179,6 +190,12 @@ export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  // Anchor links (Camping, About) count as current only on their own page, and never on home.
+  const isNavActive = (href: string) => {
+    if (!href.includes("#")) return isActive(href);
+    const base = href.split("#")[0];
+    return base !== "/" && pathname.startsWith(base);
+  };
   const isAdmin = user?.app_metadata?.role === "admin";
   const firstName = user?.user_metadata?.full_name?.split(" ")[0] || user?.email?.split("@")[0] || "";
   const initial = (firstName[0] || "U").toUpperCase();
@@ -283,9 +300,10 @@ export default function Navbar() {
                 height={192}
                 className={`w-auto rounded-full ring-1 ring-white/15 transition-[height,transform] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none ${scrolled ? "h-9" : "h-10 sm:h-11"}`}
               />
-              <span className="flex min-w-0 flex-col leading-none">
-                <span className="whitespace-nowrap font-nav text-[13px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">Himalayan Arc</span>
-                <span className="mt-1 whitespace-nowrap font-nav text-[8px] font-semibold uppercase tracking-[0.2em] text-emerald-300/90 sm:text-[10px] sm:tracking-[0.28em]">Adventure</span>
+              {/* Small desktops (1024–1279) show the badge alone, so the six links fit on one line. */}
+              <span className="flex min-w-0 flex-col leading-none lg:max-xl:hidden">
+                <span className="whitespace-nowrap font-nav text-[13px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">Himalayan Arc</span>{" "}
+                <span className="mt-1 whitespace-nowrap font-nav text-[8px] font-semibold uppercase tracking-[0.2em] text-emerald-200 sm:text-[10px] sm:tracking-[0.28em]">Adventure</span>
               </span>
             </Link>
 
@@ -293,7 +311,7 @@ export default function Navbar() {
             {/* Not positioned, so the Treks panel spans the whole bar rather than this list. */}
             <ul className="ml-2 hidden items-center lg:flex" onPointerLeave={() => setHovered(null)}>
               {NAV.map((item) => {
-                const active = isActive(item.href);
+                const active = isNavActive(item.href);
                 const open = item.menu ? openMenu === item.menu : false;
                 const highlight = hovered === item.label || open;
                 const label = (
@@ -310,7 +328,7 @@ export default function Navbar() {
                     {item.menu && <ChevronDown open={open} />}
                   </>
                 );
-                const linkClass = `relative z-0 flex items-center gap-1.5 rounded-full px-2.5 py-2 xl:px-3.5 font-nav text-[15px] font-medium tracking-[-0.01em] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                const linkClass = `relative z-0 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 xl:px-3.5 font-nav text-[15px] font-medium tracking-[-0.01em] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                   active || highlight ? "text-white" : "text-white/70"
                 }`;
                 return (
@@ -322,7 +340,19 @@ export default function Navbar() {
                       if (item.menu) openNow(item.menu);
                       else closeSoon();
                     }}
-                    className={item.menu === "activities" ? "relative" : undefined}
+                    className={item.menu === "tours" ? "relative" : undefined}
+                    // Keyboard: Tab out of an open menu closes it; ArrowDown on its trigger opens it
+                    // and moves into the first row.
+                    onBlur={(e) => {
+                      if (item.menu && open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenMenu(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (!item.menu || e.key !== "ArrowDown") return;
+                      e.preventDefault();
+                      const li = e.currentTarget;
+                      if (!open) setOpenMenu(item.menu);
+                      requestAnimationFrame(() => requestAnimationFrame(() => li.querySelector<HTMLElement>(`#nav-menu-${item.menu} a`)?.focus()));
+                    }}
                   >
                     {item.menu ? (
                       <button
@@ -341,38 +371,33 @@ export default function Navbar() {
                       </Link>
                     )}
 
-                    {/* Activities: a compact menu under its own trigger */}
-                    {item.menu === "activities" && (
+                    {/* Tours & Holidays: a compact menu under its own trigger */}
+                    {item.menu === "tours" && (
                       <AnimatePresence>
                         {open && (
                           <MenuPanel
                             reduce={reduce}
-                            id="nav-menu-activities"
-                            label="Activities"
+                            id="nav-menu-tours"
+                            label="Tours and holidays"
                             className="absolute left-1/2 top-full mt-3 max-h-[calc(100dvh-6rem)] w-[340px] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-navy-deep p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]"
                           >
-                            {activities.map((act) => (
+                            {TOURS_MENU.map((row) => (
                               <Link
-                                key={act.label}
-                                href={act.href}
+                                key={row.href}
+                                href={row.href}
                                 onClick={() => setOpenMenu(null)}
-                                className={cn("group flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-white/[0.06] focus-visible:bg-white/[0.06]", ROW_FOCUS)}
+                                className={cn("block rounded-xl px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-white/[0.06] focus-visible:bg-white/[0.06]", ROW_FOCUS)}
                               >
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 ring-1 ring-inset ring-emerald-300/15 transition-colors duration-150 ease-out group-hover:bg-emerald-400 group-hover:text-navy-deep">
-                                  {act.icon}
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block text-sm font-semibold text-white">{act.label}</span>
-                                  <span className="block text-xs text-white/55">{act.description}</span>
-                                </span>
+                                <span className="block text-sm font-semibold text-white">{row.label}</span>
+                                <span className="block text-xs text-white/60">{row.description}</span>
                               </Link>
                             ))}
                             <Link
-                              href="/activities"
+                              href="/tours"
                               onClick={() => setOpenMenu(null)}
                               className={cn("mt-1 flex items-center justify-between rounded-xl border-t border-white/[0.06] px-3 py-3 text-sm font-semibold text-emerald-300 transition-colors duration-150 ease-out hover:bg-white/[0.04]", ROW_FOCUS)}
                             >
-                              All activities
+                              All tours and holidays
                               <ArrowRight />
                             </Link>
                           </MenuPanel>
@@ -425,7 +450,7 @@ export default function Navbar() {
                         label="Account"
                         className="absolute right-0 top-full mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-navy-deep p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]"
                       >
-                        <p className="truncate px-3 pb-2 pt-2 text-xs text-white/45">{user.email}</p>
+                        <p className="truncate px-3 pb-2 pt-2 text-xs text-white/60">{user.email}</p>
                         <Link href="/dashboard" onClick={() => setOpenMenu(null)} className={cn(MENU_ROW, "text-white/85")}>
                           My bookings
                         </Link>
@@ -706,7 +731,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
     <div className="mx-auto grid max-w-7xl grid-cols-[220px_minmax(0,1fr)] gap-10 px-8 py-8 xl:grid-cols-[240px_minmax(0,1fr)]">
       <div className="space-y-7">
         <div>
-          <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By region</p>
+          <p className="mb-2.5 font-nav text-xs font-semibold text-white/60">By region</p>
           <ul className="space-y-0.5">
             {REGION_LINKS.map((r) => (
               <li key={r.region}>
@@ -729,7 +754,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
           </ul>
         </div>
         <div>
-          <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By difficulty</p>
+          <p className="mb-2.5 font-nav text-xs font-semibold text-white/60">By difficulty</p>
           <ul className="space-y-0.5">
             {DIFFICULTY_LINKS.map((d) => (
               <li key={d.difficulty}>
@@ -761,7 +786,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
           resetKey={filter ? `${filter.kind}:${filter.value}` : "all"}
           header={
             <div className="flex items-center gap-3">
-              <p className="font-nav text-xs font-semibold text-white/45" aria-live="polite">
+              <p className="font-nav text-xs font-semibold text-white/60" aria-live="polite">
                 {filter ? `${filter.value} · ${list.length} ${list.length === 1 ? "trek" : "treks"}` : `All ${treks.length} treks`}
               </p>
               {filter && (

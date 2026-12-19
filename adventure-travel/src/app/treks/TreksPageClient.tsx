@@ -12,9 +12,10 @@ import Price from "@/components/Price";
 import WallpaperCarousel from "@/components/WallpaperCarousel";
 import { ElevationLine } from "@/components/ElevationLine";
 import { cn } from "@/lib/utils";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { SearchX, SlidersHorizontal } from "lucide-react";
+import { Images, List, SearchX, SlidersHorizontal } from "lucide-react";
+import CountUp from "@/components/CountUp";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -58,10 +59,21 @@ const PRICE_OPTIONS = [
   { label: "Above 30,000", min: 30000, max: 999999 },
 ];
 const SORT_OPTIONS = ["Sort by Popularity", "Price: Low to High", "Price: High to Low", "Duration: Short to Long", "Difficulty: Easy to Hard", "Altitude: High to Low"];
+// Shorter words on screen (the values above stay as they are): "Sort by Popularity" didn't fit
+// beside the Filters button on a 320px phone.
+const SORT_LABELS: Record<string, string> = { "Sort by Popularity": "Most popular" };
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 // Month numbers each trek's best season covers, worked out once.
 const TREK_MONTHS = new Map(treks.map((t) => [t.slug, seasonMonths(t.bestSeason)]));
 const DIFFICULTY_ORDER: Record<string, number> = { Easy: 0, Moderate: 1, Challenging: 2, Strenuous: 3 };
+
+// Back from a trek page: put the list back where it was. Next's own scroll restore runs before
+// the URL's filters are applied (the list is still all 21 treks then), so it lands in the wrong
+// place. A popstate listener set up once at module load tells a Back/Forward arrival apart from
+// a fresh visit; the position is saved when a trek link is clicked.
+const SCROLL_KEY = "treks-list-scroll";
+let cameBack = false;
+if (typeof window !== "undefined") window.addEventListener("popstate", () => (cameBack = true));
 
 export default function TreksPage() {
   // Filters start at "everything", so the static HTML lists all treks (crawlable links to
@@ -74,6 +86,9 @@ export default function TreksPage() {
   const [month, setMonth] = useState(-1); // -1 = any month
   const [durationIdx, setDurationIdx] = useState(0);
   const [priceIdx, setPriceIdx] = useState(0);
+  // Phones only: compact rows (default, so the whole list is about a quarter as long) or the
+  // full photo cards. Both are in the static HTML; CSS picks one. Desktop always shows cards.
+  const [view, setView] = useState<"list" | "photos">("list");
 
   // Deep links from the hero search, navbar, destination cards and footer
   // (?search=, ?destination=, ?region=, ?difficulty=) are applied after mount.
@@ -92,7 +107,19 @@ export default function TreksPage() {
     if (Number.isInteger(durationParam) && durationParam > 0 && durationParam < DURATION_OPTIONS.length) setDurationIdx(durationParam);
     const priceParam = Number(params.get("price"));
     if (Number.isInteger(priceParam) && priceParam > 0 && priceParam < PRICE_OPTIONS.length) setPriceIdx(priceParam);
+    if (params.get("view") === "photos") setView("photos");
     /* eslint-enable react-hooks/set-state-in-effect */
+    let saved: { q: string; y: number } | null = null;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || "null");
+      sessionStorage.removeItem(SCROLL_KEY);
+    } catch {}
+    if (cameBack && saved && saved.q === window.location.search) {
+      const y = saved.y;
+      // Two frames: the filtered list has rendered by then.
+      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+    }
+    cameBack = false;
   }, []);
 
   const [sort, setSort] = useState("Sort by Popularity");
@@ -183,11 +210,34 @@ export default function TreksPage() {
     if (difficulty !== "All Levels") params.set("difficulty", difficulty);
     if (durationIdx > 0) params.set("duration", String(durationIdx));
     if (priceIdx > 0) params.set("price", String(priceIdx));
+    if (view === "photos") params.set("view", "photos");
     const q = params.toString();
     window.history.replaceState(window.history.state, "", q ? `?${q}` : window.location.pathname);
-  }, [search, month, destination, region, difficulty, durationIdx, priceIdx]);
+  }, [search, month, destination, region, difficulty, durationIdx, priceIdx, view]);
+
+  // Motion rule 13 (animated undo): "Clear all" can be taken back for a few seconds.
+  type Snapshot = { destination: string; search: string; region: string; difficulty: string; month: number; durationIdx: number; priceIdx: number; sort: string };
+  const [undo, setUndo] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    if (!undo) return;
+    const t = setTimeout(() => setUndo(null), 6000);
+    return () => clearTimeout(t);
+  }, [undo]);
+  const restoreFilters = () => {
+    if (!undo) return;
+    setDestination(undo.destination);
+    setSearch(undo.search);
+    setRegion(undo.region);
+    setDifficulty(undo.difficulty);
+    setMonth(undo.month);
+    setDurationIdx(undo.durationIdx);
+    setPriceIdx(undo.priceIdx);
+    setSort(undo.sort);
+    setUndo(null);
+  };
 
   const clearFilters = () => {
+    if (activeFilters.length > 0) setUndo({ destination, search, region, difficulty, month, durationIdx, priceIdx, sort });
     setDestination("");
     setSearch("");
     setRegion("All Regions");
@@ -253,24 +303,35 @@ export default function TreksPage() {
   );
 
   return (
-    <main id="main" className="min-h-screen bg-background">
+    <main
+      id="main"
+      className="min-h-screen bg-background"
+      onClickCapture={(e) => {
+        if (!(e.target as HTMLElement).closest('a[href^="/treks/"]')) return;
+        try {
+          sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ q: window.location.search, y: window.scrollY }));
+        } catch {}
+      }}
+    >
       {/* Editorial header: navy under the fixed navbar, title and data left, the photo slideshow right as a framed picture. */}
       <header className="frame bg-navy text-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-10 pt-28 sm:px-6 lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-8 lg:pb-14 lg:pt-32">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-7 pt-24 sm:px-6 sm:pb-10 sm:pt-28 lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-8 lg:pb-14 lg:pt-32">
           <div className="lg:col-span-5 lg:pb-1">
-            <h1 className="font-heading text-5xl font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl xl:text-7xl">Treks in Uttarakhand &amp; Himachal</h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
+            <h1 className="font-heading text-4xl font-medium leading-[1.02] tracking-[-0.02em] sm:text-6xl sm:leading-[0.98] xl:text-7xl">Treks in Uttarakhand &amp; Himachal</h1>
+            <p className="mt-3 max-w-md text-base leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
               Every trekking itinerary we run, from beginner-friendly walks to hard high-altitude expeditions.
             </p>
-            <div className="mt-8 border-t border-white/15 pt-4">
-              <p className="font-heading text-4xl font-medium tabular-nums leading-none sm:text-5xl">
+            <div className="mt-5 border-t border-white/15 pt-4 sm:mt-8">
+              <p className="font-heading text-3xl font-medium tabular-nums leading-none sm:text-5xl">
                 {ALTITUDE_LOW.toLocaleString("en-IN")} – {ALTITUDE_HIGH.toLocaleString("en-IN")}
                 <span className="ml-1.5 font-nav text-lg font-normal text-white/60">m</span>
               </p>
               <p className="mt-2 text-sm text-white/60">Highest points of our routes, lowest to highest</p>
             </div>
           </div>
-          <div className="lg:col-span-7">
+          {/* Phones and tablets skip the slideshow so the first treks reach the first screen; every
+              slide's trek is in the list below, and the slideshow stays in the HTML for desktop. */}
+          <div className="hidden lg:col-span-7 lg:block">
             <WallpaperCarousel
               slides={HERO_SLIDES}
               label="Photos from our treks"
@@ -288,7 +349,7 @@ export default function TreksPage() {
           <aside className="hidden lg:block lg:w-60 lg:shrink-0">
             <div className="lg:sticky lg:top-24">
               <div className="mb-5 border-b border-slate-200 pb-3">
-                <h3 className="text-2xl font-medium text-foreground">Filters</h3>
+                <h2 className="text-2xl font-medium text-foreground">Filters</h2>
               </div>
               <div className="space-y-5">
                 {filterFields("trek")}
@@ -302,11 +363,14 @@ export default function TreksPage() {
           {/* Results */}
           <div className="min-w-0 flex-1">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-              <p className="text-sm text-muted sm:text-base">Showing <span className="font-heading text-lg font-medium tabular-nums text-foreground">{filtered.length}</span> of {treks.length} adventures</p>
+              <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
+                <p className="whitespace-nowrap text-sm text-muted sm:text-base" aria-live="polite"><span className="max-sm:hidden">Showing </span><CountUp value={filtered.length} className="font-heading text-lg font-medium tabular-nums text-foreground" /> of {treks.length} treks</p>
+                <ViewToggle view={view} onChange={setView} reduce={Boolean(reduceMotion)} />
+              </div>
               {/* Phones: filters open in a bottom sheet, with the live count on its button. */}
               <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="outline" className="w-full gap-2 sm:w-auto lg:hidden">
+                  <Button variant="outline" className="shrink-0 gap-2 lg:hidden">
                     <SlidersHorizontal className="h-4 w-4" aria-hidden />
                     Filters
                     {activeFilters.length > 0 && (
@@ -331,11 +395,33 @@ export default function TreksPage() {
                   </div>
                 </SheetContent>
               </Sheet>
-              <Select aria-label="Sort treks" value={sort} onChange={(e) => setSort(e.target.value)} wrapperClassName="w-full sm:w-auto" className="sm:w-64">
-                {SORT_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+              <Select aria-label="Sort treks" value={sort} onChange={(e) => setSort(e.target.value)} wrapperClassName="min-w-0 flex-1 sm:flex-none" className="truncate whitespace-nowrap max-sm:text-sm sm:w-64">
+                {SORT_OPTIONS.map((s) => <option key={s} value={s}>{SORT_LABELS[s] ?? s}</option>)}
               </Select>
             </div>
 
+            <h2 className="sr-only">Treks</h2>
+            <div aria-live="polite">
+              <AnimatePresence initial={false}>
+                {undo && activeFilters.length === 0 && (
+                  <motion.div
+                    key="undo"
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, height: 0 }}
+                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, height: "auto" }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, height: 0 }}
+                    transition={transition("base")}
+                    className="overflow-hidden"
+                  >
+                    <div className="-mt-2 mb-6 flex items-center gap-3 text-sm text-slate-600">
+                      Filters cleared.
+                      <Button variant="outline" size="sm" onClick={restoreFilters}>
+                        Undo
+                      </Button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             {activeFilters.length > 0 && (
               <div className="-mt-2 mb-6 flex flex-wrap items-center gap-2" aria-label="Active filters">
                 {activeFilters.map((f) => (
@@ -365,7 +451,7 @@ export default function TreksPage() {
               // whole rows: with an even count the wide card would leave one smaller card beside it.
               // When a filter changes, the cards that stay glide to their new places and the rest fade out,
               // so it's clear what changed. No animation on first paint (initial={false}).
-              <div className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2 lg:gap-x-8 lg:gap-y-10">
+              <div className={cn("grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2 lg:gap-x-8 lg:gap-y-10", view === "list" && "max-sm:gap-y-3")}>
                 <AnimatePresence initial={false} mode="popLayout">
                   {filtered.map((trek, i) => {
                     const featured = i === 0 && filtered.length % 2 === 1;
@@ -379,7 +465,10 @@ export default function TreksPage() {
                         transition={{ ...transition("slow"), layout: transition("slow") }}
                         className={cn(featured && "md:col-span-2")}
                       >
-                        <TrekCard trek={trek} featured={featured} />
+                        <TrekRow trek={trek} className={view === "list" ? "sm:hidden" : "hidden"} />
+                        <div className={cn(view === "list" && "max-sm:hidden")}>
+                          <TrekCard trek={trek} featured={featured} />
+                        </div>
                       </motion.div>
                     );
                   })}
@@ -396,6 +485,81 @@ export default function TreksPage() {
       </div>
       <EnquireTab subject="a trek" kind="trek" heading="Not sure which trek?" message="I'd like help choosing a trek: dates, price and availability." />
     </main>
+  );
+}
+
+/** Phones: switch the list between compact rows and full photo cards. */
+function ViewToggle({ view, onChange, reduce }: { view: "list" | "photos"; onChange: (v: "list" | "photos") => void; reduce: boolean }) {
+  const options = [
+    { id: "list" as const, label: "List", icon: <List className="h-4 w-4" aria-hidden /> },
+    { id: "photos" as const, label: "Photos", icon: <Images className="h-4 w-4" aria-hidden /> },
+  ];
+  return (
+    <div role="group" aria-label="Show treks as" className="flex shrink-0 rounded-xl bg-slate-100 p-1 sm:hidden">
+      {options.map((o) => {
+        const on = view === o.id;
+        return (
+          <button
+            key={o.id}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onChange(o.id)}
+            className={cn(
+              "relative flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss",
+              on ? "text-forest" : "text-slate-600"
+            )}
+          >
+            {on && (
+              <motion.span
+                layoutId={reduce ? undefined : "trek-view-pill"}
+                transition={SPRING.pill}
+                className="absolute inset-0 -z-0 rounded-lg bg-white shadow-sm ring-1 ring-slate-200"
+                aria-hidden
+              />
+            )}
+            <span className="relative flex items-center gap-1.5">
+              {o.icon}
+              {/* Icons only on the narrowest phones, so the switch clears the Enquire tab. */}
+              <span className="max-[359px]:sr-only">{o.label}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Compact trek row for phones (the /treks list view): thumbnail, name, the three key numbers and
+ * the price, about 120px tall instead of a 470px photo card. The whole row is the link.
+ */
+function TrekRow({ trek, className }: { trek: Trek; className?: string }) {
+  return (
+    <Link
+      href={`/treks/${trek.slug}`}
+      className={cn(
+        "group flex items-stretch gap-3 rounded-2xl bg-card p-2 ring-1 ring-slate-200 transition-shadow duration-150 ease-out hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss",
+        className
+      )}
+    >
+      <div className="relative w-[6.5rem] shrink-0 self-stretch overflow-hidden rounded-xl bg-navy-deep">
+        {trek.image ? (
+          <SmartImage src={trek.image} alt="" sizes="112px" className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <NoPhoto className="absolute inset-0 h-full w-full" profile={trek.elevationProfile} />
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col py-1 pr-1">
+        <p className="truncate text-xs text-muted">{trek.location || trek.region}</p>
+        <h3 className="mt-0.5 line-clamp-2 font-heading text-lg font-medium leading-tight text-foreground">{trek.name}</h3>
+        <p className="mt-1 text-[13px] tabular-nums text-slate-600">
+          {trek.days} days · {trek.maxAltitude.toLocaleString("en-IN")} m · {trek.difficulty}
+        </p>
+        <p className="mt-auto pt-1.5 text-sm text-slate-600">
+          <span className="font-semibold text-foreground"><Price inr={trek.price} /></span> per person
+        </p>
+      </div>
+    </Link>
   );
 }
 

@@ -123,7 +123,7 @@ export default function WelcomeChooser() {
                   onClick={() => setActiveId(tile.id)}
                   onKeyDown={(e) => onTileKey(e, i)}
                   className={`group relative min-h-11 border-foreground/15 text-left transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none lg:flex lg:items-baseline lg:justify-between lg:border-t lg:py-4 ${
-                    isActive ? "text-foreground" : "text-foreground/45 hover:text-foreground/75"
+                    isActive ? "text-foreground" : "text-slate-500 hover:text-slate-700"
                   }`}
                 >
                   <span className="block font-heading text-xl font-medium tracking-[-0.015em] sm:text-2xl lg:text-3xl">

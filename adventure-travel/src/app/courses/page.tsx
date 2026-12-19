@@ -38,7 +38,10 @@ export default function CoursesPage() {
           breadcrumbLd([["Courses", "/courses"]]),
         ]}
       />
-      <CoursesPageClient />
+      {/* The page's one <main> landmark (axe landmark-one-main / region). */}
+      <main id="main">
+        <CoursesPageClient />
+      </main>
     </>
   );
 }

@@ -111,12 +111,11 @@ export default function VideoShowcase() {
               type="button"
               onClick={() => play(reel)}
               className="group relative block w-full text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
-              aria-label={`Play ${reel.title} video`}
             >
               <span className="relative block aspect-[4/5] overflow-hidden sm:aspect-[4/3]">
                 <SmartImage
                   src={reel.poster}
-                  alt={reel.title}
+                  alt=""
                   className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-transparent to-transparent" />
@@ -128,6 +127,8 @@ export default function VideoShowcase() {
                 <span className="absolute inset-x-0 bottom-0 block p-4">
                   <span className="font-nav block text-[10px] font-medium uppercase tracking-[0.16em] text-white/70">{reel.region}</span>
                   <span className="mt-0.5 block font-heading text-lg font-medium leading-tight">{reel.title}</span>
+                  {/* The button's name is its visible text plus this (WCAG 2.5.3 label in name). */}
+                  <span className="sr-only">, play video</span>
                 </span>
               </span>
             </button>
