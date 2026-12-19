@@ -201,11 +201,11 @@ export default function CampingSection() {
                 <button
                   type="button"
                   onClick={() => setSelected(CUSTOM_CAMP)}
-                  className="group relative flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-amber-400 to-orange-600 p-5 text-left text-white transition-transform duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:active:scale-100"
+                  className="group relative flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-3xl bg-forest p-5 text-left text-white transition-transform duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:active:scale-100"
                 >
                   <span className="block font-heading text-3xl font-medium leading-tight">Custom camps</span>
                   <span className="mt-2 block text-sm leading-relaxed text-white/85">Tell us where you want to go. We’ll plan the camp with you.</span>
-                  <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-orange-700">
+                  <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-semibold text-navy-deep">
                     Design my camp
                     <span aria-hidden className="transition-transform duration-150 ease-out group-hover:translate-x-0.5">→</span>
                   </span>
@@ -243,9 +243,9 @@ export default function CampingSection() {
                   onClick={() => setSelected(CUSTOM_CAMP)}
                   className="group flex min-h-24 w-full cursor-pointer flex-col justify-center py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <span className="font-heading text-2xl font-medium tracking-[-0.015em] text-amber-700 sm:text-3xl">CUSTOM CAMPS</span>
+                  <span className="font-heading text-2xl font-medium tracking-[-0.015em] text-foreground group-hover:text-primary sm:text-3xl">Custom camps</span>
                   <span className="mt-1 text-sm leading-relaxed text-muted">Tell us where you want to go. We’ll plan the camp with you.</span>
-                  <span className="mt-2 text-sm font-semibold text-amber-700 group-hover:underline">Design my camp →</span>
+                  <span className="mt-2 text-sm font-semibold text-emerald-700 group-hover:underline">Design my camp →</span>
                 </button>
               </li>
             </ul>

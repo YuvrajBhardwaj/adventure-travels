@@ -68,6 +68,23 @@
   --color-sky-900: #163F35;
   --color-sky-950: #0C2620;
 
+  /* Tailwind's emerald scale, re-tinted to moss (polish pass, 19 Dec 2026): ~370 emerald-*
+     classes from the old template (icon tiles, links, chips, ticks) read as a brighter,
+     bluer green than the forest chrome. Same lightness steps as before, lower chroma, so
+     contrast holds or improves: 600 and darker pass 4.5:1 on white and take white text.
+     `primary` (#10B981) is a separate token and is unchanged. */
+  --color-emerald-50: #EEF6F1;
+  --color-emerald-100: #DCEEE3;
+  --color-emerald-200: #BFE0CC;
+  --color-emerald-300: #94C9AA;
+  --color-emerald-400: #66AD87;
+  --color-emerald-500: #3F9068;
+  --color-emerald-600: #2F7657;
+  --color-emerald-700: #28644C;
+  --color-emerald-800: #1F4F3D;
+  --color-emerald-900: #183F31;
+  --color-emerald-950: #0C241B;
+
   /* Motion easing (src/lib/motion.ts mirrors these): `ease-out` for anything
      entering or moving into place, `ease-in-out` for leaving and cross-fades. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

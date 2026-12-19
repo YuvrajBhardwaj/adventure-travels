@@ -190,8 +190,8 @@ export default function CoursesPageClient() {
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                     {course.featured && (
-                      <span className="absolute left-4 top-4 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white">
-                        MOST POPULAR
+                      <span className="absolute left-4 top-4 z-[2] rounded-full bg-lime px-3 py-1 text-xs font-semibold text-navy-deep">
+                        Most popular
                       </span>
                     )}
                   </div>
@@ -275,7 +275,7 @@ export default function CoursesPageClient() {
               href="https://wa.me/917817912062?text=Hi!%20I'm%20interested%20in%20the%20skiing/snowboarding%20course%20in%20Auli."
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg" }), "group px-8 focus-visible:ring-offset-navy")}
+              className={cn(buttonVariants({ variant: "lime", size: "lg" }), "group px-8 focus-visible:ring-offset-navy")}
             >
               Book on WhatsApp
               <svg className="h-5 w-5 transition-transform duration-150 ease-out group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
