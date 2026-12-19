@@ -567,8 +567,8 @@ function PackagePicker({
   const pkg = current;
   const pill = (active: boolean) =>
     cn(
-      "min-h-9 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500",
-      active ? "bg-moss text-white" : "text-slate-600 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-white/5"
+      "min-h-9 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
+      active ? "bg-moss text-white" : "text-slate-600 hover:bg-glacier/60 dark:text-slate-300 dark:hover:bg-white/5"
     );
 
   return (
@@ -592,10 +592,10 @@ function PackagePicker({
             aria-pressed={from === pickup}
             onClick={() => pick(from, sharing)}
             className={cn(
-              "min-h-11 rounded-xl px-3 py-2 text-left font-medium ring-1 transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500",
+              "min-h-11 rounded-xl px-3 py-2 text-left font-medium ring-1 transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
               from === pickup
-                ? "bg-emerald-50 text-emerald-800 ring-emerald-400 dark:bg-emerald-500/10 dark:text-emerald-200"
-                : "bg-white text-slate-700 ring-slate-200 hover:ring-emerald-300 dark:bg-card dark:text-slate-200 dark:ring-white/10"
+                ? "bg-glacier/60 text-forest ring-moss dark:bg-glacier/500/10 dark:text-emerald-200"
+                : "bg-white text-slate-700 ring-slate-200 hover:ring-moss/40 dark:bg-card dark:text-slate-200 dark:ring-white/10"
             )}
           >
             {from}
@@ -672,7 +672,7 @@ function BookingCard({
   const icon = (name: string, cls: string) => {
     if (name === "star") {
       return (
-        <svg className={`text-emerald-500 shrink-0 ${cls}`} width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+        <svg className={`text-moss shrink-0 ${cls}`} width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
           <path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.32a1 1 0 00.95.69h4.56c.97 0 1.37 1.24.59 1.81l-3.69 2.68a1 1 0 00-.36 1.12l1.4 4.32c.3.92-.75 1.69-1.54 1.12l-3.68-2.68a1 1 0 00-1.18 0l-3.68 2.68c-.79.57-1.85-.2-1.55-1.12l1.4-4.32a1 1 0 00-.36-1.12L2 9.75c-.78-.57-.38-1.81.6-1.81h4.55a1 1 0 00.95-.69l1.4-4.32z" />
         </svg>
       );
@@ -682,11 +682,11 @@ function BookingCard({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-xl shadow-emerald-900/10 dark:border-emerald-500/30 dark:bg-card">
+    <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-forest/10 dark:border-emerald-500/30 dark:bg-card">
       <div className="sr-only">Trek cost details</div>
 
       {/* Price header */}
-      <div className="relative z-10 border-b border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-sky-50/60 px-5 pb-5 pt-5 sm:px-6 sm:pt-6 dark:border-white/10 dark:from-emerald-500/10 dark:via-transparent dark:to-sky-500/5">
+      <div className="relative z-10 border-b border-slate-200/70 bg-glacier/45 px-5 pb-5 pt-5 sm:px-6 sm:pt-6 dark:border-white/10 dark:from-emerald-500/10 dark:via-transparent dark:to-sky-500/5">
         <div className="flex items-start justify-between gap-3">
           <h4 className="text-lg font-semibold tracking-[-0.01em] text-foreground">Trek Cost</h4>
           {badge && <Badge tone={badge.tone} className="shrink-0">{badge.label}</Badge>}
@@ -699,8 +699,8 @@ function BookingCard({
             <span className="text-sm text-muted">/ person</span>
           </div>
           {shownRoute && (
-            <p className="mt-3 flex w-fit items-center gap-1 rounded-full bg-white/80 px-3 py-1 text-sm font-semibold text-slate-700 ring-1 ring-emerald-200 dark:bg-white/5 dark:text-slate-200 dark:ring-emerald-500/30">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600" strokeWidth={2} aria-hidden />
+            <p className="mt-3 flex w-fit items-center gap-1 rounded-full bg-white/80 px-3 py-1 text-sm font-semibold text-slate-700 ring-1 ring-moss/25 dark:bg-white/5 dark:text-slate-200 dark:ring-emerald-500/30">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-moss" strokeWidth={2} aria-hidden />
               <span className="sr-only">Price covers </span>
               {shownRoute}
             </p>
@@ -741,7 +741,7 @@ function BookingCard({
                 size="icon"
                 onClick={() => setIncludedInfo({ id: item.info, open: true })}
                 aria-label={`More about ${item.label}`}
-                className="-my-1 -mr-2 h-11 w-11 flex-shrink-0 text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-500/10"
+                className="-my-1 -mr-2 h-11 w-11 flex-shrink-0 text-moss hover:bg-glacier/60 hover:text-forest dark:text-emerald-400 dark:hover:bg-glacier/600/10"
               >
                 <Info className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
               </Button>
@@ -758,12 +758,12 @@ function BookingCard({
           />
         )}
         {nextBatch && (
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl bg-emerald-50/70 px-3 py-2.5 text-sm ring-1 ring-emerald-100 dark:bg-emerald-500/10 dark:ring-emerald-500/20">
-            <CalendarDays className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl bg-glacier/50 px-3 py-2.5 text-sm ring-1 ring-moss/15 dark:bg-glacier/500/10 dark:ring-emerald-500/20">
+            <CalendarDays className="h-4 w-4 shrink-0 text-moss" aria-hidden />
             <span className="text-xs font-semibold text-muted">Next departure</span>
             <span className="font-semibold text-foreground">{batchLabel(nextBatch.start, trek.days)}</span>
             {DEPARTURE_CALENDAR[trek.slug] ? (
-              <span className="text-xs font-bold text-emerald-700">{cadenceLabel(DEPARTURE_CALENDAR[trek.slug])}</span>
+              <span className="text-xs font-bold text-moss">{cadenceLabel(DEPARTURE_CALENDAR[trek.slug])}</span>
             ) : (
               <span className={`text-xs font-bold ${SEAT_STYLE[seatStatus(nextBatch)].text}`}>{seatLabel(nextBatch)}</span>
             )}
@@ -773,7 +773,7 @@ function BookingCard({
           variant="outline"
           size="lg"
           onClick={onViewDates}
-          className="mt-4 w-full font-bold text-foreground shadow-sm hover:border-emerald-300 hover:bg-emerald-50"
+          className="mt-4 w-full font-bold text-foreground shadow-sm hover:border-moss/40 hover:bg-glacier/60"
         >
           View full package &amp; dates
         </Button>
@@ -789,7 +789,7 @@ function BookingCard({
             <button
               key={box.tab}
               onClick={() => onNav(box.tab)}
-              className="group flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-1.5 py-3 text-center transition-[color,background-color,border-color,transform] duration-150 ease-out hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/10 dark:bg-card dark:hover:bg-emerald-950/30"
+              className="group flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-1.5 py-3 text-center transition-[color,background-color,border-color,transform] duration-150 ease-out hover:-translate-y-0.5 hover:border-moss/40 hover:bg-glacier/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/10 dark:bg-card dark:hover:bg-emerald-950/30"
             >
               <span
                 className={cn(
@@ -833,40 +833,40 @@ function BookingCard({
       {/* Trust row */}
       <div className="relative z-10 mt-4 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-[13px] font-semibold leading-snug text-slate-600 ring-1 ring-slate-200/70 dark:bg-white/5 dark:text-slate-300 dark:ring-white/10">
         <div className="flex items-start gap-2">
-          <Lock className="mt-px h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2} aria-hidden />
+          <Lock className="mt-px h-4 w-4 shrink-0 text-moss" strokeWidth={2} aria-hidden />
           <span>Secure payment</span>
         </div>
         <div className="flex items-start gap-2">
-          <BadgeCheck className="mt-px h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2} aria-hidden />
+          <BadgeCheck className="mt-px h-4 w-4 shrink-0 text-moss" strokeWidth={2} aria-hidden />
           <span>Pay 30% advance or in full</span>
         </div>
       </div>
 
       {/* Call experts */}
-      <div className="relative z-10 mt-5 rounded-2xl bg-emerald-50 p-4 text-center ring-1 ring-emerald-100 dark:bg-white/5 dark:ring-white/10">
+      <div className="relative z-10 mt-5 rounded-2xl bg-glacier/50 p-4 text-center ring-1 ring-moss/15 dark:bg-white/5 dark:ring-white/10">
         <p className="flex items-center justify-center gap-2.5 text-base font-semibold text-foreground">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-emerald-700 ring-1 ring-emerald-100 dark:bg-white/10 dark:text-emerald-300 dark:ring-white/10">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-moss ring-1 ring-moss/15 dark:bg-white/10 dark:text-emerald-300 dark:ring-white/10">
             <Phone className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
           </span>
           Call Our Trek Team
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-1 text-sm text-slate-800 dark:text-slate-200">
-          <a href="tel:+917817912062" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-emerald-100 hover:underline dark:hover:bg-white/10">+91 78179 12062</a>
+          <a href="tel:+917817912062" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-glacier hover:underline dark:hover:bg-white/10">+91 78179 12062</a>
           <span className="h-4 w-px bg-slate-900/30 dark:bg-white/30" aria-hidden />
-          <a href="tel:+918650561564" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-emerald-100 hover:underline dark:hover:bg-white/10">+91 86505 61564</a>
+          <a href="tel:+918650561564" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-glacier hover:underline dark:hover:bg-white/10">+91 86505 61564</a>
         </div>
       </div>
 
       {/* CTA */}
       <div className="relative z-10 mt-4 space-y-2">
-        <Button size="lg" onClick={onViewDates} className="h-12 w-full text-base shadow-lg shadow-emerald-900/20">
+        <Button size="lg" variant="lime" onClick={onViewDates} className="h-12 w-full text-base shadow-lg shadow-forest/15">
           View All Dates &amp; Register
         </Button>
         <Button
           variant="outline"
           size="lg"
           onClick={onContact}
-          className="w-full border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-600 dark:text-emerald-400 dark:hover:bg-emerald-950/30"
+          className="w-full border-2 border-moss text-moss hover:bg-glacier/60 dark:border-emerald-600 dark:text-emerald-400 dark:hover:bg-emerald-950/30"
         >
           Request Information
         </Button>
@@ -930,7 +930,7 @@ type Tone = "emerald" | "sky" | "amber" | "orange";
 // One icon tone for every fact and inclusion (polish pass, 19 Dec): the old rainbow of amber,
 // orange, sky and emerald tiles read as a template. The tone names stay so callers don't change.
 const ONE_TONE =
-  "from-emerald-50 to-emerald-50 text-emerald-700 ring-emerald-100 dark:from-white/10 dark:to-white/5 dark:text-emerald-300 dark:ring-white/10";
+  "from-glacier/70 to-glacier/40 text-moss ring-moss/15 dark:from-white/10 dark:to-white/5 dark:text-emerald-300 dark:ring-white/10";
 const TILE_TONES: Record<Tone, string> = { emerald: ONE_TONE, sky: ONE_TONE, amber: ONE_TONE, orange: ONE_TONE };
 
 function QuickInfo({ trek }: { trek: Trek }) {

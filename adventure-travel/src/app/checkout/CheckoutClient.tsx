@@ -284,7 +284,7 @@ export default function CheckoutClient() {
         description: order.description,
         image: `${window.location.origin}/favicon.png`,
         prefill: order.prefill,
-        theme: { color: "#059669" },
+        theme: { color: "#12382A" }, // forest, the brand colour (Alpine Liquid Glass)
         // Google Pay / PhonePe / Paytm first (app on phones, QR on desktop), then any UPI app;
         // cards, netbanking and wallets stay available below. Live keys only: test mode simulates UPI.
         config: {
@@ -320,10 +320,6 @@ export default function CheckoutClient() {
 
   return (
     <ThemeScope>
-      {/* soft background glow */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-96 overflow-hidden">
-        <div className="absolute -top-24 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl dark:bg-emerald-500/10" />
-      </div>
 
       <main className="relative mx-auto max-w-lg px-4 pb-16 pt-28">
         <Link
@@ -339,10 +335,11 @@ export default function CheckoutClient() {
           animate={{ opacity: 1, y: 0 }}
           transition={transition("slow")}
         >
-          <Card className="overflow-hidden border-white/60 bg-white/80 shadow-xl shadow-emerald-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/60 dark:shadow-black/30">
-            <CardHeader className="flex-row items-center justify-between space-y-0 border-b border-slate-200/70 pb-4 dark:border-white/10">
-              <CardTitle className="flex items-center gap-2">
-                <Lock className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
+          {/* Alpine Liquid Glass: a quiet forest surface on the dark shell, lime only for the one Pay action. */}
+          <Card className="overflow-hidden rounded-[28px] border-white/10 bg-white/[0.04] shadow-2xl shadow-black/30">
+            <CardHeader className="flex-row items-center justify-between space-y-0 border-b border-white/10 pb-4">
+              <CardTitle className="flex items-center gap-2 whitespace-nowrap">
+                <Lock className="h-4 w-4 text-lime" aria-hidden />
                 Secure checkout
               </CardTitle>
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Powered by Razorpay</span>
@@ -397,7 +394,7 @@ export default function CheckoutClient() {
                 <div className="flex gap-4">
                   {payable.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={payable.image} alt="" loading="lazy" decoding="async" className="h-20 w-20 shrink-0 rounded-xl object-cover" />
+                    <img src={payable.image} alt="" loading="lazy" decoding="async" className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-white/10" />
                   )}
                   <div className="min-w-0">
                     <p className="truncate font-heading text-base font-bold">{payable.title}</p>
@@ -454,7 +451,7 @@ export default function CheckoutClient() {
                     >
                       {plan ? (
                         <>
-                          <dl className="space-y-2 rounded-2xl bg-slate-100/70 p-4 text-sm dark:bg-white/5">
+                          <dl className="space-y-2 rounded-2xl bg-white/[0.05] p-4 text-sm ring-1 ring-white/10">
                             {payable.persons ? (
                               <div className="flex justify-between text-slate-600 dark:text-slate-300">
                                 <dt>
@@ -469,9 +466,9 @@ export default function CheckoutClient() {
                                 <dd>− {formatPaise(payable.amountPaid)}</dd>
                               </div>
                             )}
-                            <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold dark:border-white/10">
+                            <div className="flex items-baseline justify-between border-t border-white/10 pt-3 text-base font-bold">
                               <dt>{plan.kind === "balance" ? "Balance to pay" : "Total"}</dt>
-                              <dd>{formatPaise(plan.total - payable.amountPaid)}</dd>
+                              <dd className="font-heading text-2xl tabular-nums text-white">{formatPaise(plan.total - payable.amountPaid)}</dd>
                             </div>
                           </dl>
 
@@ -508,7 +505,8 @@ export default function CheckoutClient() {
                           {/* The page's single primary action: tallest, full width, strongest colour. */}
                           <Button
                             size="lg"
-                            className="h-auto min-h-14 w-full whitespace-normal py-3 text-center text-base leading-snug shadow-lg shadow-emerald-900/20 hover:shadow-lg hover:shadow-emerald-900/25 [&_svg]:h-5 [&_svg]:w-5"
+                            variant="lime"
+                            className="h-auto min-h-14 w-full whitespace-normal rounded-2xl py-3 text-center text-base leading-snug shadow-lg shadow-black/30 focus-visible:ring-offset-navy-deep [&_svg]:h-5 [&_svg]:w-5"
                             onClick={() => void startPayment()}
                             disabled={busy}
                             loading={phase === "creating"}
@@ -543,7 +541,7 @@ export default function CheckoutClient() {
 
               <TrustSection />
 
-              <ul className="space-y-1 rounded-xl border border-slate-200 p-3 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
+              <ul className="space-y-1 rounded-2xl border border-white/10 p-4 text-xs leading-relaxed text-slate-300">
                 {payable?.type === "course" ? (
                   <>
                     <li>Cancel 20+ days before the start: full refund. 10–19 days before: 50% refund.</li>
