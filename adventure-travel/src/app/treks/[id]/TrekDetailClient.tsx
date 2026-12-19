@@ -260,11 +260,11 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
     <main id="main" className="min-h-screen bg-background">
       {/* Breadcrumb */}
       <div className="bg-slate-50 dark:bg-surface pt-20">
-        <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 py-0.5 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-emerald-600 transition-colors">Home</Link>
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-emerald-600 transition-colors">Home</Link>
             <span aria-hidden>/</span>
-            <Link href="/treks" className="hover:text-emerald-600 transition-colors">Treks</Link>
+            <Link href="/treks" className="inline-flex min-h-11 items-center hover:text-emerald-600 transition-colors">Treks</Link>
             <span aria-hidden>/</span>
             <span className="text-foreground font-medium">{trek.name}</span>
           </nav>

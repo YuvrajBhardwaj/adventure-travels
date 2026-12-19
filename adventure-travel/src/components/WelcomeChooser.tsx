@@ -100,7 +100,7 @@ export default function WelcomeChooser() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="min-w-0 lg:col-span-4">
           {/* the page's one small label */}
-          <p className="font-nav text-xs font-semibold uppercase tracking-[0.28em] text-muted">Himalayan Arc Adventure</p>
+          <p className="font-nav text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">Himalayan Arc Adventure</p>
           <h2 id="where-to-heading" className="mt-4 font-heading text-4xl font-medium leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
             Where to today?
           </h2>

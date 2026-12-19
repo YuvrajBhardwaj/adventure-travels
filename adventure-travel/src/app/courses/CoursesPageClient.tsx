@@ -282,29 +282,60 @@ export default function CoursesPageClient() {
         </FadeUp>
       </section>
 
-      {/* Course Film — playable with sound (native controls) */}
+      {/* Course Film — poster with the site's glass play button; native controls once it plays */}
       <section className="frame bg-white py-section-sm">
         <FadeUp className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 className={cn(H2, "mb-4")}>See the Slopes for Yourself</h2>
           <p className="mb-8 max-w-2xl text-lg text-slate-600">
             Straight from our courses in Auli. Hit play and turn the sound on.
           </p>
-          <video
-            controls
-            controlsList="nodownload"
-            preload="none"
-            playsInline
-            src="/assets/snowboarding/IMG_1477.mp4"
-            poster={videoPoster("/assets/snowboarding/IMG_1477.mp4")}
-            className="block max-h-[80vh] w-full rounded-2xl bg-navy object-contain"
-            aria-label="Course video from Auli snow sports academy"
-          />
+          <CourseFilm src="/assets/snowboarding/IMG_1477.mp4" />
           <p className="mt-3 text-xs text-slate-500">
             Filmed on our Auli slopes during past courses.
           </p>
         </FadeUp>
       </section>
       <EnquireTab subject="a course" kind="course" heading="Questions about a course?" message="I'd like to know more about your ski and snowboard courses in Auli: dates, price and availability." />
+    </div>
+  );
+}
+
+/**
+ * The course film at rest: its poster with one large glass play button (polish pass 3), not
+ * the browser's control bar over a still. Pressing play starts it with sound, and the browser's
+ * own controls take over for seeking and volume.
+ */
+function CourseFilm({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  return (
+    <div className="relative overflow-hidden rounded-2xl bg-navy">
+      <video
+        ref={ref}
+        controls={started}
+        controlsList="nodownload"
+        preload="none"
+        playsInline
+        src={src}
+        poster={videoPoster(src)}
+        className="block max-h-[80vh] w-full object-contain"
+        aria-label="Course video from Auli snow sports academy"
+      />
+      {!started && (
+        <button
+          type="button"
+          onClick={() => {
+            setStarted(true);
+            void ref.current?.play();
+          }}
+          className="group absolute inset-0 z-[2] flex items-center justify-center bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent"
+          aria-label="Play the course video"
+        >
+          <span className="liquid-glass liquid-glass-clear flex h-20 w-20 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white transition-transform duration-200 ease-out group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">
+            <svg className="ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+          </span>
+        </button>
+      )}
     </div>
   );
 }

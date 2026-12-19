@@ -149,14 +149,15 @@ export default function FooterV2() {
 
   const iconButton =
     "flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition-colors duration-150 ease-out hover:border-lime/40 hover:text-white active:bg-white/10";
-  const linkClass = "text-sm text-white/60 transition-colors duration-150 ease-out hover:text-lime";
+  // Desktop footer: an invisible 30px-tall hit area around each link (WCAG 2.5.8), without a taller footer.
+  const linkClass = "relative text-sm text-white/60 transition-colors duration-150 ease-out hover:text-lime before:absolute before:-inset-x-1 before:-inset-y-[5px] before:content-['']";
 
   const brand = (
     <div className="flex items-center gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/favicon.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
       <span className="flex flex-col leading-none">
-        <span className="font-nav text-[10px] font-bold uppercase tracking-[0.22em] text-white/60">Himalayan Arc</span>
+        <span className="font-nav text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Himalayan Arc</span>
         <span className="font-display text-[17px] font-[800] tracking-[-0.02em] text-white">Adventure</span>
       </span>
     </div>
