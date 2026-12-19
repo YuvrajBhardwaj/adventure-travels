@@ -17,6 +17,10 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · /treks wide card matches the others** (branch `claude/project-thread-fov8kt`, PR 10; owner report: "the img card is inconsistent for the bigger card in treks").
+  - **Visitors:** the wide first card on /treks (shown when the count is odd, e.g. Kuari Pass) now has the same padding, title size and layout as the regular cards: its text, altitude line, stats and price row run the full width, and the arrow sits at the right edge instead of mid-card.
+  - **Code:** `TrekCard` in `TreksPageClient.tsx` drops the featured-only `md:max-w-2xl md:p-7` and `md:text-4xl`; `featured` now only spans two columns and goes landscape.
+
 - **19 Dec 2026 · Snow School "chill" theme** (branch `claude/project-thread-fov8kt`, PR 9; owner request: "can it transform to snow like a chill theme if the users switch to Snow School?").
   - **Visitors:** on /courses and every course page the whole site turns wintry: the navbar glass goes glacier blue, the lime "Book a trek" button and accents turn ice, the page background cools, and the footer and menus go deep glacier. Moving between the Snow School and the rest of the site cross-fades the colours. A light snowfall drifts over both Snow School heroes (it stops off screen, in background tabs and with "reduce motion").
   - **Code:** `src/app/courses/layout.tsx` adds a `[data-snow-page]` marker to the static HTML; `html:has([data-snow-page])` rules in `globals.css` re-tint the glass variables, `bg-lime`, `text-lime`, `bg-navy-deep` and `bg-background`. New `Snowfall.tsx` (one canvas, capped pixel ratio, about one flake per 9,000 px²). Recordings in `/mnt/project-files/design/pr7/snow-theme-*.mp4`.
