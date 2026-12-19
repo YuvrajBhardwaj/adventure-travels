@@ -17,6 +17,10 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Snow School "chill" theme** (branch `claude/project-thread-fov8kt`, PR 9; owner request: "can it transform to snow like a chill theme if the users switch to Snow School?").
+  - **Visitors:** on /courses and every course page the whole site turns wintry: the navbar glass goes glacier blue, the lime "Book a trek" button and accents turn ice, the page background cools, and the footer and menus go deep glacier. Moving between the Snow School and the rest of the site cross-fades the colours. A light snowfall drifts over both Snow School heroes (it stops off screen, in background tabs and with "reduce motion").
+  - **Code:** `src/app/courses/layout.tsx` adds a `[data-snow-page]` marker to the static HTML; `html:has([data-snow-page])` rules in `globals.css` re-tint the glass variables, `bg-lime`, `text-lime`, `bg-navy-deep` and `bg-background`. New `Snowfall.tsx` (one canvas, capped pixel ratio, about one flake per 9,000 px²). Recordings in `/mnt/project-files/design/pr7/snow-theme-*.mp4`.
+
 - **19 Dec 2026 · Phone menu: real glass, rounder corners** (branch `claude/project-thread-fov8kt`, PR 9; owner report: "doesn't show glassy like Apple design, the corners look square").
   - **Visitors:** the phone menu is now see-through: the page shows blurred behind it (stronger blur and saturation, a bright top edge), and the page behind is only lightly dimmed. Its corners are larger and nest with the inner groups (36px outside, 24px inside); browsers that support it get Apple's continuous "squircle" curve.
   - **Code:** `.glass-thin` modifier and `.menu-sheet` in `globals.css`; `SheetContent` gains `overlayClassName`.

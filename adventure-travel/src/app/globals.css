@@ -560,3 +560,59 @@ img, video {
     display: none;
   }
 }
+
+/* ========== SNOW SCHOOL "CHILL" THEME ==========
+   On Snow School pages (src/app/courses/layout.tsx puts a [data-snow-page] marker in the HTML)
+   the site's chrome turns from forest and lime to glacier blue and ice: the navbar glass, the
+   footer and dark menus, the one main button, accents and the page background. The navbar's
+   own colour transition and the ones below cross-fade it when you move in or out. */
+:root {
+  --ice: #cdebf5;
+  --ice-strong: #b3dfee;
+  --ice-text: #bfe6f3;
+  --glacier-deep: rgb(10 33 43);
+}
+
+html:has([data-snow-page]) .glass-forest:not(.glass-thin) {
+  --glass-tint: rgb(17 50 64 / 0.82);
+  --glass-solid: rgb(17 50 64 / 0.96);
+  --glass-edge: rgb(186 230 244 / 0.24);
+}
+
+html:has([data-snow-page]) .glass-thin {
+  --glass-tint: rgb(14 44 58 / 0.58);
+}
+
+html:has([data-snow-page]) .bg-background {
+  background-color: #eef5f7;
+}
+
+html:has([data-snow-page]) .bg-navy-deep {
+  background-color: var(--glacier-deep);
+}
+
+html:has([data-snow-page]) .bg-lime {
+  background-color: var(--ice);
+}
+
+@media (hover: hover) {
+  html:has([data-snow-page]) .hover\:bg-lime-strong:hover {
+    background-color: var(--ice-strong);
+  }
+}
+
+html:has([data-snow-page]) .text-lime {
+  color: var(--ice-text);
+}
+
+html:has([data-snow-page]) .ring-offset-forest,
+html:has([data-snow-page]) .focus-visible\:ring-lime:focus-visible {
+  --tw-ring-color: var(--ice);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.bg-background,
+  footer.bg-navy-deep {
+    transition: background-color 700ms var(--ease-out);
+  }
+}
