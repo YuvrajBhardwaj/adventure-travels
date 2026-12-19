@@ -17,6 +17,15 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Photo gallery with direction, undo for "Clear all", the design docs** (branch `claude/project-thread-kd1b6l`, PR 10; master prompt sections 7–10, 14, 15, 18–20).
+  - **Visitors:**
+    - **Tour photo viewer:** the next photo comes in from the right and the previous from the left.
+    - **/treks:** after "Clear all", a "Filters cleared. Undo" line for 6 seconds brings every filter back. Tablets also skip the header slideshow, so the first treks show sooner (768 px: 8,099 → 7,747 px; a trek in the first screen). On the narrowest phones the List / Photos switch shows icons only and the sort reads "Most popular".
+    - **Readability:** the grey used for small meta text is a touch darker (`slate-500` #63706A → #5F6C66) so it passes 4.5:1 on light grey panels too.
+  - **Code:** new `DetailGallery.tsx` (photo, caption, counter, arrows, thumbnails; slides in the direction of travel; swipe/drag, ← / →; cross-fade with reduce motion), ready for the trek and course pages to use (those files are another thread's right now). `TourGallery` steps are direction-aware.
+  - **Business:** `docs/redesign/` now has all six master-prompt docs: `DESIGN.md` (tokens with measured contrast, type scale, grid, radius scale, glass, the three homepage concepts), `MOTION_SYSTEM.md` (the 13 motion rules, applied or why not), `COMPONENT_DESIGN_GUIDELINES.md`, `VISUAL_QA_REPORT.md` (Lighthouse and axe before/after, 9-width screenshots, what wasn't tested).
+  - **Measured** (local static builds, Lighthouse 13 and axe-core): axe violation nodes on 7 pages × 2 widths 312 → 8; Lighthouse accessibility 92–99 → 100 on home, /treks, /courses, the skiing course and /tours; /treks mobile performance 92 → 99 (LCP 3.2 → 1.2 s); other pages unchanged within noise. Screenshots in `/mnt/project-files/design/audit/matrix/after-v2/`.
+
 - **19 Dec 2026 · Navbar with the four experiences, compact trek list on phones, accessibility fixes** (branch `claude/project-thread-kd1b6l`; master prompt sections 11, 13, 18).
   - **Visitors:**
     - **Navbar (desktop):** Treks · Snow School · Tours & Holidays · Camping · About · Contact, then search, Log in and the lime "Book a trek". Tours & Holidays opens a small menu with the two tours, Destinations and Activities (Destinations and Activities left the top level). Camping goes to the camping section of /activities, About to the "why trek with us" section on the home page. Keyboard: Enter or Arrow Down opens a menu (Arrow Down moves into its first row), Esc closes it and returns focus, tabbing out closes it. Between 1024 and 1279 px the badge shows without the wordmark so the six links fit on one line. The phone menu is unchanged (another thread is working on it).

@@ -19,9 +19,12 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**Dev:** /treks on phones is still about 12,500 px.~~ (19 Dec: compact list with a List / Photos switch, 5,174 px.)
 - [ ] **Dev (other thread):** the phone menu still lists Tours, Destinations, Courses, Activities; match the desktop labels (Snow School, Tours & Holidays, Camping, About) when that thread is done with the menu.
 - [ ] **You: decide** whether "Contact" in the navbar should be a button (an enquiry action) instead of a link. Today the one lime button is "Book a trek".
-- [ ] **Dev:** apply the rest of the 13 motion rules where the UI exists (counters, slide direction between steps, expanding cards); see project notes.
+- [x] ~~**Dev:** apply the rest of the 13 motion rules where the UI exists.~~ (19 Dec, PR 10: count-up, slide direction, undo; the rest explained in `docs/redesign/MOTION_SYSTEM.md`.)
+- [ ] **Dev (other thread, trek/course page files):** use `DetailGallery` for the trek and course photo galleries; one icon colour for the four key-fact tiles; the emerald-600 chip on trek pages fails contrast (3.65:1, use moss); the Enquire tab's accessible name should include "Enquire", and the tab covers content at 320 px.
+- [ ] **Dev:** home is still about 12,500 px on phones and the finder sits below the first screen there; trek and tour pages have slow mobile LCP (5.7–6.4 s in Lighthouse); look at the hero image sizes.
+- [ ] **You: decide** whether to keep the snowfall on Snow School heroes. The master prompt says no continuous background animation; it is light and stops off-screen and with reduce motion.
 - [x] ~~**Dev:** Snow School "chill" theme (glacier chrome, light snowfall).~~ (19 Dec, PR 9.)
-- [ ] **Dev (master prompt, `docs/redesign/CHECKLIST.md`):** work through the open rows (navbar labels, /treks on phones, gallery, motion rules, perf and a11y fixes, the other four docs, 9-width screenshots).
+- [x] ~~**Dev (master prompt):** navbar labels, /treks on phones, gallery, motion rules, perf and a11y fixes, the six docs, 9-width screenshots.~~ (19 Dec, PR 10; status per section in `docs/redesign/CHECKLIST.md`.)
 - [ ] **You:** Trek The Himalayas blocks automated browsers, so it isn't in the audit. If you want it compared, open it on your phone and laptop and send screenshots of its trek list and a trek page.
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
