@@ -90,6 +90,13 @@ export default function WallpaperCarousel({
   const controlButtons = (
     <div className="flex shrink-0 items-center">
       <ArrowButton dir="prev" onClick={() => go(-1)} />
+      {/* Phones: the dots are only an indicator (they can't be 24px targets side by side in this
+          width; the arrows move between photos). From sm up each dot is a button. */}
+      <span aria-hidden className="flex items-center gap-1.5 px-1.5 sm:hidden">
+        {slides.map((s, i) => (
+          <span key={`${i}-${s.src}`} className={cn("block h-1.5 rounded-full", i === idx ? "w-4 bg-white" : "w-1.5 bg-white/45")} />
+        ))}
+      </span>
       {slides.map((s, i) => (
         <button
           key={`${i}-${s.src}`}
@@ -97,7 +104,7 @@ export default function WallpaperCarousel({
           onClick={() => setIdx(i)}
           aria-label={`Show photo ${i + 1} of ${n}${s.caption ? `: ${s.caption}` : ""}`}
           aria-current={i === idx}
-          className="group flex h-11 items-center justify-center rounded-full px-1 sm:min-w-6"
+          className="group hidden h-11 min-w-6 items-center justify-center rounded-full px-1 sm:flex"
         >
           {i === idx ? (
             <span className="relative block h-1.5 w-6 overflow-hidden rounded-full bg-white/40">

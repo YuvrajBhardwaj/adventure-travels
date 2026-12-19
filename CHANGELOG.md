@@ -17,6 +17,16 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Navbar with the four experiences, compact trek list on phones, accessibility fixes** (branch `claude/project-thread-kd1b6l`; master prompt sections 11, 13, 18).
+  - **Visitors:**
+    - **Navbar (desktop):** Treks · Snow School · Tours & Holidays · Camping · About · Contact, then search, Log in and the lime "Book a trek". Tours & Holidays opens a small menu with the two tours, Destinations and Activities (Destinations and Activities left the top level). Camping goes to the camping section of /activities, About to the "why trek with us" section on the home page. Keyboard: Enter or Arrow Down opens a menu (Arrow Down moves into its first row), Esc closes it and returns focus, tabbing out closes it. Between 1024 and 1279 px the badge shows without the wordmark so the six links fit on one line. The phone menu is unchanged (another thread is working on it).
+    - **/treks on phones:** a compact list (photo thumbnail, name, days, top altitude, grade, price; about 120 px per trek) with a List / Photos switch for the full photo cards. The header is shorter and skips the photo slideshow on phones, so the first treks are in the first screen. The page is 5,174 px at 390 px wide instead of 12,480 (−59%). Everything is still in the static HTML; the choice is kept in the address bar (`view=photos`).
+    - **Result count** counts to the new number when a filter changes (off with reduce motion); "Showing N of 21 treks" (was "adventures").
+    - **Back from a trek page** returns to the same filtered list at the same scroll position.
+    - **Accessibility (axe):** slideshow dots are 24 px targets from tablet up and a plain indicator on phones (the arrows move between photos); faded text in "Where to today?", The Range and the Treks menu made readable; the grade label on The Range is a coloured dot plus light text; the safety row scrolls by keyboard; footer and filter headings in order; the course pages and contact page have a main landmark; logo and video buttons' names match their visible text.
+  - **Code:** new `CountUp.tsx`; `TrekRow` and `ViewToggle` in `TreksPageClient.tsx`; `NAV` / `TOURS_MENU` in `Navbar.tsx` (desktop part only). No data, price or backend change.
+  - **Checked:** `tsc`, lint, 122 unit tests; Playwright: keyboard path through the Tours & Holidays menu, Back restore on a filtered list, screenshots at 390, 1024, 1280.
+
 - **19 Dec 2026 · Master prompt round: checklist and competitor audit (docs only)** (branch `claude/project-thread-kd1b6l`, PR 10; owner request "run a subagent for the master prompt").
   - **Business:** new `docs/redesign/` folder. `CHECKLIST.md` tracks all 20 sections of the Alpine Liquid Glass master prompt and its acceptance criteria; `UI_UX_AUDIT.md` scores our live site against Indiahikes (1–10 per category, only where observed, with screenshots); `COMPETITOR_DESIGN_ANALYSIS.md` lists the competitor patterns worth adapting and the ones to avoid. Trek The Himalayas could not be inspected (its bot checkpoint blocks automated browsers) and the inspiration sites are blocked in this environment; the docs say so instead of guessing.
   - **Visitors:** no change.

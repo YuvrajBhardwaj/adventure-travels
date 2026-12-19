@@ -90,13 +90,19 @@ export default function CoursesPageClient() {
 
         {/* Slide dots — the visible bar sits inside a 44px-tall hit area */}
         <div className="absolute right-4 top-24 z-20 flex sm:right-5">
+          <span aria-hidden className="flex h-11 items-center gap-1.5 sm:hidden">
+            {HERO_MEDIA.map((_, i) => (
+              <span key={i} className={cn("block h-1.5 rounded-full", i === idx ? "w-6 bg-white" : "w-1.5 bg-white/40")} />
+            ))}
+          </span>
           {HERO_MEDIA.map((_, i) => (
             <button
               key={i}
               type="button"
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => setIdx(i)}
-              className="group flex h-11 items-center rounded-full px-[3px]"
+              // 24px-wide hit areas (WCAG 2.5.8); phones get the indicator below instead, too many to fit as targets.
+              className="group hidden h-11 min-w-6 items-center justify-center rounded-full sm:flex"
             >
               <span
                 className={cn(

@@ -76,8 +76,10 @@ export default function WhyTrekWithUs() {
           animate={state}
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}
           aria-label="How we keep you safe"
+          // Scrolls sideways on phones, so it must be reachable by keyboard (axe scrollable-region-focusable).
+          tabIndex={0}
           data-lenis-prevent-touch
-          className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-7 lg:block lg:border-t lg:border-foreground/20 [&::-webkit-scrollbar]:hidden"
+          className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-7 lg:block lg:border-t lg:border-foreground/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-scrollbar]:hidden"
         >
           {POINTS.map(({ title, text, Icon }, i) => (
             <motion.li

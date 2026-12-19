@@ -16,7 +16,9 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**You:** review PR 7~~ merged and live 19 Dec.
 - [x] ~~**Dev PR 8:** trek and Snow School pages: section tabs inside the content edges with a sliding pill, compact booking bar, no Enquire tab on phones.~~ (19 Dec.)
 - [x] ~~**Dev PR 7:** Treks menu row of all 21 treks with region and grade filter; "More treks like this" and the home Treks row as swipe rows of every trek; photo shimmer and failed-photo panel; press spring on buttons; shorter phone pages.~~ (19 Dec, branch `claude/project-thread-fov8kt`.)
-- [ ] **Dev:** /treks on phones is still about 12,500 px (21 tall photo cards). Options: a compact list view toggle, or a two-column grid of smaller cards. Squaring the cards was tried and hid the photos under the text.
+- [x] ~~**Dev:** /treks on phones is still about 12,500 px.~~ (19 Dec: compact list with a List / Photos switch, 5,174 px.)
+- [ ] **Dev (other thread):** the phone menu still lists Tours, Destinations, Courses, Activities; match the desktop labels (Snow School, Tours & Holidays, Camping, About) when that thread is done with the menu.
+- [ ] **You: decide** whether "Contact" in the navbar should be a button (an enquiry action) instead of a link. Today the one lime button is "Book a trek".
 - [ ] **Dev:** apply the rest of the 13 motion rules where the UI exists (counters, slide direction between steps, expanding cards); see project notes.
 - [x] ~~**Dev:** Snow School "chill" theme (glacier chrome, light snowfall).~~ (19 Dec, PR 9.)
 - [ ] **Dev (master prompt, `docs/redesign/CHECKLIST.md`):** work through the open rows (navbar labels, /treks on phones, gallery, motion rules, perf and a11y fixes, the other four docs, 9-width screenshots).

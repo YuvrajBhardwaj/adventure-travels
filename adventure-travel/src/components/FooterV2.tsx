@@ -196,7 +196,7 @@ export default function FooterV2() {
           </StaggerItem>
 
           <StaggerItem className="lg:col-span-2">
-            <h4 className="mb-4 font-nav text-sm font-semibold text-white/90">Explore</h4>
+            <h2 className="mb-4 font-nav text-sm font-semibold text-white/90">Explore</h2>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.label}>
@@ -207,7 +207,7 @@ export default function FooterV2() {
           </StaggerItem>
 
           <StaggerItem className="lg:col-span-4">
-            <h4 className="mb-4 font-nav text-sm font-semibold text-white/90">Popular treks</h4>
+            <h2 className="mb-4 font-nav text-sm font-semibold text-white/90">Popular treks</h2>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
               {popularTreks.map((trek) => (
                 <li key={trek.name}>
@@ -218,7 +218,7 @@ export default function FooterV2() {
           </StaggerItem>
 
           <StaggerItem className="lg:col-span-3">
-            <h4 className="mb-4 font-nav text-sm font-semibold text-white/90">Get in touch</h4>
+            <h2 className="mb-4 font-nav text-sm font-semibold text-white/90">Get in touch</h2>
             <ul className="space-y-2.5 text-sm text-white/60">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime/80" aria-hidden />

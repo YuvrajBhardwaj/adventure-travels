@@ -21,9 +21,9 @@ Docs live next to this file: [UI_UX_AUDIT.md](UI_UX_AUDIT.md), [COMPETITOR_DESIG
 | 9 | Typography | done (PR 1); scale doc in progress | Fraunces + Inter (Manrope / Playfair evaluated in PR 1; Fraunces + Inter kept). Scale in DESIGN.md. Oversized listing h1s on phones: addressed for /treks in this round. |
 | 10 | Layout system | done (PR 4); doc in progress | Gutter, frame, `py-section`, radius scale. Grid and radius scale written up in DESIGN.md. |
 | 11 | Homepage | done (PRs 1, 3, 4, 5, 6, 7) | Navbar labels: this round (see 11a). Three homepage concepts and the choice: DESIGN.md. |
-| 11a | Navbar: Treks, Snow School, Tours and Holidays, Camping, About, Contact CTA; keyboard dropdowns | in progress | Desktop links only; the phone menu (SheetContent) is handed to the other thread. |
-| 12 | Premium trek and course cards | done (PRs 1, 7) | `TrekCard`; compact phone layout for /treks this round. |
-| 13 | Discovery and filtering | in progress | Existing: 7 filters, chips, URL state, phone sheet, empty state. This round: compact phone list, count-up result count, Back restores filters and scroll. |
+| 11a | Navbar: Treks, Snow School, Tours and Holidays, Camping, About, Contact CTA; keyboard dropdowns | done (PR 10) for desktop; phone menu handed to other thread | Camping → `/activities#camping`, About → `/#about` (existing anchors). Contact stays a link; the lime action stays "Book a trek" (owner decision in TODO). Esc, Arrow Down, Tab-out, aria-expanded checked in Playwright. |
+| 12 | Premium trek and course cards | done (PRs 1, 7, 10) | `TrekCard`; `TrekRow` compact phone layout for /treks. |
+| 13 | Discovery and filtering | done (PR 10) | 7 filters from real data (search, month, destination, region, difficulty, duration, price), chips, reset, URL state, phone sheet, empty state (existing) + compact phone list, count-up result count, Back restores filters and scroll. Activity and season filters: activity lives in the finder (treks / ski / tours go to different pages); season is covered by month. |
 | 14 | Trek and course detail pages | partly handed to other thread | `TrekDetailClient.tsx` and `CourseDetailClient.tsx` are being edited in another thread. Gallery built as a new component (`DetailGallery`) for that thread to wire in. |
 | 15 | Motion design system | in progress | Owner's 13 motion rules: status in MOTION_SYSTEM.md. |
 | 16 | Mobile-first | in progress | 9 widths screenshotted (after-v2). |

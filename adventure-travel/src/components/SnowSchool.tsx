@@ -93,7 +93,9 @@ export default function SnowSchool() {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{featured.shortDescription}</p>
 
             {/* dates and duration are the headline above; the rest sits on a ruled row */}
-            <dl className="mt-6 grid grid-cols-2 items-end gap-y-3 border-t border-foreground/15 py-4 text-sm sm:grid-cols-[1fr_1fr_auto]">
+            {/* The facts are a <dl> (display: contents, so they sit in this grid); the call to action is outside it. */}
+            <div className="mt-6 grid grid-cols-2 items-end gap-y-3 border-t border-foreground/15 py-4 text-sm sm:grid-cols-[1fr_1fr_auto]">
+              <dl className="contents">
               <div>
                 <dt className="font-nav text-[11px] uppercase tracking-[0.14em] text-muted">Level</dt>
                 <dd className="mt-1 font-medium text-foreground">{featured.level}</dd>
@@ -104,6 +106,7 @@ export default function SnowSchool() {
                   <Price inr={featured.price} />
                 </dd>
               </div>
+              </dl>
               <div className="col-span-2 sm:col-span-1">
                 <span className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(45,125,101,0.6)] transition-colors duration-150 ease-out group-hover:bg-sky-700 lg:w-auto lg:justify-start lg:rounded-none lg:bg-transparent lg:px-0 lg:text-sky-700 lg:shadow-none lg:group-hover:bg-transparent lg:group-hover:underline">
                   Book this course
@@ -112,7 +115,7 @@ export default function SnowSchool() {
                   </svg>
                 </span>
               </div>
-            </dl>
+            </div>
 
             {(featured.instructorRatio || featured.weeklyHours) && (
               <p className="text-xs text-muted">

@@ -105,7 +105,10 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ c
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <CourseDetailClient course={course} />
+      {/* The page's one <main> landmark (axe landmark-one-main / region). */}
+      <main id="main">
+        <CourseDetailClient course={course} />
+      </main>
     </>
   );
 }

@@ -120,7 +120,7 @@ export default function TheRange() {
                   on ? "bg-white text-navy-deep ring-white" : "text-white/75 ring-white/20 hover:bg-white/10 hover:text-white"
                 )}
               >
-                {r.name} <span className={on ? "text-slate-500" : "text-white/45"}>{count}</span>
+                {r.name} <span className={on ? "text-slate-500" : "text-white/60"}>{count}</span>
               </button>
             );
           })}
@@ -200,7 +200,10 @@ export default function TheRange() {
               transition={transition("base")}
               className="self-start rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 lg:sticky lg:top-24 lg:col-span-5"
             >
-              <p className="font-nav text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: DIFFICULTY_COLORS[active.difficulty] }}>
+              {/* The grade's colour as a dot; the word stays light, since red or amber text on
+                  the dark panel fails contrast (axe color-contrast, 4.0:1). */}
+              <p className="flex items-center gap-2 font-nav text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: DIFFICULTY_COLORS[active.difficulty] }} />
                 {active.difficulty}
               </p>
               <h3 className="mt-2 font-heading text-3xl font-medium leading-tight">{active.name}</h3>
@@ -247,7 +250,7 @@ export default function TheRange() {
                     )}
                   >
                     <span>{t.name}</span>
-                    <span className="flex shrink-0 items-center gap-2 whitespace-nowrap font-nav tabular-nums text-white/45">
+                    <span className="flex shrink-0 items-center gap-2 whitespace-nowrap font-nav tabular-nums text-white/60">
                       {t.maxAltitude.toLocaleString("en-IN")} m
                       <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100" aria-hidden />
                     </span>
