@@ -34,6 +34,8 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**Dev:** footer price line: currency and price list from location, small "Change" panel.~~ (19 Dec, PR 12.)
 - [x] ~~**Dev:** swipeable photo gallery on trek and course pages; phone menu labels match the desktop nav.~~ (19 Dec, PR 13.)
 - [x] ~~**Dev:** gallery video tiles show a still frame instead of shimmering.~~ (19 Dec, PR 14.)
+- [x] ~~**Dev:** checkout and trek booking card restyled (lime Pay, forest Razorpay window, glacier Trek Cost card).~~ (19 Dec, PR 18.)
+- [ ] **You:** try a real checkout on the preview link (sign in, make a booking, open Pay) to see the new screens with live data; Claude could only check them with sample data.
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
 

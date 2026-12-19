@@ -17,6 +17,11 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Checkout and trek booking card in the Alpine Liquid Glass style** (branch `claude/project-thread-fov8kt`, PR 18; owner: "is payment option nd cart redesign done?" then "continue"). No payment logic changed.
+  - **Visitors (checkout):** a quiet forest card on the dark shell (the old emerald glow is gone), a lime "Pay … with UPI" button as the one main action, payment choices (30% advance / pay in full) highlighted in lime, the total in the heading font, and success and processing marks in lime. The Razorpay window now uses the brand forest colour instead of emerald. Fix: the "Pay directly by UPI" panel rendered as a white box on the dark page with invisible headings and buttons; it now matches the dark card, and the QR code keeps a white backing so it still scans.
+  - **Visitors (trek pages):** the Trek Cost card loses its mint-to-blue gradient and emerald border for a glacier header on white; the "View All Dates & Register" button is lime; pickup choices, info buttons, the departures note and the contact box use moss and glacier; icon tiles use one glacier tone; "Dates Open" and other green badges are glacier and forest site-wide.
+  - **Code:** `CheckoutClient.tsx`, `PaymentChoice.tsx`, `checkout/PaymentStatus.tsx`, `checkout/TrustSection.tsx`, `UpiDirectPay.tsx`, `TrekDetailClient.tsx` (`PackagePicker`, `BookingCard`, `ONE_TONE`), `ui/badge.tsx` (emerald tone).
+
 - **19 Dec 2026 · Polish pass 3: tap areas, readable small text, shorter home page** (branch `claude/project-thread-thxto3`; owner go-ahead 19 Dec).
   - **Visitors:**
     - The home page drops "Which trek is right for you?". The hero finder already picks by level, and "Where to today?" and "The range" both list every trek. The phone home page is about 800 px shorter.
