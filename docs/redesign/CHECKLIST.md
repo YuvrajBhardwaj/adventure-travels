@@ -18,7 +18,7 @@ Docs live next to this file: [UI_UX_AUDIT.md](UI_UX_AUDIT.md), [COMPETITOR_DESIG
 | 6 | Creative direction | done (PRs 1–9) | Documented in DESIGN.md (PR 11 or later). |
 | 7 | Colour system + verified contrast | in progress | Tokens done (PR 1). Semantic token table with measured ratios: DESIGN.md. |
 | 8 | Glass material system | done (PRs 1, 2, 9) | `glass-clear`, `glass-forest`, `glass-glacier`, `glass-thin`; fallbacks. Glass CSS is owned by the other thread right now. |
-| 9 | Typography | done (PR 1); scale doc in progress | Fraunces + Inter (Manrope / Playfair evaluated in PR 1; Fraunces + Inter kept). Scale in DESIGN.md. Oversized listing h1s on phones: addressed for /treks in this round. |
+| 9 | Typography | done (PR 1); scale doc in progress | Fraunces + Inter kept (reasoning in DESIGN.md; Manrope / Playfair not built). Scale in DESIGN.md. Oversized listing h1s on phones: addressed for /treks in this round. |
 | 10 | Layout system | done (PR 4); doc in progress | Gutter, frame, `py-section`, radius scale. Grid and radius scale written up in DESIGN.md. |
 | 11 | Homepage | done (PRs 1, 3, 4, 5, 6, 7) | Navbar labels: this round (see 11a). Three homepage concepts and the choice: DESIGN.md. |
 | 11a | Navbar: Treks, Snow School, Tours and Holidays, Camping, About, Contact CTA; keyboard dropdowns | done (PR 10) for desktop; phone menu handed to other thread | Camping → `/activities#camping`, About → `/#about` (existing anchors). Contact stays a link; the lime action stays "Book a trek" (owner decision in TODO). Esc, Arrow Down, Tab-out, aria-expanded checked in Playwright. |

@@ -212,7 +212,29 @@ export default function TreksPage() {
     window.history.replaceState(window.history.state, "", q ? `?${q}` : window.location.pathname);
   }, [search, month, destination, region, difficulty, durationIdx, priceIdx, view]);
 
+  // Motion rule 13 (animated undo): "Clear all" can be taken back for a few seconds.
+  type Snapshot = { destination: string; search: string; region: string; difficulty: string; month: number; durationIdx: number; priceIdx: number; sort: string };
+  const [undo, setUndo] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    if (!undo) return;
+    const t = setTimeout(() => setUndo(null), 6000);
+    return () => clearTimeout(t);
+  }, [undo]);
+  const restoreFilters = () => {
+    if (!undo) return;
+    setDestination(undo.destination);
+    setSearch(undo.search);
+    setRegion(undo.region);
+    setDifficulty(undo.difficulty);
+    setMonth(undo.month);
+    setDurationIdx(undo.durationIdx);
+    setPriceIdx(undo.priceIdx);
+    setSort(undo.sort);
+    setUndo(null);
+  };
+
   const clearFilters = () => {
+    if (activeFilters.length > 0) setUndo({ destination, search, region, difficulty, month, durationIdx, priceIdx, sort });
     setDestination("");
     setSearch("");
     setRegion("All Regions");
@@ -376,6 +398,27 @@ export default function TreksPage() {
             </div>
 
             <h2 className="sr-only">Treks</h2>
+            <div aria-live="polite">
+              <AnimatePresence initial={false}>
+                {undo && activeFilters.length === 0 && (
+                  <motion.div
+                    key="undo"
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, height: 0 }}
+                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, height: "auto" }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, height: 0 }}
+                    transition={transition("base")}
+                    className="overflow-hidden"
+                  >
+                    <div className="-mt-2 mb-6 flex items-center gap-3 text-sm text-slate-600">
+                      Filters cleared.
+                      <Button variant="outline" size="sm" onClick={restoreFilters}>
+                        Undo
+                      </Button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             {activeFilters.length > 0 && (
               <div className="-mt-2 mb-6 flex flex-wrap items-center gap-2" aria-label="Active filters">
                 {activeFilters.map((f) => (
