@@ -404,7 +404,7 @@ export default function TreksPage() {
  * Photo first and edge to edge (or the trek's own altitude line when it has no photo), the name in
  * Fraunces over a bottom scrim, highest point and days as the big numerals. The whole card is the link.
  * Sizes follow the card's own width (container queries), so it holds in one, two or three columns.
- * `featured` lets it span both columns of a two-column grid and go landscape on desktop.
+ * `featured` lets it span both columns of a two-column grid and go landscape; its inside matches the other cards.
  */
 export function TrekCard({ trek, featured = false }: { trek: Trek; featured?: boolean }) {
   const route = priceRoute(trek);
@@ -432,9 +432,10 @@ export function TrekCard({ trek, featured = false }: { trek: Trek; featured?: bo
 
       {/* Ratings removed from UI until verified review collection exists. */}
 
-      <div className={cn("absolute inset-x-0 bottom-0 z-20 p-4 @xs:p-5", featured && "md:max-w-2xl md:p-7")}>
+      {/* Same edges and layout on the wide card as on the others: the content runs the full width. */}
+      <div className="absolute inset-x-0 bottom-0 z-20 p-4 @xs:p-5">
         <p className="truncate text-xs text-white/70 @xs:text-sm">{trek.location || trek.region}</p>
-        <h3 className={cn("mt-1 font-heading text-2xl font-medium leading-[1.08] tracking-[-0.01em] text-white @xs:text-[1.75rem]", featured && "md:text-4xl")}>
+        <h3 className="mt-1 font-heading text-2xl font-medium leading-[1.08] tracking-[-0.01em] text-white @xs:text-[1.75rem]">
           {trek.name}
         </h3>
 
