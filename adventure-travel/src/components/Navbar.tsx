@@ -271,7 +271,7 @@ export default function Navbar() {
               {/* Small desktops (1024–1279) show the badge alone, so the six links fit on one line. */}
               <span className="flex min-w-0 flex-col leading-none lg:max-xl:hidden">
                 <span className="whitespace-nowrap font-nav text-[13px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">Himalayan Arc</span>{" "}
-                <span className="mt-1 whitespace-nowrap font-nav text-[8px] font-semibold uppercase tracking-[0.2em] text-emerald-200 sm:text-[10px] sm:tracking-[0.28em]">Adventure</span>
+                <span className="mt-1 whitespace-nowrap font-nav text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-200 sm:tracking-[0.28em]">Adventure</span>
               </span>
             </Link>
 
@@ -506,7 +506,7 @@ export default function Navbar() {
             <img src="/brand/badge.png" alt="" width={192} height={192} className="h-10 w-auto rounded-full ring-1 ring-white/20" />
             <span className="flex flex-col leading-none">
               <span className="whitespace-nowrap font-nav text-[15px] font-bold tracking-[-0.02em] text-white">Himalayan Arc</span>
-              <span className="mt-1 whitespace-nowrap font-nav text-[9px] font-semibold uppercase tracking-[0.26em] text-lime">Adventure</span>
+              <span className="mt-1 whitespace-nowrap font-nav text-[10px] font-semibold uppercase tracking-[0.26em] text-lime">Adventure</span>
             </span>
           </Link>
           <SheetClose

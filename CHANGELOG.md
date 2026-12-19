@@ -17,6 +17,16 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Polish pass 3: tap areas, readable small text, shorter home page** (branch `claude/project-thread-thxto3`; owner go-ahead 19 Dec).
+  - **Visitors:**
+    - The home page drops "Which trek is right for you?". The hero finder already picks by level, and "Where to today?" and "The range" both list every trek. The phone home page is about 800 px shorter.
+    - The trek page breadcrumbs are 44 px tap targets. Desktop footer links get a 30 px invisible hit area, so the footer doesn't grow.
+    - Small labels are at least 10–11 px, up from 8–10 px: the logo word "Adventure", stat labels in "The range", video regions, the footer brand.
+    - The range chart hides its 4 px axis and peak labels on phones, where the card below names the peak.
+    - The Snow School film rests on its poster with a large glass play button, and the browser's controls appear only once it plays.
+    - Section eyebrows share one style. The "Stories" eyebrow that repeated its heading is gone.
+  - **Code:** removed `FindYourTrek.tsx`. Also `page.tsx`, `FooterV2.tsx`, `Navbar.tsx`, `TheRange.tsx`, `CoursesPageClient.tsx` (`CourseFilm`), `TrekDetailClient.tsx`, `WelcomeChooser.tsx`, `StoriesTestimonials.tsx`, `ClimbHook.tsx`, `VideoShowcase.tsx` and `QuickInfoModal.tsx`.
+
 - **19 Dec 2026 · Polish pass 2: liquid-glass buttons, one page header, calmer Snow School cards** (branch `claude/project-thread-thxto3`; owner: "every button should feel like liquid glass", "even enquire now should feel like liquid glass").
   - **Visitors:** every button now looks like tinted glass: a bright rim along the top edge, a curved sheen over the upper half, a darker lower lip and a soft shadow. Outline buttons are frosted, so they blur what's behind them. The sheen brightens on hover, and the colours and contrast are the same as before. The Enquire tab is the same frosted glass. /faq and /contact open with the dark page band and breadcrumb used on /treks, /guides and /tours. The FAQ category chips and question rows are set in Inter, not tiny serif. The search and filter bars on /faq and /destinations float inside the content edges. Snow School course cards lead with the course name, with the duration as a chip, and show two to a row on tablets. Hero slideshows with many photos (trek and course pages, the /courses hero) show a "3 / 20" counter with arrows instead of 20–35 dots. /tours fills the row with two wide cards on desktop. Destination titles are dark, not bright emerald. The climb's day copy has a soft shade behind it, so it reads over bright snow.
   - **Code:** `globals.css` `liquid-glass` / `liquid-glass-clear` (components layer, so ring and shadow utilities still win); `ui/button.tsx` (variants drop their shadows; outline is frosted); `MobileDock`, `Navbar` phone CTA and `CallToActionV2` get the same class. Also `EnquireTab.tsx`, `WallpaperCarousel.tsx` (`MAX_DOTS` = 7), `CoursesPageClient.tsx`, `FAQPageClient.tsx`, `ContactPageClient.tsx`, `DestinationsPageClient.tsx`, `tours/page.tsx` and `ClimbHook.tsx`.

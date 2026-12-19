@@ -99,7 +99,7 @@ export default function TheRange() {
                   {s.value.toLocaleString("en-IN")}
                   {s.suffix && <span className="ml-0.5 text-base text-white/50">{s.suffix}</span>}
                 </dd>
-                <dt className="mt-2 font-nav text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{s.label}</dt>
+                <dt className="mt-2 font-nav text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -161,7 +161,7 @@ export default function TheRange() {
             {[4000, 5000, 6000].map((m) => (
               <g key={m}>
                 <line x1="0" x2={W} y1={y(m)} y2={y(m)} stroke="rgba(255,255,255,0.08)" strokeDasharray="3 6" />
-                <text x="2" y={y(m) - 6} fill="rgba(255,255,255,0.4)" fontSize="11" fontFamily="var(--font-nav)">
+                <text x="2" y={y(m) - 6} fill="rgba(255,255,255,0.4)" fontSize="11" fontFamily="var(--font-nav)" className="max-sm:hidden">
                   {m.toLocaleString("en-IN")} m
                 </text>
               </g>
@@ -179,6 +179,8 @@ export default function TheRange() {
                     y={Math.max(18, top - 42)}
                     fill="#fff"
                     fontSize="15"
+                    // On phones the chart is scaled down so far this reads at ~6px; the card below names the peak.
+                    className="max-sm:hidden"
                     fontFamily="var(--font-nav)"
                     textAnchor={cx > W - 120 ? "end" : cx < 120 ? "start" : "middle"}
                   >
@@ -209,15 +211,15 @@ export default function TheRange() {
               <h3 className="mt-2 font-heading text-3xl font-medium leading-tight">{active.name}</h3>
               <dl className="mt-5 grid grid-cols-3 gap-4 font-nav">
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.18em] text-white/50">Top</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-white/60">Top</dt>
                   <dd className="mt-1 text-lg tabular-nums">{active.maxAltitude.toLocaleString("en-IN")} m</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.18em] text-white/50">Days</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-white/60">Days</dt>
                   <dd className="mt-1 text-lg tabular-nums">{active.days}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.18em] text-white/50">From</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.18em] text-white/60">From</dt>
                   <dd className="mt-1 text-lg tabular-nums">
                     <Price inr={active.price} />
                   </dd>
@@ -234,7 +236,7 @@ export default function TheRange() {
           </AnimatePresence>
 
           <div className="lg:col-span-7">
-            <p className="font-nav text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
+            <p className="font-nav text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
               {region.name} · {list.length} {list.length === 1 ? "trek" : "treks"}, highest first
             </p>
             <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
