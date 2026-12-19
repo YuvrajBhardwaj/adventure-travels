@@ -17,7 +17,17 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
-- **19 Dec 2026 · /treks wide card matches the others** (branch `claude/project-thread-fov8kt`, PR 10; owner report: "the img card is inconsistent for the bigger card in treks").
+- **19 Dec 2026 · Trek page accessibility touch-ups** (branch `claude/project-thread-fov8kt`, PR 12; from the master-prompt audit).
+  - **Visitors:** the selected occupancy chip on trek pages is moss instead of emerald, so its white text passes contrast (was 3.65:1). The four key-fact tiles under the trek photo (duration, max elevation, group size, best season) share one icon colour. The Enquire tab's spoken name now starts with its visible word ("Enquire: Not sure which trek?").
+  - **Code:** `TrekDetailClient.tsx` (`StatCard`, occupancy `pill`), `EnquireTab.tsx`.
+
+- **19 Dec 2026 · Prices follow the visitor's location again; quieter footer price line** (branch `claude/project-thread-fov8kt`, PR 12; owner request: "this looks ugly please think how we can hide it and it auto select based on the geolocation").
+  - **Visitors:** the two big footer dropdowns (currency and Indian / foreign prices) and "Use my location" are now one small line: "Prices in USD · Foreign national rates · Change". "Change" opens a small glass panel with both pickers, "Use my location" and a note that billing is always in INR. Currency and price list are picked from the visitor's location automatically (the IP country from `/api/geo`, or the device location when already allowed). A visitor's own pick is remembered and wins.
+  - **Reverses the 25 Nov 2026 default** (INR and Indian prices for everyone). A visitor outside India, or on a foreign VPN, now sees their currency and foreign-national prices first; the booking form still asks nationality and the server still charges by that answer, so what's charged is unchanged. Visitors whose INR default was saved since 25 Nov now follow their location; picks made in the old menus since then are also reset to automatic once.
+  - **Fix:** the footer's bottom row (copyright, legal links, price settings) could stay invisible on desktop: its scroll reveal needed it 80px above the window's bottom edge, which the end of the page never reaches. It no longer fades in.
+  - **Code:** `CurrencyContext.tsx` (a saved currency counts as a pick only with the new `picked` flag; no stored price list = follow the location), `PriceSettings` in `CurrencySwitcher.tsx`, `FooterV2.tsx`. Rates logic and `/api/geo` unchanged.
+
+- **19 Dec 2026 · /treks wide card matches the others** (branch `claude/project-thread-fov8kt`, PR 11; owner report: "the img card is inconsistent for the bigger card in treks").
   - **Visitors:** the wide first card on /treks (shown when the count is odd, e.g. Kuari Pass) now has the same padding, title size and layout as the regular cards: its text, altitude line, stats and price row run the full width, and the arrow sits at the right edge instead of mid-card.
   - **Code:** `TrekCard` in `TreksPageClient.tsx` drops the featured-only `md:max-w-2xl md:p-7` and `md:text-4xl`; `featured` now only spans two columns and goes landscape.
 

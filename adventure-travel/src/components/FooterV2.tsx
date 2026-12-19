@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "@/components/Link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { FadeUp, StaggerContainer, StaggerItem } from "./MotionWrapper";
-import CurrencySwitcher, { LocateButton, NationalitySwitcher } from "./CurrencySwitcher";
+import { StaggerContainer, StaggerItem } from "./MotionWrapper";
+import { PriceSettings } from "./CurrencySwitcher";
 import { POPULAR_TREK_SLUGS, treks } from "@/data/treks";
 import { TOURS } from "@/data/tours";
 import { Input } from "@/components/ui/input";
@@ -303,16 +303,13 @@ export default function FooterV2() {
           </div>
         </div>
 
-        {/* Bottom */}
-        <FadeUp>
+        {/* Bottom. No scroll reveal: it sits in the page's last 80px, where the reveal never fired on desktop. */}
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 md:mt-10 md:flex-row md:items-start">
             <p className="text-center text-xs leading-relaxed text-white/50 md:text-left">
               &copy; {new Date().getFullYear()} Himalayan Arc Adventure · Registered with the Uttarakhand Tourism Development Board.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-white/50">
-              <CurrencySwitcher />
-              <NationalitySwitcher />
-              <LocateButton className="text-white/70 hover:text-white" />
+              <PriceSettings />
               {legalLinks.map((link) => (
                 <Link key={link.label} href={link.href} className="inline-flex min-h-11 items-center transition-colors duration-150 ease-out hover:text-white md:min-h-0">
                   {link.label}
@@ -320,7 +317,6 @@ export default function FooterV2() {
               ))}
             </div>
           </div>
-        </FadeUp>
       </div>
     </footer>
   );
