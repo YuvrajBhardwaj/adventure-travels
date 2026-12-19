@@ -1,5 +1,6 @@
 "use client";
 
+import { videoPoster } from "@/lib/videoPoster";
 import Snowfall from "@/components/Snowfall";
 import EnquireTab from "@/components/EnquireTab";
 import Link from "@/components/Link";
@@ -69,6 +70,7 @@ export default function CoursesPageClient() {
                 <video
                   key={HERO_MEDIA[idx].src}
                   src={HERO_MEDIA[idx].src}
+                  poster={videoPoster(HERO_MEDIA[idx].src)}
                   autoPlay
                   muted
                   loop
@@ -295,7 +297,7 @@ export default function CoursesPageClient() {
             preload="none"
             playsInline
             src="/assets/snowboarding/IMG_1477.mp4"
-            poster="https://images.pexels.com/photos/848591/pexels-photo-848591.jpeg?w=1200&q=80"
+            poster={videoPoster("/assets/snowboarding/IMG_1477.mp4")}
             className="block max-h-[80vh] w-full rounded-2xl bg-navy object-contain"
             aria-label="Course video from Auli snow sports academy"
           />

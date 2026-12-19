@@ -17,6 +17,10 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Video tiles show a real preview** (branch `claude/project-thread-fov8kt`, PR 14; owner report: "the video keeps on shimmering please fix this so it loads for the user to preview those videos").
+  - **Visitors:** video tiles in the trek and Snow School galleries showed an endless grey shimmer (the Snow School tiles never loaded anything, by design, to avoid downloading big videos). Each tile now shows a still frame from its video with a play button; tapping it opens the player as before, and the player shows the same frame until the video starts. The Snow School hero videos and the course video on /courses also use our own frames (the course video's poster was a Pexels stock photo).
+  - **Code:** new `scripts/video-posters.mjs` writes `<name>.poster.jpg` (960px, 1 s in, no metadata) next to all 35 videos in `public/assets/` (4.6 MB in total); `src/lib/videoPoster.ts`; tiles in `TrekDetailClient.tsx` (no longer loads the video itself through `LazyVideo`) and `CourseDetailClient.tsx`; posters in `CoursesPageClient.tsx`. CLAUDE.md Images notes the step.
+
 - **19 Dec 2026 · Swipeable photo gallery on trek and course pages; phone menu matches the desktop nav** (branch `claude/project-thread-fov8kt`, PR 13; follow-ups from the master-prompt work in PR 10).
   - **Visitors:** the Photo Gallery tab on trek and Snow School pages is now one large photo you can swipe, drag or step with arrows and ← / → keys, with a thumbnail strip below (the next photo slides in from the right, the previous from the left). Videos keep their tiles and full-screen player under a "Videos" heading. The phone menu now reads Home, Treks, Snow School, Tours & Holidays (tours, Destinations, Activities), Camping, About, Contact, the same as the desktop nav; FAQ stays in the footer.
   - **Code:** `DetailGallery` used in `TrekDetailClient.tsx` (`GalleryTab`) and `CourseDetailClient.tsx`; `MOBILE_NAV` in `Navbar.tsx` (unused `activities` list and `icon` helper removed; anchor rows use `isNavActive`).
