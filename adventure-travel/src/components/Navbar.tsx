@@ -54,39 +54,6 @@ const DIFFICULTY_LINKS = (["Easy", "Moderate", "Challenging", "Strenuous"] as co
   count: treks.filter((t) => t.difficulty === difficulty).length,
 }));
 
-const icon = (d: string) => (
-  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" d={d} />
-  </svg>
-);
-
-const activities = [
-  {
-    label: "Trekking",
-    href: "/treks",
-    description: "Guided Himalayan treks",
-    icon: icon("M3 20l6.5-11 4 6.5 2.5-4L21 20H3zM14 6a2 2 0 100-4 2 2 0 000 4z"),
-  },
-  {
-    label: "Skiing & Snowboarding",
-    href: "/activities#skiing",
-    description: "7-day courses in Auli",
-    icon: icon("M4 20l16-6M7 4l4 9M9.5 7.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM13 13l3 3"),
-  },
-  {
-    label: "Camping",
-    href: "/activities#camping",
-    description: "Riverside & mountain camps",
-    icon: icon("M2 20h20M12 4L4 20M12 4l8 16M12 4v16M9.5 20L12 15l2.5 5"),
-  },
-  {
-    label: "Paragliding",
-    href: "/activities#paragliding",
-    description: "Tandem flights in Bir Billing",
-    icon: icon("M3 9c3-4 15-4 18 0M3 9l9 8 9-8M12 17v3M8 9.5l4 7.5M16 9.5l-4 7.5"),
-  },
-];
-
 type MobileLink = { label: string; href: string; count?: number };
 
 /** The phone menu: plain links; Treks and Activities open a short sub-list. */
@@ -102,19 +69,20 @@ const MOBILE_NAV: (MobileLink & { sub?: MobileLink[] })[] = [
       { label: "Winter treks", href: "/winter-treks-uttarakhand" },
     ],
   },
+  { label: "Snow School", href: "/courses" },
   {
-    label: "Tours",
+    // Same labels and order as the desktop nav (NAV); the sub-list mirrors TOURS_MENU.
+    label: "Tours & Holidays",
     href: "/tours",
-    sub: [...TOURS.map((t) => ({ label: `${t.name} (${t.days} days)`, href: t.href })), { label: "All tours", href: "/tours" }],
+    sub: [
+      ...TOURS.map((t) => ({ label: `${t.name} (${t.days} days)`, href: t.href })),
+      { label: "Destinations", href: "/destinations" },
+      { label: "Activities", href: "/activities" },
+      { label: "All tours", href: "/tours" },
+    ],
   },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Courses", href: "/courses" },
-  {
-    label: "Activities",
-    href: "/activities",
-    sub: [...activities.map(({ label, href }) => ({ label, href })), { label: "All activities", href: "/activities" }],
-  },
-  { label: "FAQ", href: "/faq" },
+  { label: "Camping", href: "/activities#camping" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -560,7 +528,7 @@ export default function Navbar() {
           <MobileItem reduce={reduce} className="overflow-hidden rounded-[24px] bg-white/[0.08]">
             <ul className="divide-y divide-white/10">
               {MOBILE_NAV.map((item) => {
-                const active = isActive(item.href);
+                const active = isNavActive(item.href);
                 const tone = active ? "text-lime" : "text-white";
                 if (!item.sub) {
                   return (

@@ -64,6 +64,7 @@ import ScholarshipsTab from "./ScholarshipsTab";
 import { printItinerary } from "./printItinerary";
 import NoPhoto from "@/components/NoPhoto";
 import WallpaperCarousel, { type WallpaperSlide } from "@/components/WallpaperCarousel";
+import DetailGallery from "@/components/DetailGallery";
 import Price, { PriceNote } from "@/components/Price";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -1538,7 +1539,10 @@ function ItineraryTab({ trek, onChoosePackage }: { trek: Trek; onChoosePackage: 
 
 function GalleryTab({ trek }: { trek: Trek }) {
   // No photos of its own → no stand-in stock gallery either.
-  const images = galleryMedia(trek);
+  const media = galleryMedia(trek);
+  // Photos go in the swipeable gallery; videos stay in a grid below with the full-screen player.
+  const photos = media.filter((m) => !isVideo(m)).map((src, i) => ({ src, alt: `${trek.name}, photo ${i + 1}` }));
+  const images = media.filter(isVideo);
   const reduceMotion = useReducedMotion();
   // The index is kept after closing so the viewer can animate out on the photo it showed.
   const [viewer, setViewer] = useState({ index: 0, open: false });
@@ -1551,7 +1555,7 @@ function GalleryTab({ trek }: { trek: Trek }) {
   return (
     <div>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-foreground mb-6">Photo Gallery</h2>
-      {images.length === 0 && (
+      {media.length === 0 && (
         <EmptyState
           className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-12 dark:border-white/10 dark:bg-card"
           icon={
@@ -1563,13 +1567,15 @@ function GalleryTab({ trek }: { trek: Trek }) {
           description="Ask us on WhatsApp and we'll send pictures from our recent batches."
         />
       )}
+      {photos.length > 0 && <DetailGallery photos={photos} label={`${trek.name} photos`} />}
+      {images.length > 0 && <h3 className="mb-3 mt-8 text-lg font-semibold text-foreground">Videos</h3>}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {images.map((img, i) => (
           <button
             key={i}
             type="button"
             onClick={() => setViewer({ index: i, open: true })}
-            aria-label={`View photo ${i + 1} of ${images.length}`}
+            aria-label={`Play video ${i + 1} of ${images.length}`}
             className="relative aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer"
           >
             {isVideo(img) ? (
