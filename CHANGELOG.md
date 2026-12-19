@@ -17,6 +17,11 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · "Continue with Google" hides itself while Google sign-in is off** (branch `claude/project-thread-4288t2`; owner report: Google login showed `Unsupported provider: provider is not enabled`).
+  - **Visitors:** the login and sign-up pages ask Supabase whether Google sign-in is switched on and only show the Google button when it is, so nobody lands on Supabase's raw JSON error. Once the owner turns Google on in Supabase, the button comes back on its own, with no new deploy.
+  - **Code:** `isGoogleSignInEnabled()` in `src/lib/auth.ts` reads `GET <supabase>/auth/v1/settings` (`external.google`); it answers true if the check fails, so a network blip never hides a working button. `GoogleSignInButton` checks on mount and again on click. The sign-in flow itself (`signInWithOAuth`, redirect to `/dashboard`, PKCE code exchange by `@supabase/ssr`) was already correct.
+  - **Backend:** nothing in code. The fix is in the Supabase dashboard: enable the Google provider with a Google Cloud OAuth client (see TODO).
+
 - **19 Dec 2026 · Cleaner sticky bars on trek and Snow School pages (phones)** (branch `claude/project-thread-fov8kt`, PR 8; owner report: "the Overview / Dates / Itinerary bar comes out of the padding").
   - **Visitors:** the Overview / Dates / Itinerary tabs are now a floating rounded bar that lines up with the page content, sits a small gap under the navbar instead of cutting into the price, and shows the chosen tab as a pill that slides across (iOS style); on phones the row fades out at the right edge instead of showing an arrow. The bottom booking bar is one compact row (price, Ask / WhatsApp, Check dates / Book now). On phones the Enquire edge tab is hidden on these pages, since the bar already has an Ask / WhatsApp button.
   - **Code:** shared classes in `src/components/ui/section-tabs.ts`; sticky tab bars use `top-[4.75rem] sm:top-[5.25rem]`; the desktop booking sidebar moved to `top-[9rem]`; `.enquire-tab` hidden below `lg` when the page has `[data-fixed-bottom-bar]`.
