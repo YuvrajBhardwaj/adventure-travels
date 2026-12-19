@@ -10,6 +10,7 @@ import { coursePhotos, type Course, type CourseInclusion } from "@/data/courses"
 import EnquireTab from "@/components/EnquireTab";
 import WallpaperCarousel from "@/components/WallpaperCarousel";
 import DetailGallery from "@/components/DetailGallery";
+import { videoPoster } from "@/lib/videoPoster";
 import SmartImage from "@/components/SmartImage";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import Price, { PriceNote } from "@/components/Price";
@@ -20,7 +21,6 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import WhatsAppFallback from "@/components/WhatsAppFallback";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { SPRING, transition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -834,12 +834,17 @@ export default function CourseDetailClient({ course }: Props) {
                         className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl ring-1 ring-slate-900/5"
                       >
                         {isVideo ? (
-                          /* ponytail: no <video> here (preload="none" still stalls on 40MB .movs) —
-                             exact-size skeleton + play badge; the file loads only in the lightbox */
+                          /* No <video> here (preload="none" still stalls on big files): the tile shows the
+                             poster frame from scripts/video-posters.mjs; the file loads only in the lightbox. */
                           <>
-                            <Skeleton className="absolute inset-0 rounded-none" />
-                            <span className="absolute inset-0 flex items-center justify-center">
-                              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/45 transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none">
+                            <SmartImage
+                              src={videoPoster(img)}
+                  srcSet={`${videoPoster(img)} 960w`}
+                              alt={`${course.name}, video ${i + 1}`}
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span className="absolute inset-0 z-[2] flex items-center justify-center">
+                              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/45 backdrop-blur-sm transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none">
                                 <svg className="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" /></svg>
                               </span>
                             </span>
@@ -912,6 +917,7 @@ export default function CourseDetailClient({ course }: Props) {
                             {/\.(mp4|mov)$/i.test(images[lightbox]) ? (
                               <video
                                 src={images[lightbox]}
+                                poster={videoPoster(images[lightbox])}
                                 controls
                                 controlsList="nodownload"
                                 autoPlay

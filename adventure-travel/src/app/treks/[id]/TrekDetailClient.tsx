@@ -15,7 +15,7 @@ import ContactPopup from "@/components/ContactPopup";
 import TermsConditions from "@/components/TermsConditions";
 import { QuickInfoModal, type QuickInfoId } from "@/components/QuickInfoModal";
 import SmartImage from "@/components/SmartImage";
-import LazyVideo from "@/components/LazyVideo";
+import { videoPoster } from "@/lib/videoPoster";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendUnavailableError, createTrekBooking } from "@/lib/auth";
 import WhatsAppFallback from "@/components/WhatsAppFallback";
@@ -1579,14 +1579,21 @@ function GalleryTab({ trek }: { trek: Trek }) {
             className="relative aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer"
           >
             {isVideo(img) ? (
-              <LazyVideo src={img} muted className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+              <>
+                {/* The poster frame (scripts/video-posters.mjs); the video itself loads only in the player. */}
+                <SmartImage src={videoPoster(img)}
+                  srcSet={`${videoPoster(img)} 960w`} alt={`${trek.name}, video ${i + 1}`} sizes="(min-width: 768px) 33vw, 50vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                <span className="absolute inset-0 z-[2] flex items-center justify-center">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/45 backdrop-blur-sm transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none">
+                    <svg className="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                </span>
+              </>
             ) : (
               <SmartImage src={img} alt={`${trek.name}, photo ${i + 1}`} sizes="(min-width: 768px) 33vw, 50vw" className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
-              {isVideo(img) ? (
-                <svg className="w-10 h-10 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-              ) : (
+              {isVideo(img) ? null : (
                 <svg className="w-8 h-8 text-white drop-shadow" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 7.5v6m3-3h-6M21 21l-5.2-5.2" />
@@ -1642,6 +1649,7 @@ function GalleryTab({ trek }: { trek: Trek }) {
                 >
                   <video
                     src={current}
+                    poster={videoPoster(current)}
                     controls
                     controlsList="nodownload"
                     autoPlay
