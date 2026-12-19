@@ -21,8 +21,9 @@ import { Textarea } from "@/components/ui/textarea";
 import WhatsAppFallback from "@/components/WhatsAppFallback";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
 import { BrandIcon } from "@/components/BrandIcon";
 import StartDatePicker from "@/components/StartDatePicker";
 import ItineraryTerms from "@/components/ItineraryTerms";
@@ -583,8 +584,9 @@ export default function CourseDetailClient({ course }: Props) {
           {/* Main Content (min-w-0 lets the column shrink beside the sidebar instead of widening the page at 1024px) */}
           <div className="min-w-0 flex-1">
             {/* Tab Navigation */}
-            <div className="sticky top-[4.25rem] z-30 mb-8 border-b sm:top-[4.5rem] border-slate-200 bg-background/90 backdrop-blur-md">
-              <div role="tablist" aria-label="Course details" className="flex overflow-x-auto">
+            <div className={SECTION_TABS_BAR}>
+              <div className={SECTION_TABS_SCROLL}>
+              <div role="tablist" aria-label="Course details" className="flex min-w-max gap-0.5">
                 {TAB_LIST.map((t, i) => (
                   <button
                     key={t.key}
@@ -596,25 +598,21 @@ export default function CourseDetailClient({ course }: Props) {
                     tabIndex={tab === t.key ? 0 : -1}
                     onClick={() => goToTab(t.key)}
                     onKeyDown={(e) => onTabKeyDown(e, i)}
-                    className={cn(
-                      // Same underline tabs as the trek pages, in the course pages' sky accent.
-                      "relative min-h-11 whitespace-nowrap px-3.5 py-3.5 text-xs font-semibold transition-colors duration-150 ease-out sm:px-5 sm:text-sm",
-                      tab === t.key ? "text-sky-700" : "text-slate-500 hover:text-slate-800"
-                    )}
+                    className={cn(SECTION_TAB, tab === t.key ? "text-white" : "text-slate-600 hover:text-slate-900")}
                   >
+                    {/* the pill slides to the chosen tab; the Snow School's glacier accent */}
+                    {tab === t.key && (
+                      <motion.span
+                        layoutId="course-tab-pill"
+                        transition={shouldReduceMotion ? { duration: 0 } : SPRING.pill}
+                        aria-hidden
+                        className="absolute inset-0 -z-10 rounded-xl bg-sky-700"
+                      />
+                    )}
                     {t.label}
-                    {tab === t.key &&
-                      (shouldReduceMotion ? (
-                        <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-sky-600" />
-                      ) : (
-                        <motion.span
-                          layoutId="course-tab-underline"
-                          transition={transition("base")}
-                          className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-sky-600"
-                        />
-                      ))}
                   </button>
                 ))}
+              </div>
               </div>
             </div>
 
@@ -1184,7 +1182,7 @@ export default function CourseDetailClient({ course }: Props) {
 
           {/* Sidebar */}
           <div className="lg:w-80 flex-shrink-0">
-            <div className="sticky top-24 rounded-2xl bg-card p-5 shadow-xl shadow-slate-900/[0.07] sm:p-6">
+            <div className="sticky top-[5.25rem] rounded-2xl bg-card p-5 shadow-xl shadow-slate-900/[0.07] sm:p-6">
               <div className="mb-4">
                 <Badge tone={typeTone} className="px-3 py-1">
                   {course.type}
@@ -1298,11 +1296,11 @@ export default function CourseDetailClient({ course }: Props) {
       {/* Phones: a floating glacier-glass booking bar (the Snow School's light glass), inset from the edges. */}
       <div
         data-fixed-bottom-bar
-        className="glass-glacier fixed inset-x-2 bottom-2 z-40 rounded-2xl lg:hidden"
+        className="glass-glacier fixed inset-x-2 bottom-2 z-40 rounded-[20px] lg:hidden"
         style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="flex items-center gap-2.5 px-3 py-2.5">
-          <div className="flex-shrink-0 pl-1">
+        <div className="flex items-center gap-2 p-2">
+          <div className="min-w-0 flex-shrink-0 pl-2">
             <div className="text-[11px] leading-none text-slate-600">{selectedTier ? (stay === "full" ? "With stay" : "No stay") : "From"}</div>
             <div className="text-lg font-bold leading-tight tabular-nums text-forest-deep">
               <Price inr={total} />
@@ -1312,11 +1310,11 @@ export default function CourseDetailClient({ course }: Props) {
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants({ variant: "outline" }), "flex-shrink-0 border-forest/30 bg-white/60 px-4 text-forest hover:bg-white")}
+            className={cn(buttonVariants({ variant: "outline" }), "ml-auto h-10 flex-shrink-0 rounded-xl border-forest/30 bg-white/60 px-3.5 text-forest hover:bg-white")}
           >
             WhatsApp
           </a>
-          <Button onClick={() => goToTab("book")} className="min-w-0 flex-1 bg-forest px-4 font-bold hover:bg-forest-deep">
+          <Button onClick={() => goToTab("book")} className="h-10 min-w-0 flex-shrink rounded-xl bg-forest px-4 font-bold hover:bg-forest-deep">
             Book Now →
           </Button>
         </div>
