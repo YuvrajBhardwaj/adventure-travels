@@ -83,6 +83,7 @@ export default function WallpaperCarousel({
     img.src = src;
   }, [idx, n, slides]);
 
+  const MAX_DOTS = 7;
   const go = (step: number) => setIdx((i) => (i + step + n) % n);
   const slide = slides[idx % Math.max(n, 1)];
   const isTall = slide && tall[slide.src];
@@ -90,38 +91,47 @@ export default function WallpaperCarousel({
   const controlButtons = (
     <div className="flex shrink-0 items-center">
       <ArrowButton dir="prev" onClick={() => go(-1)} />
+      {n > MAX_DOTS ? (
+        // Many photos: a "3 / 20" counter instead of a long row of dots (polish pass 2).
+        <span className="px-2 font-nav text-xs font-semibold tabular-nums text-white [text-shadow:0_1px_6px_rgba(4,16,12,0.5)]">
+          {idx + 1} <span className="text-white/60">/ {n}</span>
+        </span>
+      ) : (
+        <>
       {/* Phones: the dots are only an indicator (they can't be 24px targets side by side in this
-          width; the arrows move between photos). From sm up each dot is a button. */}
-      <span aria-hidden className="flex items-center gap-1.5 px-1.5 sm:hidden">
+            width; the arrows move between photos). From sm up each dot is a button. */}
+        <span aria-hidden className="flex items-center gap-1.5 px-1.5 sm:hidden">
+          {slides.map((s, i) => (
+            <span key={`${i}-${s.src}`} className={cn("block h-1.5 rounded-full", i === idx ? "w-4 bg-white" : "w-1.5 bg-white/45")} />
+          ))}
+        </span>
         {slides.map((s, i) => (
-          <span key={`${i}-${s.src}`} className={cn("block h-1.5 rounded-full", i === idx ? "w-4 bg-white" : "w-1.5 bg-white/45")} />
+          <button
+            key={`${i}-${s.src}`}
+            type="button"
+            onClick={() => setIdx(i)}
+            aria-label={`Show photo ${i + 1} of ${n}${s.caption ? `: ${s.caption}` : ""}`}
+            aria-current={i === idx}
+            className="group hidden h-11 min-w-6 items-center justify-center rounded-full px-1 sm:flex"
+          >
+            {i === idx ? (
+              <span className="relative block h-1.5 w-6 overflow-hidden rounded-full bg-white/40">
+                {/* Fills over the slide's time on screen, so it reads as "next photo coming" */}
+                <motion.span
+                  key={`${idx}-${playing}`}
+                  className="absolute inset-0 origin-left rounded-full bg-white"
+                  initial={{ scaleX: playing ? 0 : 1 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: playing ? SLIDE_MS / 1000 : 0, ease: "linear" }}
+                />
+              </span>
+            ) : (
+              <span className="block h-1.5 w-1.5 rounded-full bg-white/45 transition-colors duration-150 ease-out group-hover:bg-white/80" />
+            )}
+          </button>
         ))}
-      </span>
-      {slides.map((s, i) => (
-        <button
-          key={`${i}-${s.src}`}
-          type="button"
-          onClick={() => setIdx(i)}
-          aria-label={`Show photo ${i + 1} of ${n}${s.caption ? `: ${s.caption}` : ""}`}
-          aria-current={i === idx}
-          className="group hidden h-11 min-w-6 items-center justify-center rounded-full px-1 sm:flex"
-        >
-          {i === idx ? (
-            <span className="relative block h-1.5 w-6 overflow-hidden rounded-full bg-white/40">
-              {/* Fills over the slide's time on screen, so it reads as "next photo coming" */}
-              <motion.span
-                key={`${idx}-${playing}`}
-                className="absolute inset-0 origin-left rounded-full bg-white"
-                initial={{ scaleX: playing ? 0 : 1 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: playing ? SLIDE_MS / 1000 : 0, ease: "linear" }}
-              />
-            </span>
-          ) : (
-            <span className="block h-1.5 w-1.5 rounded-full bg-white/45 transition-colors duration-150 ease-out group-hover:bg-white/80" />
-          )}
-        </button>
-      ))}
+        </>
+      )}
       <ArrowButton dir="next" onClick={() => go(1)} />
       {!reduceMotion && (
         <button

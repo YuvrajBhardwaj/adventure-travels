@@ -19,7 +19,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**Dev:** /treks on phones is still about 12,500 px.~~ (19 Dec: compact list with a List / Photos switch, 5,174 px.)
 - [ ] **Dev (other thread):** the phone menu still lists Tours, Destinations, Courses, Activities; match the desktop labels (Snow School, Tours & Holidays, Camping, About) when that thread is done with the menu.
 - [x] ~~**Dev polish PR 1:** trek page spec strip and one icon tone; emerald re-tinted to moss; Enquire tab icon-only on phones; one button rule; hero word follows the mouse.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
-- [ ] **Dev polish PR 2** (from the 19 Dec review): one shared page header for all pages; tablet 2-column card grids; /tours and /destinations empty space on desktop; Snow School cards (course name before duration, a "3 / 20" counter instead of 20–35 dots); a readable backdrop for the climb text.
+- [x] ~~**Dev polish PR 2:** liquid-glass buttons and Enquire tab; FAQ and Contact on the dark page band; floating filter bars; Snow School cards; "3 / 20" slideshow counter; /tours row; climb copy shade.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
 - [ ] **Dev polish PR 3:** an 11 px minimum for labels and 44 px tap areas (footer links, breadcrumbs, photo dots); Inter for FAQ chips; merge the three home trek-browse sections; the site's own player for the course video; one eyebrow style.
 - [ ] **You:** Vercel Web Analytics script 404s on every page (`/<id>/script.js`). Turn on Web Analytics in the Vercel project, or tell us to remove `<SiteAnalytics />`.
 - [ ] **You: decide** whether "Contact" in the navbar should be a button (an enquiry action) instead of a link. Today the one lime button is "Book a trek".

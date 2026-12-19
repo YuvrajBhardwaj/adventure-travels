@@ -76,7 +76,8 @@ export default function ToursPage() {
       </header>
 
       <div className="py-section-sm mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Two cards per row at every width from md, so two tours fill the row (a third column sat empty). */}
+        <ul className={`grid gap-6 md:grid-cols-2 ${TOURS.length > 2 ? "xl:grid-cols-3" : ""}`}>
           {TOURS.map((tour) => ({ ...tour, image: tour.image ?? tourPhotos(tour.slug)[0] })).map((t) => (
             <li key={t.slug}>
               <Link
@@ -85,9 +86,9 @@ export default function ToursPage() {
               >
                 {t.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={t.image} alt={t.name} className="aspect-[4/3] w-full object-cover" />
+                  <img src={t.image} alt={t.name} className="aspect-[4/3] w-full object-cover lg:aspect-[16/9]" />
                 ) : (
-                  <NoPhoto profile={t.profile} label={t.name} className="aspect-[4/3] w-full" />
+                  <NoPhoto profile={t.profile} label={t.name} className="aspect-[4/3] w-full lg:aspect-[16/9]" />
                 )}
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <p className="font-nav text-xs uppercase tracking-[0.14em] text-slate-500">

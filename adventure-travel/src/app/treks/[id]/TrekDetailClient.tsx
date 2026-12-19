@@ -482,7 +482,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
           <Button
             variant="ghost"
             onClick={() => setShowContact(true)}
-            className="ml-auto h-10 flex-shrink-0 rounded-xl border border-white/20 px-3.5 text-white hover:bg-white/10 dark:text-white"
+            className="liquid-glass-clear ml-auto h-10 flex-shrink-0 rounded-xl border border-white/25 bg-white/10 px-3.5 text-white before:opacity-60 hover:bg-white/15 dark:text-white"
           >
             Ask
           </Button>

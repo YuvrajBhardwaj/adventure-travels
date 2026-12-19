@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/Link";
 import { useState, useMemo, type ReactNode } from "react";
 import HowItWorks from "@/components/HowItWorks";
 import { motion, useReducedMotion } from "framer-motion";
@@ -549,23 +550,28 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* ─── Header: words only, left aligned ─── */}
-      <section className="border-b border-slate-200 dark:border-white/10">
-        <div className="mx-auto max-w-7xl px-4 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-36 lg:px-8">
-          <p className="mb-4 text-sm text-muted">Knowledge Base &amp; Help Center</p>
-          <h1 className="max-w-4xl font-heading text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-6xl lg:text-7xl">
+      {/* ─── Header: the site's dark page band, like /treks, /guides and /tours (polish pass 2) ─── */}
+      <header className="frame bg-navy text-white">
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-28 sm:px-6 lg:px-8 lg:pb-16 lg:pt-36">
+          <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-white/60">
+            <Link href="/" className="inline-flex min-h-11 items-center transition-colors duration-150 ease-out hover:text-white">Home</Link>
+            <span aria-hidden>/</span>
+            <span className="text-white/90">FAQ</span>
+          </nav>
+          <h1 className="max-w-4xl font-heading text-5xl font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl xl:text-7xl">
             Frequently Asked Questions
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
             Everything you need to know about trekking in Uttarakhand and Himachal
             Pradesh: booking, fitness, gear, safety and life on the trail.
           </p>
         </div>
-      </section>
+      </header>
 
       {/* ─── Search & Navigation Bar ─── */}
-      <section className="sticky top-20 z-30 rounded-2xl border border-slate-200 bg-white py-3 shadow-sm sm:py-4 dark:border-white/10 dark:bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+      {/* A floating bar inside the content edges, like the trek page tabs. */}
+      <section className="sticky top-[4.75rem] z-30 mx-auto mt-3 max-w-7xl px-4 sm:top-[5.25rem] sm:px-6 lg:px-8">
+        <div className="flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-card/90 sm:flex-row sm:items-center sm:gap-4">
           {/* Search Bar */}
           <div className="relative w-full sm:w-72 flex-shrink-0">
             <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
@@ -592,9 +598,9 @@ export default function FAQPage() {
                   }}
                   aria-pressed={active}
                   className={cn(
-                    "min-h-11 shrink-0 rounded-full px-4 font-heading text-xs font-semibold whitespace-nowrap transition-colors duration-150 ease-out motion-reduce:transition-none",
+                    "min-h-11 shrink-0 rounded-full px-4 font-nav text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-out motion-reduce:transition-none",
                     active
-                      ? "bg-emerald-600 text-white "
+                      ? "bg-forest text-white"
                       : "bg-surface dark:bg-white/5 text-muted hover:text-foreground hover:bg-slate-200 dark:hover:bg-white/10"
                   )}
                 >
@@ -660,7 +666,7 @@ export default function FAQPage() {
                                 aria-expanded={isOpen}
                                 aria-controls={panelId}
                               >
-                                <span className="font-heading text-base font-semibold text-foreground md:text-lg">
+                                <span className="font-nav text-base font-semibold text-foreground md:text-[1.0625rem]">
                                   {faq.q}
                                 </span>
                                 <ChevronDownIcon
