@@ -39,8 +39,10 @@ import {
   Lock,
   Luggage,
   MapPin,
+  Minus,
   Mountain,
   Phone,
+  Plus,
   ShieldCheck,
   Snowflake,
   Sprout,
@@ -378,7 +380,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
                       layoutId="trek-tab-pill"
                       transition={shouldReduceMotion ? { duration: 0 } : SPRING.pill}
                       aria-hidden
-                      className="absolute inset-0 -z-10 rounded-xl bg-forest"
+                      className="glass-pill absolute inset-0 -z-10 rounded-xl"
                     />
                   )}
                   {tab}
@@ -565,10 +567,12 @@ function PackagePicker({
     if (next) onSelect(next.label);
   };
   const pkg = current;
+  const reduceMotion = useReducedMotion();
   const pill = (active: boolean) =>
     cn(
       "min-h-9 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
-      active ? "bg-moss text-white" : "text-slate-600 hover:bg-glacier/60 dark:text-slate-300 dark:hover:bg-white/5"
+      "relative z-0",
+      active ? "text-white" : "text-slate-600 hover:bg-glacier/60 dark:text-slate-300 dark:hover:bg-white/5"
     );
 
   return (
@@ -578,6 +582,15 @@ function PackagePicker({
         <div className="flex gap-1 rounded-full bg-white p-1 ring-1 ring-slate-200 dark:bg-card dark:ring-white/10">
           {grid.sharings.map((s) => (
             <button key={s} type="button" aria-pressed={s === sharing} onClick={() => pick(pickup, s)} className={pill(s === sharing)}>
+              {/* The glass pill slides between Triple and Double. */}
+              {s === sharing && (
+                <motion.span
+                  layoutId={reduceMotion ? undefined : "occupancy-pill"}
+                  transition={SPRING.pill}
+                  aria-hidden
+                  className="glass-pill absolute inset-0 -z-10 rounded-full"
+                />
+              )}
               {s.replace(/ sharing$/i, "")}
             </button>
           ))}
@@ -594,7 +607,7 @@ function PackagePicker({
             className={cn(
               "min-h-11 rounded-xl px-3 py-2 text-left font-medium ring-1 transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
               from === pickup
-                ? "bg-glacier/60 text-forest ring-moss dark:bg-glacier/500/10 dark:text-emerald-200"
+                ? "bg-glacier/60 text-forest ring-moss dark:bg-white/10 dark:text-emerald-200"
                 : "bg-white text-slate-700 ring-slate-200 hover:ring-moss/40 dark:bg-card dark:text-slate-200 dark:ring-white/10"
             )}
           >
@@ -741,7 +754,7 @@ function BookingCard({
                 size="icon"
                 onClick={() => setIncludedInfo({ id: item.info, open: true })}
                 aria-label={`More about ${item.label}`}
-                className="-my-1 -mr-2 h-11 w-11 flex-shrink-0 text-moss hover:bg-glacier/60 hover:text-forest dark:text-emerald-400 dark:hover:bg-glacier/600/10"
+                className="-my-1 -mr-2 h-11 w-11 flex-shrink-0 text-moss hover:bg-glacier/60 hover:text-forest dark:text-emerald-400 dark:hover:bg-white/10"
               >
                 <Info className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
               </Button>
@@ -758,7 +771,7 @@ function BookingCard({
           />
         )}
         {nextBatch && (
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl bg-glacier/50 px-3 py-2.5 text-sm ring-1 ring-moss/15 dark:bg-glacier/500/10 dark:ring-emerald-500/20">
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl bg-glacier/50 px-3 py-2.5 text-sm ring-1 ring-moss/15 dark:bg-white/10 dark:ring-emerald-500/20">
             <CalendarDays className="h-4 w-4 shrink-0 text-moss" aria-hidden />
             <span className="text-xs font-semibold text-muted">Next departure</span>
             <span className="font-semibold text-foreground">{batchLabel(nextBatch.start, trek.days)}</span>
@@ -1899,6 +1912,7 @@ function ReservationTab({
   const reduceMotion = useReducedMotion();
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [showNote, setShowNote] = useState(false);
   const [minDate, setMinDate] = useState("");
 
   // Set the date floor client-side only, to avoid a hydration mismatch at midnight.
@@ -1983,7 +1997,7 @@ function ReservationTab({
         transition={transition("slow")}
         className="text-center py-12"
       >
-        <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 bg-glacier text-moss rounded-full flex items-center justify-center mx-auto mb-4">
           <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
@@ -2008,101 +2022,140 @@ function ReservationTab({
   return (
     <div>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-foreground mb-2">Make a Reservation</h2>
-      <p className="text-muted mb-6">Fill out the form below. We reply Mon–Sat, 9 AM–7 PM IST.</p>
+      <p className="text-muted mb-6">Two short steps. We reply Mon–Sat, 9 AM–7 PM IST.</p>
+      {/* iOS-style grouped form: the trip first (date and group side by side), then the person. */}
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
-        <div className="grid md:grid-cols-2 gap-5">
-          <Field id="res-name" label="Full Name" value={form.name} onChange={(v) => update("name", v)} required error={errors.name} autoComplete="name" />
-          <Field id="res-email" label="Email" type="email" value={form.email} onChange={(v) => update("email", v)} required error={errors.email} autoComplete="email" />
-          <Field id="res-phone" label="Phone Number" type="tel" value={form.phone} onChange={(v) => update("phone", v)} required error={errors.phone} autoComplete="tel" />
-          <div>
-            <Label htmlFor="res-date">Start Date</Label>
-            <TextInput
-              id="res-date"
-              name="res-date"
-              type="date"
-              value={form.date}
-              onChange={(e) => update("date", e.target.value)}
-              required
-              min={firstOpen || minDate || undefined}
-              max={lastOpen}
-              invalid={!!errors.date}
-              aria-describedby={errors.date ? "res-date-err" : "res-date-hint"}
-            />
-            {errors.date ? (
-              <FieldError id="res-date-err">{errors.date}</FieldError>
-            ) : (
-              <p id="res-date-hint" className="mt-1.5 text-xs text-muted">
-                {batch && isBookable(batch)
-                  ? `${tripLabel(batch.start, trek.days)} · ${seatLabel(batch)}`
-                  : cal
-                    ? `${cadenceLabel(cal)}, ${windowsLabel(cal)}.${cal.cadence === "weekly" ? " Another day in season is a private departure." : ""}`
-                    : "We'll confirm the date with you."}
-              </p>
-            )}
+        <div role="group" aria-labelledby="res-trip" className={FORM_GROUP}>
+          <h3 id="res-trip" className={FORM_LEGEND}>Your trip</h3>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5">
+            <div className="min-w-0">
+              <Label htmlFor="res-date">Start date</Label>
+              <TextInput
+                id="res-date"
+                name="res-date"
+                type="date"
+                value={form.date}
+                onChange={(e) => update("date", e.target.value)}
+                required
+                min={firstOpen || minDate || undefined}
+                max={lastOpen}
+                invalid={!!errors.date}
+                aria-describedby={errors.date ? "res-date-err" : "res-date-hint"}
+              />
+            </div>
+            <div className="min-w-0">
+              <GroupStepper value={form.groupSize} onChange={(v) => update("groupSize", v)} invalid={!!errors.groupSize} />
+            </div>
           </div>
-        </div>
-        <div>
-          <Label htmlFor="res-group">Group Size</Label>
-          <Select
-            id="res-group"
-            value={form.groupSize}
-            onChange={(e) => update("groupSize", e.target.value)}
-            invalid={!!errors.groupSize}
-            aria-describedby={errors.groupSize ? "res-group-err" : undefined}
-          >
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-              <option key={n} value={n}>{n} {n === 1 ? "Person" : "Persons"}</option>
-            ))}
-            <option value="10+">10+ Persons (Group)</option>
-          </Select>
+          {errors.date ? (
+            <FieldError id="res-date-err">{errors.date}</FieldError>
+          ) : (
+            <p id="res-date-hint" className="mt-1.5 text-xs text-muted">
+              {batch && isBookable(batch)
+                ? `${tripLabel(batch.start, trek.days)} · ${seatLabel(batch)}`
+                : cal
+                  ? `${cadenceLabel(cal)}, ${windowsLabel(cal)}.${cal.cadence === "weekly" ? " Another day in season is a private departure." : ""}`
+                  : "We'll confirm the date with you."}
+            </p>
+          )}
           {errors.groupSize && <FieldError id="res-group-err">{errors.groupSize}</FieldError>}
+          {trek.packages && (
+            <div className="mt-4">
+              <Label htmlFor="res-sharing">Package</Label>
+              <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
+                {trek.packages.map((p) => (
+                  <option key={p.label} value={p.label}>{p.label}</option>
+                ))}
+              </Select>
+              {(() => {
+                const picked = trek.packages.find((p) => p.label === form.sharing);
+                return picked ? <p className="mt-1.5 text-xs text-muted"><Price inr={picked.price} /> per person</p> : null;
+              })()}
+            </div>
+          )}
+          {trek.roomSharing && (
+            <div className="mt-4">
+              <Label htmlFor="res-sharing">Room sharing</Label>
+              <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
+                {trek.roomSharing.map((r) => (
+                  <option key={r.label} value={r.label}>{r.label} ({r.perRoom} per room)</option>
+                ))}
+              </Select>
+              {(() => {
+                const picked = trek.roomSharing.find((r) => r.label === form.sharing);
+                return picked ? <p className="mt-1.5 text-xs text-muted"><Price inr={picked.price} /> per person</p> : null;
+              })()}
+            </div>
+          )}
+          <NationalityField id="res-nationality" className="mt-4" />
         </div>
-        {trek.packages && (
-          <div>
-            <Label htmlFor="res-sharing">Package</Label>
-            <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
-              {trek.packages.map((p) => (
-                <option key={p.label} value={p.label}>{p.label}</option>
-              ))}
-            </Select>
-            <p className="mt-1.5 text-xs text-muted">
-              Per person: {trek.packages.map((p, i) => (
-                <span key={p.label}>{i > 0 && " · "}{p.sharing ? p.label : p.from} <Price inr={p.price} /></span>
-              ))}
-            </p>
+
+        <div role="group" aria-labelledby="res-details" className={FORM_GROUP}>
+          <h3 id="res-details" className={FORM_LEGEND}>Your details</h3>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+            <Field id="res-name" label="Full name" value={form.name} onChange={(v) => update("name", v)} required error={errors.name} autoComplete="name" />
+            <Field id="res-phone" label="Phone (WhatsApp)" type="tel" value={form.phone} onChange={(v) => update("phone", v)} required error={errors.phone} autoComplete="tel" />
+            <div className="md:col-span-2">
+              <Field id="res-email" label="Email" type="email" value={form.email} onChange={(v) => update("email", v)} required error={errors.email} autoComplete="email" />
+            </div>
           </div>
-        )}
-        {trek.roomSharing && (
-          <div>
-            <Label htmlFor="res-sharing">Room Sharing</Label>
-            <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
-              {trek.roomSharing.map((r) => (
-                <option key={r.label} value={r.label}>{r.label} ({r.perRoom} per room)</option>
-              ))}
-            </Select>
-            <p className="mt-1.5 text-xs text-muted">
-              Per person: {trek.roomSharing.map((r, i) => (
-                <span key={r.label}>{i > 0 && " · "}{r.label.replace(/ sharing$/i, "")} <Price inr={r.price} /></span>
-              ))}
-            </p>
-          </div>
-        )}
-        <NationalityField id="res-nationality" />
-        <div>
-          <Label htmlFor="res-message">Additional Message</Label>
-          <Textarea
-            id="res-message"
-            rows={4}
-            value={form.message}
-            onChange={(e) => update("message", e.target.value)}
-            placeholder="Custom requests, dietary needs, transport questions..."
-          />
+          {/* The note is optional, so it stays folded until asked for (keeps the phone form short). */}
+          {showNote || form.message ? (
+            <div className="mt-4">
+              <Label htmlFor="res-message">Note for us (optional)</Label>
+              <Textarea
+                id="res-message"
+                rows={3}
+                value={form.message}
+                onChange={(e) => update("message", e.target.value)}
+                placeholder="Custom requests, dietary needs, transport questions..."
+                autoFocus={showNote && !form.message}
+              />
+            </div>
+          ) : (
+            <button type="button" onClick={() => setShowNote(true)} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-moss hover:text-forest">
+              <Plus className="h-4 w-4" aria-hidden />
+              Add a note (dietary needs, transport…)
+            </button>
+          )}
         </div>
         <PrivacyNotice />
-        <Button type="submit" size="lg" loading={submitting} className="w-full">
-          {submitting ? "Sending…" : "Send Reservation Request"}
+        <Button type="submit" size="lg" variant="lime" loading={submitting} className="w-full">
+          {submitting ? "Sending…" : "Send reservation request"}
         </Button>
       </form>
+    </div>
+  );
+}
+
+const FORM_GROUP = "rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5";
+const FORM_LEGEND = "mb-3 font-heading text-lg font-medium text-foreground";
+
+/**
+ * Group size as an iOS-style stepper instead of a 12-row dropdown: − / + buttons around the
+ * number, from 1 to 10, then "10+" for a group quote. Same string values as the old select.
+ */
+function GroupStepper({ value, onChange, invalid }: { value: string; onChange: (v: string) => void; invalid?: boolean }) {
+  const n = value === "10+" ? 11 : Math.max(1, Number(value) || 1);
+  const set = (next: number) => onChange(next > 10 ? "10+" : String(Math.max(1, next)));
+  const label = n > 10 ? "10+" : String(n);
+  const btn =
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-forest transition-colors duration-150 ease-out hover:bg-glacier/70 disabled:opacity-35 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-moss";
+  return (
+    <div role="group" aria-labelledby="res-group-label">
+      <span id="res-group-label" className="mb-1.5 block text-sm font-medium text-slate-700">Group size</span>
+      <div className={cn("flex h-11 items-center justify-between rounded-xl border bg-white shadow-sm shadow-slate-900/[0.03]", invalid ? "border-red-500" : "border-slate-500")}>
+        <button type="button" className={btn} onClick={() => set(n - 1)} disabled={n <= 1} aria-label="One fewer person">
+          <Minus className="h-4 w-4" aria-hidden />
+        </button>
+        <output aria-live="polite" className="min-w-0 text-center text-base font-semibold tabular-nums text-foreground">
+          {label}
+          <span className="sr-only"> {n === 1 ? "person" : "persons"}</span>
+        </output>
+        <button type="button" className={btn} onClick={() => set(n + 1)} disabled={n > 10} aria-label="One more person">
+          <Plus className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
     </div>
   );
 }
