@@ -343,15 +343,11 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
         </div>
       </WallpaperCarousel>
 
-      {/* Trek Statistics Cards */}
-      <section>
+      {/* The four facts people check first, as one spec strip (Apple-style: big figure, small
+          label, hairlines between), not four icon cards. The fact list below has the detail. */}
+      <section aria-label="Trek at a glance">
         <div className="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard icon="clock" label="Duration" value={`${trek.days} Days`} />
-            <StatCard icon="mountain" label="Max Elevation" value={`${trek.maxAltitude}m`} sub={`${Math.round(trek.maxAltitude * 3.28084)} ft`} />
-            <StatCard icon="people" label="Group Size" value={`${trek.groupSize || 15}`} />
-            <StatCard icon="calendar" label="Best Season" value={trek.bestSeason} />
-          </div>
+          <TrekSpecs trek={trek} />
         </div>
       </section>
 
@@ -847,17 +843,17 @@ function BookingCard({
       </div>
 
       {/* Call experts */}
-      <div className="relative z-10 mt-5 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 p-4 text-center ring-1 ring-orange-100 dark:from-orange-950/30 dark:to-amber-950/10 dark:ring-orange-400/20">
+      <div className="relative z-10 mt-5 rounded-2xl bg-emerald-50 p-4 text-center ring-1 ring-emerald-100 dark:bg-white/5 dark:ring-white/10">
         <p className="flex items-center justify-center gap-2.5 text-base font-semibold text-foreground">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-100 to-orange-50 text-orange-600 ring-1 ring-orange-200/70 dark:from-orange-400/20 dark:to-orange-400/5 dark:text-orange-300 dark:ring-orange-400/20">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-emerald-700 ring-1 ring-emerald-100 dark:bg-white/10 dark:text-emerald-300 dark:ring-white/10">
             <Phone className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
           </span>
           Call Our Trek Team
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-1 text-sm text-slate-800 dark:text-slate-200">
-          <a href="tel:+917817912062" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-orange-100 hover:underline dark:hover:bg-orange-400/10">+91 78179 12062</a>
+          <a href="tel:+917817912062" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-emerald-100 hover:underline dark:hover:bg-white/10">+91 78179 12062</a>
           <span className="h-4 w-px bg-slate-900/30 dark:bg-white/30" aria-hidden />
-          <a href="tel:+918650561564" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-orange-100 hover:underline dark:hover:bg-orange-400/10">+91 86505 61564</a>
+          <a href="tel:+918650561564" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-emerald-100 hover:underline dark:hover:bg-white/10">+91 86505 61564</a>
         </div>
       </div>
 
@@ -881,29 +877,49 @@ function BookingCard({
 }
 
 /* ─── Stat Card ─── */
-const STAT_ICONS: Record<string, { Icon: LucideIcon; tone: Tone }> = {
-  clock: { Icon: Timer, tone: "sky" },
-  mountain: { Icon: Mountain, tone: "emerald" },
-  people: { Icon: Users, tone: "orange" },
-  calendar: { Icon: CalendarDays, tone: "amber" },
+/** "Sep–Jun (snow Dec–Mar)" → ["Sep–Jun", "snow Dec–Mar"]. */
+const splitSeason = (season: string): [string, string | undefined] => {
+  const m = season.match(/^(.*?)\s*\((.*)\)\s*$/);
+  return m ? [m[1], m[2]] : [season, undefined];
 };
 
-function StatCard({ icon, label, value, sub }: { icon: string; label: string; value: string; sub?: string }) {
-  const stat = STAT_ICONS[icon];
+function TrekSpecs({ trek }: { trek: Trek }) {
+  const [season, seasonNote] = splitSeason(trek.bestSeason);
+  const specs: { label: string; value: string; unit?: string; note?: string }[] = [
+    { label: "Duration", value: String(trek.days), unit: trek.days === 1 ? "day" : "days" },
+    {
+      label: "Highest point",
+      value: trek.maxAltitude.toLocaleString("en-IN"),
+      unit: "m",
+      note: `${Math.round(trek.maxAltitude * 3.28084).toLocaleString("en-IN")} ft`,
+    },
+    { label: "Group size", value: String(trek.groupSize ?? 15), unit: "max" },
+    { label: "Best season", value: season, note: seasonNote },
+  ];
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-surface">
-      {stat && (
-        // One icon colour for the four key facts, so the row reads as one group.
-        <div className={cn("flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1", TILE_TONES.emerald)}>
-          <stat.Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
+    <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-white/10 dark:bg-surface md:grid-cols-4">
+      {specs.map((s, i) => (
+        <div
+          key={s.label}
+          className={cn(
+            "flex flex-col-reverse justify-end gap-1 px-4 py-4 sm:px-5 sm:py-5",
+            // Hairlines between cells: a 2×2 grid on phones and tablets, one row from md.
+            i % 2 === 1 && "border-l border-slate-200/80 dark:border-white/10",
+            i >= 2 && "border-t border-slate-200/80 dark:border-white/10 md:border-t-0",
+            i === 2 && "md:border-l"
+          )}
+        >
+          <dt className="text-xs font-medium text-muted">
+            {s.label}
+            {s.note && <span className="block text-slate-500">{s.note}</span>}
+          </dt>
+          <dd className="font-heading text-2xl font-semibold leading-tight tracking-[-0.02em] text-foreground tabular-nums sm:text-[1.75rem]">
+            {s.value}
+            {s.unit && <span className="ml-1 font-nav text-sm font-medium tracking-normal text-muted">{s.unit}</span>}
+          </dd>
         </div>
-      )}
-      <div className="min-w-0">
-        <div className="text-base font-bold leading-tight text-foreground">{value}</div>
-        <div className="text-xs font-medium text-muted">{label}</div>
-        {sub && <div className="text-[11px] text-muted">{sub}</div>}
-      </div>
-    </div>
+      ))}
+    </dl>
   );
 }
 
@@ -911,13 +927,11 @@ function StatCard({ icon, label, value, sub }: { icon: string; label: string; va
 /* ─── Quick Info strip (IndiaHikes-style) ─── */
 type Tone = "emerald" | "sky" | "amber" | "orange";
 
-// Brand colours only. Soft gradient chip, hairline ring, readable icon colour in light and dark.
-const TILE_TONES: Record<Tone, string> = {
-  emerald: "from-emerald-100 to-emerald-50 text-emerald-600 ring-emerald-200/70 dark:from-emerald-400/20 dark:to-emerald-400/5 dark:text-emerald-300 dark:ring-emerald-400/20",
-  sky: "from-sky-100 to-sky-50 text-sky-600 ring-sky-200/70 dark:from-sky-400/20 dark:to-sky-400/5 dark:text-sky-300 dark:ring-sky-400/20",
-  amber: "from-amber-100 to-amber-50 text-amber-600 ring-amber-200/70 dark:from-amber-400/20 dark:to-amber-400/5 dark:text-amber-300 dark:ring-amber-400/20",
-  orange: "from-orange-100 to-orange-50 text-orange-600 ring-orange-200/70 dark:from-orange-400/20 dark:to-orange-400/5 dark:text-orange-300 dark:ring-orange-400/20",
-};
+// One icon tone for every fact and inclusion (polish pass, 19 Dec): the old rainbow of amber,
+// orange, sky and emerald tiles read as a template. The tone names stay so callers don't change.
+const ONE_TONE =
+  "from-emerald-50 to-emerald-50 text-emerald-700 ring-emerald-100 dark:from-white/10 dark:to-white/5 dark:text-emerald-300 dark:ring-white/10";
+const TILE_TONES: Record<Tone, string> = { emerald: ONE_TONE, sky: ONE_TONE, amber: ONE_TONE, orange: ONE_TONE };
 
 function QuickInfo({ trek }: { trek: Trek }) {
   const totalHours = trek.itinerary.reduce((sum, d) => sum + d.hours, 0);
@@ -989,10 +1003,10 @@ function QuickInfo({ trek }: { trek: Trek }) {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted">{item.label}</h4>
+              <p className="font-nav text-xs font-medium text-muted">{item.label}</p>
               <p className="mt-0.5 break-words text-[15px] font-bold leading-snug text-foreground">{item.value}</p>
               {/* Tiles: always shown on touch screens; a hover hint where there's a mouse. The phone list uses the chevron. */}
-              <span className="mt-1 hidden text-[11px] font-semibold text-emerald-700 transition-opacity duration-150 ease-out pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100 sm:block">
+              <span className="mt-1 hidden text-xs font-semibold text-emerald-700 transition-opacity duration-150 ease-out pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100 sm:block">
                 Know more
               </span>
             </div>
@@ -1025,21 +1039,7 @@ function OverviewTab({ trek }: { trek: Trek }) {
           <span className="h-px flex-1 bg-emerald-200/70 dark:bg-emerald-800/40" aria-hidden />
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-muted">{trek.blurb}</p>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-emerald-50/70 px-2 py-2.5 text-center dark:bg-emerald-950/20">
-            <p className="text-sm font-bold text-foreground">{trek.days} days</p>
-            <p className="text-[10px] font-medium uppercase tracking-wide text-muted">{trek.itinerary.reduce((s, d) => s + d.hours, 0)}h trek</p>
-          </div>
-          <div className="rounded-xl bg-emerald-50/70 px-2 py-2.5 text-center dark:bg-emerald-950/20">
-            <p className="text-sm font-bold text-foreground">{trek.maxAltitude.toLocaleString("en-IN")}</p>
-            <p className="text-[10px] font-medium uppercase tracking-wide text-muted">m max altitude</p>
-          </div>
-          <div className="rounded-xl bg-emerald-50/70 px-2 py-2.5 text-center dark:bg-emerald-950/20">
-            <p className="text-sm font-bold text-foreground">{trek.groupSize ?? 15}</p>
-            <p className="text-[10px] font-medium uppercase tracking-wide text-muted">group size</p>
-          </div>
-        </div>
-        <p className="mt-4 mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">Highlights</p>
+        <p className="mt-4 mb-2 font-nav text-xs font-semibold text-muted">Highlights</p>
         <ul className="space-y-1.5">
           {[
             `Small-group departure, capped at ${trek.groupSize ?? 15} trekkers`,
