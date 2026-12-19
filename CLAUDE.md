@@ -129,7 +129,7 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 
 ### Conventions
 - **Enquiries** go through WhatsApp deep links (`wa.me/917817912062`).
-- **Navbar** (`Navbar.tsx`) is a floating glass bar, inset from the window edges; the home hero (`AscentHero.tsx`) is framed with rounded corners from `md` up and carries the `AdventureFinder` (activity, month, level → `/treks?month=&difficulty=`, `/courses`, `/tours`). `/treks` keeps its filters in the URL (replaceState) and opens them in a bottom sheet on phones. Phones get `MobileDock` on the home page and floating glass booking bars (`data-fixed-bottom-bar`) on trek and course pages. Sticky bars under the navbar use `top-[4.25rem] sm:top-[4.5rem]`.
+- **Navbar** (`Navbar.tsx`) is a floating glass bar, inset from the window edges; the home hero (`AscentHero.tsx`) is framed with rounded corners from `md` up and carries the `AdventureFinder` (activity, month, level → `/treks?month=&difficulty=`, `/courses`, `/tours`). `/treks` keeps its filters in the URL (replaceState) and opens them in a bottom sheet on phones. Phones get `MobileDock` on the home page and floating glass booking bars (`data-fixed-bottom-bar`) on trek and course pages. Sticky bars under the navbar use `top-[4.75rem] sm:top-[5.25rem]` (the section tabs on trek and course pages use `src/components/ui/section-tabs.ts`).
 - **Naming:** newer sections use a `V2` suffix (`HeroV2`, `PopularTreksV2`, …).
 - **Deliberate shortcuts** are marked `// ponytail:`.
 

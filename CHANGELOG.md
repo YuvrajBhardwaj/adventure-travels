@@ -17,6 +17,10 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **19 Dec 2026 · Cleaner sticky bars on trek and Snow School pages (phones)** (branch `claude/project-thread-fov8kt`, PR 8; owner report: "the Overview / Dates / Itinerary bar comes out of the padding").
+  - **Visitors:** the Overview / Dates / Itinerary tabs are now a floating rounded bar that lines up with the page content, sits a small gap under the navbar instead of cutting into the price, and shows the chosen tab as a pill that slides across (iOS style); on phones the row fades out at the right edge instead of showing an arrow. The bottom booking bar is one compact row (price, Ask / WhatsApp, Check dates / Book now). On phones the Enquire edge tab is hidden on these pages, since the bar already has an Ask / WhatsApp button.
+  - **Code:** shared classes in `src/components/ui/section-tabs.ts`; sticky tab bars use `top-[4.75rem] sm:top-[5.25rem]`; the desktop booking sidebar moved to `top-[9rem]`; `.enquire-tab` hidden below `lg` when the page has `[data-fixed-bottom-bar]`.
+
 - **19 Dec 2026 · Swipeable trek rows, photo shimmer, shorter phone pages, motion rules** (branch `claude/project-thread-fov8kt`, PR 7; owner requests).
   - **Visitors:**
     - **Treks menu (desktop):** the four "Featured treks" are now all 21 treks in a row you swipe (trackpad) or page with arrow buttons. Pointing at a region or a grade on the left narrows the row to it, with the highlight sliding between rows and the cards re-sorting on a spring; "Show all" brings everything back, and clicking still opens /treks filtered the same way.

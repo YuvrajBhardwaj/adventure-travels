@@ -75,7 +75,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { DURATION, EASE, transition } from "@/lib/motion";
+import { DURATION, EASE, SPRING, transition } from "@/lib/motion";
+import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
 // The site's one difficulty palette (also used by QuickInfoModal and the trek cards).
 import { DIFFICULTY_COLORS, DIFFICULTY_INK } from "@/data/treks";
 
@@ -355,10 +356,10 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
 
       {/* Main Content + Sticky Sidebar */}
       <div className="max-w-7xl mx-auto px-4 pt-8 pb-28 sm:px-6 lg:px-8 lg:pb-16">
-        {/* Full-width sticky tab bar — sticks against the whole page, stays visible past the Trek Cost card */}
-        <div className="sticky top-[4.25rem] z-30 -mx-4 mb-8 sm:top-[4.5rem] bg-white/95 dark:bg-background/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 sm:mx-0 sm:rounded-t-2xl sm:border-x sm:border-t">
-          <div className="overflow-x-auto">
-            <div role="tablist" aria-label="Trek details" className="flex min-w-max px-2">
+        {/* Sticky section tabs: a floating bar inside the content edges (see ui/section-tabs) */}
+        <div className={SECTION_TABS_BAR}>
+          <div className={SECTION_TABS_SCROLL}>
+            <div role="tablist" aria-label="Trek details" className="flex min-w-max gap-0.5">
               {TABS.map((tab, index) => (
                 <button
                   key={tab}
@@ -372,30 +373,21 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
                   tabIndex={activeTab === tab ? 0 : -1}
                   onClick={() => goToTab(tab)}
                   onKeyDown={(e) => onTabKeyDown(e, index)}
-                  className={`relative min-h-11 px-3.5 py-3.5 text-xs sm:px-5 sm:text-sm font-semibold whitespace-nowrap transition-colors duration-150 ease-out ${
-                    activeTab === tab ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-                  }`}
+                  className={cn(SECTION_TAB, activeTab === tab ? "text-white" : "text-slate-600 hover:text-slate-900")}
                 >
+                  {/* the pill slides to the chosen tab */}
+                  {activeTab === tab && (
+                    <motion.span
+                      layoutId="trek-tab-pill"
+                      transition={shouldReduceMotion ? { duration: 0 } : SPRING.pill}
+                      aria-hidden
+                      className="absolute inset-0 -z-10 rounded-xl bg-forest"
+                    />
+                  )}
                   {tab}
-                  {activeTab === tab &&
-                    (shouldReduceMotion ? (
-                      <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                    ) : (
-                      <motion.span
-                        layoutId="trek-tab-underline"
-                        transition={transition("base")}
-                        className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
-                      />
-                    ))}
                 </button>
               ))}
             </div>
-          </div>
-          {/* Mobile scroll hint */}
-          <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 flex items-center bg-gradient-to-l from-white/95 via-white/70 to-transparent pl-2 pr-1 py-2 rounded-l-xl md:hidden dark:from-background/95 dark:via-background/70">
-            <svg className="h-3.5 w-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-            </svg>
           </div>
         </div>
 
@@ -449,7 +441,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
           <div className="lg:w-1/3">
             {/* Taller than the screen (picker + inclusions + contact), so on desktop the column scrolls on its own
                 while it sticks; otherwise its lower half stays out of view until the end of the page. */}
-            <div className="space-y-6 lg:sticky lg:top-[8.25rem] lg:-mx-3 lg:max-h-[calc(100dvh-9.25rem)] lg:overflow-y-auto lg:px-3 lg:pb-4 lg:[scrollbar-width:thin]">
+            <div className="space-y-6 lg:sticky lg:top-[9rem] lg:-mx-3 lg:max-h-[calc(100dvh-10rem)] lg:overflow-y-auto lg:px-3 lg:pb-4 lg:[scrollbar-width:thin]">
               {/* Booking Card */}
               <BookingCard
                 trek={trek}
@@ -482,26 +474,25 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
       {/* Phones: a floating forest-glass booking bar (Alpine Liquid Glass), inset from the edges. */}
       <div
         data-fixed-bottom-bar
-        className="glass-forest fixed inset-x-2 bottom-2 z-40 rounded-2xl lg:hidden"
+        className="glass-forest fixed inset-x-2 bottom-2 z-40 rounded-[20px] lg:hidden"
         style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="flex items-center gap-2.5 px-3 pb-1.5 pt-2.5">
-          <div className="flex-shrink-0 pl-1 leading-tight">
-            <div className="mb-0.5 text-[11px] leading-none text-white/70">From</div>
-            <div className="text-base font-bold leading-none tabular-nums text-white sm:text-lg"><Price inr={trek.price} /></div>
+        <div className="flex items-center gap-2 p-2">
+          <div className="min-w-0 flex-shrink-0 pl-2 leading-tight">
+            <div className="text-[11px] leading-none text-white/70">From</div>
+            <div className="mt-1 text-[17px] font-bold leading-none tabular-nums text-white"><Price inr={trek.price} /></div>
           </div>
           <Button
             variant="ghost"
             onClick={() => setShowContact(true)}
-            className="flex-shrink-0 border border-white/20 px-3.5 text-white hover:bg-white/10 dark:text-white"
+            className="ml-auto h-10 flex-shrink-0 rounded-xl border border-white/20 px-3.5 text-white hover:bg-white/10 dark:text-white"
           >
-            Info
+            Ask
           </Button>
-          <Button variant="lime" onClick={() => goToTab("Dates")} className="min-w-0 flex-1 px-3 font-bold focus-visible:ring-offset-forest">
-            <span className="truncate">View Dates &amp; Register →</span>
+          <Button variant="lime" onClick={() => goToTab("Dates")} className="h-10 min-w-0 flex-shrink rounded-xl px-4 font-bold focus-visible:ring-offset-forest">
+            <span className="truncate">Check dates</span>
           </Button>
         </div>
-        <PriceRoute trek={trek} className="px-4 pb-2 text-[11px] font-medium text-white/70 [&_svg]:text-lime" />
       </div>
 
       <ContactPopup
@@ -545,19 +536,6 @@ function TabPanel({ index, active, reduceMotion, children }: { index: number; ac
     >
       {children}
     </div>
-  );
-}
-
-/* What the price covers, Indiahikes-style ("Joshimath to Joshimath"); nothing when the trek has no pickup town. */
-function PriceRoute({ trek, className }: { trek: Trek; className: string }) {
-  const route = priceRoute(trek);
-  if (!route) return null;
-  return (
-    <p className={`flex items-center gap-1 ${className}`}>
-      <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600" strokeWidth={2} aria-hidden />
-      <span className="sr-only">Price covers </span>
-      {route}
-    </p>
   );
 }
 

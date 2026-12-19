@@ -13,7 +13,8 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**Dev PR 4**~~ merged and live 18 Dec.
 - [x] ~~**You:** look at "The climb" (PR 5)~~ merged and live 18 Dec.
 - [x] ~~**You:** merge PR 6 (climb steps through all 5 days)~~ merged and live 18 Dec.
-- [ ] **You:** review PR 7 on its Vercel preview (phone too) and merge.
+- [x] ~~**You:** review PR 7~~ merged and live 19 Dec.
+- [x] ~~**Dev PR 8:** trek and Snow School pages: section tabs inside the content edges with a sliding pill, compact booking bar, no Enquire tab on phones.~~ (19 Dec.)
 - [x] ~~**Dev PR 7:** Treks menu row of all 21 treks with region and grade filter; "More treks like this" and the home Treks row as swipe rows of every trek; photo shimmer and failed-photo panel; press spring on buttons; shorter phone pages.~~ (19 Dec, branch `claude/project-thread-fov8kt`.)
 - [ ] **Dev:** /treks on phones is still about 12,500 px (21 tall photo cards). Options: a compact list view toggle, or a two-column grid of smaller cards. Squaring the cards was tried and hid the photos under the text.
 - [ ] **Dev:** apply the rest of the 13 motion rules where the UI exists (counters, slide direction between steps, expanding cards); see project notes.

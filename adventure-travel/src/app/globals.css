@@ -520,3 +520,11 @@ img, video {
     color: #fff;
   }
 }
+
+/* Phones and tablets: where a page has a floating booking bar (trek and course pages),
+   its Ask / WhatsApp button covers enquiries, so the Enquire edge tab stays out of the way. */
+@media (max-width: 1023.98px) {
+  body:has([data-fixed-bottom-bar]) .enquire-tab {
+    display: none;
+  }
+}
