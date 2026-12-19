@@ -17,7 +17,11 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
-- **19 Dec 2026 · Cleaner sticky bars on trek and Snow School pages (phones)** (branch `claude/project-thread-fov8kt`, PR 8; owner report: "the Overview / Dates / Itinerary bar comes out of the padding").
+- **19 Dec 2026 · Phone menu: real glass, rounder corners** (branch `claude/project-thread-fov8kt`, PR 9; owner report: "doesn't show glassy like Apple design, the corners look square").
+  - **Visitors:** the phone menu is now see-through: the page shows blurred behind it (stronger blur and saturation, a bright top edge), and the page behind is only lightly dimmed. Its corners are larger and nest with the inner groups (36px outside, 24px inside); browsers that support it get Apple's continuous "squircle" curve.
+  - **Code:** `.glass-thin` modifier and `.menu-sheet` in `globals.css`; `SheetContent` gains `overlayClassName`.
+
+- **19 Dec 2026 · Cleaner sticky bars on trek and Snow School pages (phones)** (PR #8, merged and live 19 Dec; owner report: "the Overview / Dates / Itinerary bar comes out of the padding").
   - **Visitors:** the Overview / Dates / Itinerary tabs are now a floating rounded bar that lines up with the page content, sits a small gap under the navbar instead of cutting into the price, and shows the chosen tab as a pill that slides across (iOS style); on phones the row fades out at the right edge instead of showing an arrow. The bottom booking bar is one compact row (price, Ask / WhatsApp, Check dates / Book now). On phones the Enquire edge tab is hidden on these pages, since the bar already has an Ask / WhatsApp button.
   - **Code:** shared classes in `src/components/ui/section-tabs.ts`; sticky tab bars use `top-[4.75rem] sm:top-[5.25rem]`; the desktop booking sidebar moved to `top-[9rem]`; `.enquire-tab` hidden below `lg` when the page has `[data-fixed-bottom-bar]`.
 

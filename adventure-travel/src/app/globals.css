@@ -164,6 +164,38 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Thin glass: a sheet that floats over the page (the phone menu). More see-through, stronger
+   blur and saturation, a bright top edge, like an iOS sheet. */
+.glass-thin {
+  --glass-tint: rgb(14 43 33 / 0.58);
+  --glass-edge: rgb(255 255 255 / 0.14);
+  --glass-edge-top: rgb(255 255 255 / 0.42);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04),
+    0 30px 70px -24px rgb(0 0 0 / 0.6);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-thin {
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+  }
+}
+
+/* The phone menu's corners nest with its inner groups (24px + 12px padding = 36px). Browsers
+   that know corner-shape get the continuous iOS curve, which needs a larger radius to match. */
+.menu-sheet {
+  border-radius: 36px;
+}
+
+@supports (corner-shape: squircle) {
+  .menu-sheet {
+    corner-shape: squircle;
+    border-radius: 56px;
+  }
+}
+
 /* Someone who asked the OS for less transparency gets the solid fallback. */
 @media (prefers-reduced-transparency: reduce) {
   .glass-clear,
