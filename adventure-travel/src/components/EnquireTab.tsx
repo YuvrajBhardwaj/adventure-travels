@@ -36,7 +36,8 @@ export default function EnquireTab({
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        aria-label={heading ?? `Enquire about ${subject}`}
+        // The name starts with the visible word "Enquire" (WCAG 2.5.3, label in name).
+        aria-label={heading ? `Enquire: ${heading}` : `Enquire about ${subject}`}
         initial={false}
         animate={reduce ? undefined : { x: [40, 0], opacity: [0, 1] }}
         transition={{ delay: 1.2, duration: 0.6, ease: EASE.out }}
