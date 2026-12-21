@@ -17,6 +17,15 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **22 Dec 2026 · Google Analytics (with consent), share buttons, faster heroes, SEO fixes** (branch `claude/project-thread-t1i5nw`; owner: "SEO and SMO optimization … connect google analytics").
+  - **Visitors:**
+    - A small bar asks whether we may use Google Analytics cookies. Nothing loads from Google before "Allow". "Cookie choices" in the footer and on /privacy reopens it, and /privacy describes it.
+    - Courses, tours and guides get a share button like treks have. Phones open their own share sheet; computers get WhatsApp, Facebook, email and copy link.
+    - Trek, course and tour heroes send phones the 800px photo when it is sharp enough, wait before loading the next slide, and /treks no longer downloads its hidden slideshow on phones.
+  - **Business:** GA4 records page views, enquiries (WhatsApp, phone, email), sign-ups, booking requests, checkouts and payments with the rupee amount. No names, phones, emails or messages are sent. Settings and event list: `adventure-travel/docs/seo/google-analytics.md`.
+  - **Search and sharing:** the sitemap no longer claims every page changed on each deploy; guides carry their published date; "How to Reach Joshimath" has a description that fits and its own 1200×630 share image; `lang="en-IN"`; the web app manifest uses the current brand colour and name.
+  - **Code:** `src/lib/analytics.ts`, `GoogleAnalytics.tsx`, `ShareButton.tsx`, `WallpaperCarousel.tsx` (`sizes`, `hiddenOnPhones`), `vercel.json` (Content-Security-Policy allows Google Analytics). No database, API or environment variable changes.
+
 - **19 Dec 2026 · Shorter trek reservation form; liquid glass tab pills** (branch `claude/project-thread-fov8kt`; owner: "continue" then "tabs transition liquid glass ni h sare tabs ko kro even navigation ko bi nd double triple ko bi"). No booking or payment logic changed.
   - **Visitors (trek reservation form):** two short cards, "Your trip" (start date and a −/+ group stepper side by side, package or room, nationality) and "Your details" (name, WhatsApp phone, email). The note is folded behind "+ Add a note". The submit button is lime. About 110px shorter on phones.
   - **Visitors (tabs):** every sliding tab highlight is now a glass pill with a lit top edge and soft shadow that springs to the new tab: trek and course section tabs, the Triple/Double occupancy switch, course tier switch, the desktop nav hover, the Treks menu filters, the /treks grid/list switch and the home finder. Snow School pills are icy blue. New utilities `glass-pill` (dark), `glass-pill-frost` (white) and `glass-pill-clear` (over dark glass) in `globals.css`; they carry no backdrop blur because Chromium drops blurred children inside the masked tab rows.

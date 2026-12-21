@@ -5,6 +5,7 @@ import Link from "@/components/Link";
 import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import { track } from "@/lib/analytics";
 import { resendSignupConfirmation, signUp } from "@/lib/auth";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { DarkScope } from "@/components/ui/dark-scope";
@@ -63,6 +64,7 @@ export default function SignupPage() {
     setSubmitting(true);
     try {
       const result = await signUp(form.name.trim(), form.email.trim(), form.phone.trim(), form.password);
+      track("sign_up", { method: "email" });
       if (result.needsEmailConfirmation) {
         setConfirmationEmail(result.user.email);
         setSubmitting(false);

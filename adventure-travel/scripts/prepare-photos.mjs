@@ -106,6 +106,8 @@ async function shareImages() {
     ...[await loadData("auliEscape.ts", "AULI_ESCAPE")].map((t) => ({ name: `tour-${t.slug}`, image: t.image })),
     // Keep in step with CHOPTA_COVER in src/app/tours/chopta-tungnath/page.tsx.
     { name: "tour-chopta-tungnath", image: "/assets/tours/tungnath/IMG_6365.JPG.jpeg" },
+    // Guides about a trek reuse the trek's image; the others name their own cover (src/data/guides.ts).
+    { name: "guide-how-to-reach-joshimath", image: "/assets/tours/auli/IMG_3961.jpg" },
   ].filter((i) => typeof i.image === "string" && i.image.startsWith("/assets/"));
   await mkdir(OG, { recursive: true });
   for (const { name, image } of items) {

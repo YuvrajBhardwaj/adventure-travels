@@ -335,6 +335,8 @@ export default function TreksPage() {
             <WallpaperCarousel
               slides={HERO_SLIDES}
               label="Photos from our treks"
+              hiddenOnPhones
+              sizes="60vw"
               className={HERO_HEIGHT}
               scrimClassName="bg-gradient-to-t from-black/55 via-transparent to-transparent"
             />

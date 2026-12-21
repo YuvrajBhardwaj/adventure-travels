@@ -10,6 +10,7 @@ import { courses } from "@/data/courses";
 import { CurrencyProvider } from "@/contexts/CurrencyContext";
 import LegacyDataNotice from "@/components/LegacyDataNotice";
 import SiteAnalytics from "@/components/SiteAnalytics";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 // Self-hosted so a Google Fonts outage can't fail a build. The files in ./fonts are the
 // google/fonts variable TTFs subset to Google's "latin" range plus ₹ (U+20B9), as woff2;
@@ -220,7 +221,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${fraunces.variable}`}>
       <head>
         <meta name="X-Content-Type-Options" content="nosniff" />
         <meta name="X-Frame-Options" content="DENY" />
@@ -252,6 +253,7 @@ export default function RootLayout({
           </CurrencyProvider>
         </AuthProvider>
         <SiteAnalytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

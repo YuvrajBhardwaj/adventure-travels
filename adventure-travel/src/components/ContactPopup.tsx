@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { transition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import { BrandIcon } from "@/components/BrandIcon";
 
 const PHONE = "917817912062";
@@ -43,6 +44,7 @@ export default function ContactPopup({ open, onClose, title, subtitle, image, ga
     e.preventDefault();
     const text = encodeURIComponent(`Hi Kuldeep! I'm ${form.name.trim()}. ${form.message.trim() || requestMessage} You can reach me at ${form.phone.trim()}.`);
     window.open(`https://wa.me/${PHONE}?text=${text}`, "_blank");
+    track("generate_lead", { method: "whatsapp" });
     setSent(true);
   };
 

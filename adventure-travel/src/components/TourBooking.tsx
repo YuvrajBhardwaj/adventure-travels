@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import NationalityField from "@/components/NationalityField";
@@ -128,6 +129,7 @@ export function TourEnquiry({ tourName, packages, offer }: { tourName: string; p
       form.message.trim() && `Message: ${form.message.trim()}`,
     ].filter(Boolean).join("\n");
     window.open(`https://wa.me/917817912062?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    track("generate_lead", { method: "whatsapp", item_name: tourName });
   };
 
   return (

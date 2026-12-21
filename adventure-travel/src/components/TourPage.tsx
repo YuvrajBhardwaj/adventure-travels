@@ -9,6 +9,7 @@ import TourGallery from "@/components/TourGallery";
 import WallpaperCarousel from "@/components/WallpaperCarousel";
 import TourAttractions, { type TourAttraction } from "@/components/TourAttractions";
 import { TourBookingProvider, TourEnquiry, TourPackages, type TourPackage } from "@/components/TourBooking";
+import ShareButton from "@/components/ShareButton";
 import { BrandIcon } from "@/components/BrandIcon";
 import EnquireTab from "@/components/EnquireTab";
 import { buttonVariants } from "@/components/ui/button";
@@ -163,6 +164,7 @@ export function TourPage({
           slides={heroSlides}
           label={`Photos from the ${name} tour`}
           className="min-h-[88vh]"
+          sizes="(max-width: 640px) 160vw, 100vw"
           scrimClassName="bg-[linear-gradient(to_right,rgba(4,16,12,0.85)_0%,rgba(4,16,12,0.6)_45%,rgba(4,16,12,0.25)_100%),linear-gradient(to_top,rgba(4,16,12,0.7),transparent_45%)]"
           fallback={<NoPhoto profile={profile} className="absolute inset-0 h-full w-full opacity-40" />}
         >
@@ -189,7 +191,16 @@ export function TourPage({
                 </p>
               ))}
             </div>
-            {whatsappButton("mt-8")}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {whatsappButton()}
+              <ShareButton
+                title={`${name} | Himalayan Arc Adventure`}
+                text={intro}
+                path={path}
+                label="Share this tour"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors duration-150 ease-out hover:bg-white/30"
+              />
+            </div>
           </div>
           </div>
         </WallpaperCarousel>

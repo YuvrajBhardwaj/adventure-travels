@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
 import { breadcrumbLd, pageMetadata, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { CookieChoices } from "@/components/GoogleAnalytics";
 
 const DESCRIPTION =
   "What Himalayan Arc Adventure collects when you enquire, sign up, book or pay, who it is shared with, and how to correct or delete it.";
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
             <span className="text-white/90">Privacy Policy</span>
           </nav>
           <h1 className="font-heading text-5xl font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl">Privacy Policy</h1>
-          <p className="mt-6 text-white/75">Last updated: 25 Nov 2026</p>
+          <p className="mt-6 text-white/75">Last updated: 22 Dec 2026</p>
         </div>
       </header>
 
@@ -61,19 +62,27 @@ export default function PrivacyPage() {
           <li><strong>Supabase</strong> stores accounts and bookings, in its Mumbai (India) region.</li>
           <li><strong>Vercel</strong> hosts the website and our booking functions, which also run in Mumbai, and counts page visits for us (see below).</li>
           <li><strong>Razorpay</strong> processes payments.</li>
-          <li><strong>Google</strong> delivers our emails (through our Gmail account) and handles Google sign-in if you choose it.</li>
+          <li><strong>Google</strong> delivers our emails (through our Gmail account) and handles Google sign-in if you choose it. If you allow it, Google Analytics also measures how the site is used (see below).</li>
           <li><strong>WhatsApp (Meta)</strong>, if you message us: enquiry buttons open a WhatsApp chat with +91 78179 12062, and that chat is covered by WhatsApp&apos;s own privacy policy.</li>
           <li><strong>Unsplash, Pexels and Wikimedia Commons</strong>: some photos on the site load from these image libraries, so your browser asks them for the picture and they see your IP address. We send them nothing else.</li>
         </ul>
 
-        <h2 className={h2}>Cookies and your browser</h2>
+        <h2 id="cookies" className={`${h2} scroll-mt-28`}>Cookies and your browser</h2>
         <ul className={list}>
           <li>
-            We use <strong>no advertising trackers and no analytics cookies</strong>. To see which pages are visited, we use Vercel Web
-            Analytics, which counts visits without cookies. It records the page address (without anything after a &ldquo;?&rdquo;),
+            We use <strong>no advertising trackers</strong>, and <strong>analytics cookies only if you allow them</strong>. To see which
+            pages are visited, we use Vercel Web Analytics, which counts visits without cookies. It records the page address (without anything after a &ldquo;?&rdquo;),
             the page you came from, your browser, device type and country. It tells visitors apart with a code made from your
             connection that is thrown away within 24 hours, so it can&apos;t follow you from day to day or across other websites.
             Our admin pages aren&apos;t counted.
+          </li>
+          <li>
+            If you tap &ldquo;Allow&rdquo;, we also use <strong>Google Analytics</strong>. It sets cookies (names starting with
+            &ldquo;_ga&rdquo;, kept for up to two years) that tell Google this is the same browser on a later visit. It records the pages you open,
+            the site or campaign you came from, your approximate location, browser and device, and when you tap a contact or
+            share button, sign up, request a booking or pay (the trip, the amount and Razorpay&apos;s payment reference). We don&apos;t send it your name, email, phone number or
+            messages, and its advertising features are off. If you tap &ldquo;No thanks&rdquo;, nothing is loaded from Google Analytics.
+            You can change your mind at any time: <CookieChoices className={a} />.
           </li>
           <li>When you sign in, a sign-in cookie keeps you logged in.</li>
           <li>To show prices in your currency, the site asks our server which country your connection comes from. Our host works this out from your IP address; we do not store it. If you tap &ldquo;Use my location&rdquo; and allow it, your browser shares your approximate position (rounded to about 1 km) with BigDataCloud, which tells us only the country; we do not store your position. Your country, currency and nationality choice are saved in your browser&apos;s local storage, not on our servers.</li>

@@ -10,7 +10,9 @@ import { coursePhotos, type Course, type CourseInclusion } from "@/data/courses"
 import EnquireTab from "@/components/EnquireTab";
 import WallpaperCarousel from "@/components/WallpaperCarousel";
 import DetailGallery from "@/components/DetailGallery";
+import { track } from "@/lib/analytics";
 import { videoPoster } from "@/lib/videoPoster";
+import ShareButton from "@/components/ShareButton";
 import SmartImage from "@/components/SmartImage";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import Price, { PriceNote } from "@/components/Price";
@@ -493,6 +495,7 @@ export default function CourseDetailClient({ course }: Props) {
       }
       if (!response.ok) throw new Error(result?.error || "We couldn't send your booking request. Please try again.");
       setSaved(result?.bookingId ? { id: result.bookingId, amount: result.amount ?? null, signedIn: Boolean(token) } : null);
+      track("booking_request", { item_id: course.slug, item_name: course.name, item_category: "course" });
       setSent(true);
     } catch (err) {
       // fetch() itself failed (offline, blocked): same as unreachable.
@@ -528,6 +531,7 @@ export default function CourseDetailClient({ course }: Props) {
         slides={heroSlides}
         label={`Photos from the ${course.name}`}
         className="frame min-h-[82vh]"
+        sizes="(max-width: 640px) 160vw, 100vw"
         scrimClassName="bg-gradient-to-t from-black/80 via-black/35 to-black/45"
         controlsClassName="bottom-7 sm:bottom-12"
       >
@@ -559,7 +563,8 @@ export default function CourseDetailClient({ course }: Props) {
               <p className="mt-2 text-sm text-white/75">{course.dates}</p>
             </div>
           </div>
-          <p className="mt-8 border-t border-white/20 pt-4 text-sm text-white/80">
+          <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/20 pt-3">
+          <p className="text-sm text-white/80">
             {[course.location, course.level, "Certified"].map((label, i) => (
               <span key={label}>
                 {i > 0 && <span aria-hidden className="mx-2 text-white/40">·</span>}
@@ -567,6 +572,14 @@ export default function CourseDetailClient({ course }: Props) {
               </span>
             ))}
           </p>
+          <ShareButton
+            title={`${course.name} | Himalayan Arc Adventure`}
+            text={course.shortDescription}
+            path={`/courses/${course.slug}`}
+            label="Share this course"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors duration-150 ease-out hover:bg-white/30"
+          />
+          </div>
           <a href="#course-content" className="sr-only focus:not-sr-only focus:mt-4 focus:inline-block focus:text-white">Scroll</a>
         </motion.div>
       </div>

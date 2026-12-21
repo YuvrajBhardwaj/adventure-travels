@@ -14,6 +14,7 @@ import RouteProfile from "@/components/RouteProfile";
 import ContactPopup from "@/components/ContactPopup";
 import TermsConditions from "@/components/TermsConditions";
 import { QuickInfoModal, type QuickInfoId } from "@/components/QuickInfoModal";
+import ShareButton from "@/components/ShareButton";
 import SmartImage from "@/components/SmartImage";
 import { videoPoster } from "@/lib/videoPoster";
 import { useAuth } from "@/contexts/AuthContext";
@@ -69,6 +70,7 @@ import WallpaperCarousel, { type WallpaperSlide } from "@/components/WallpaperCa
 import DetailGallery from "@/components/DetailGallery";
 import Price, { PriceNote } from "@/components/Price";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Input as TextInput } from "@/components/ui/input";
@@ -132,7 +134,6 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
   const [activeTab, setActiveTab] = useState<Tab>("Overview");
   const [showContact, setShowContact] = useState(false);
   const [wished, setWished] = useState(false);
-  const [shareMsg, setShareMsg] = useState("");
   const [payBookingId, setPayBookingId] = useState<string | null>(null);
   // Set when the booking could not be saved, so the tab shows a WhatsApp fallback instead of "Sent!".
   const [bookingIssue, setBookingIssue] = useState<string | null>(null);
@@ -209,6 +210,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
         nationality,
         message: bookingForm.message,
       });
+      track("booking_request", { item_id: trek.slug, item_name: trek.name, item_category: "trek" });
       if (!created.quoteRequired) setPayBookingId(created.bookingId);
     } catch (err) {
       // Not saved — never show a false success (FR-061). The WhatsApp hand-off below still opens.
@@ -224,25 +226,6 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
       `Hi! I'm ${bookingForm.name || "a trekker"}. I'd like to book the ${trek.name}.\nDate: ${bookingForm.date}\nGroup: ${bookingForm.groupSize}\n${room}Phone: ${bookingForm.phone}\nMessage: ${bookingForm.message || ""}`
     );
     window.open(`https://wa.me/917817912062?text=${text}`, "_blank");
-  };
-
-  const handleShare = async () => {
-    const url = typeof window !== "undefined" ? window.location.href : "";
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title: `${trek.name} | Himalayan Arc Adventure`, text: trek.blurb, url });
-        return;
-      } catch {
-        /* user dismissed the share sheet — fall through to copy */
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setShareMsg("Link copied!");
-    } catch {
-      setShareMsg("Couldn't copy link");
-    }
-    setTimeout(() => setShareMsg(""), 2000);
   };
 
   const onTabKeyDown = (e: React.KeyboardEvent, index: number) => {
@@ -284,17 +267,6 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
       >
         {/* Wishlist & Share */}
         <div className="absolute top-6 right-6 flex items-center gap-3">
-          {shareMsg && (
-            <motion.span
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={transition("base")}
-              className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm"
-              role="status"
-            >
-              {shareMsg}
-            </motion.span>
-          )}
           <button
             onClick={() => setWished((w) => !w)}
             aria-pressed={wished}
@@ -305,15 +277,13 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
           </button>
-          <button
-            onClick={handleShare}
-            aria-label="Share this trek"
+          <ShareButton
+            title={`${trek.name} | Himalayan Arc Adventure`}
+            text={trek.blurb}
+            path={`/treks/${trek.slug}`}
+            label="Share this trek"
             className="w-11 h-11 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors duration-150 ease-out"
-          >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-            </svg>
-          </button>
+          />
         </div>
 
         {/* Hero Content */}

@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { transition } from "@/lib/motion";
 import { BrandIcon } from "@/components/BrandIcon";
+import { CookieChoices } from "@/components/GoogleAnalytics";
 import { Check, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
 
 
@@ -316,6 +317,7 @@ export default function FooterV2() {
                   {link.label}
                 </Link>
               ))}
+              <CookieChoices className="inline-flex min-h-11 items-center transition-colors duration-150 ease-out hover:text-white md:min-h-0" />
             </div>
           </div>
       </div>
