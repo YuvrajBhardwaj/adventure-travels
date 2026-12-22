@@ -1,9 +1,8 @@
-const Razorpay = require("razorpay");
 const trekCatalog = require("./_lib/catalog");
 const pricing = require("./_lib/pricing");
 const departures = require("./_lib/departures");
 const { getAdmin, getUserFromRequest, clientIp } = require("./_lib/supabaseAdmin");
-const { logActivity } = require("./_lib/payments");
+const { logActivity, razorpayClient, reconcileOrder } = require("./_lib/payments");
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const KIND_SUFFIX = { advance: " — 30% advance", balance: " — balance", full: "" };
@@ -203,12 +202,24 @@ module.exports = async function handler(req, res) {
       .eq("kind", kind)
       .eq("amount", amount)
       .neq("status", "paid")
-      .order("created_at", { ascending: true }) // the oldest, like the race check below
-      .limit(1);
+      .order("created_at", { ascending: true }); // the oldest, like the race check below
     if (existingError) throw existingError;
-    if (existing && existing.length > 0) return res.status(200).json(reply(existing[0]));
 
-    const razorpay = new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET });
+    const razorpay = razorpayClient();
+    const unusable = new Set();
+    for (const row of existing || []) {
+      // Ask Razorpay before offering an old order again: it may have been paid without us
+      // hearing (then confirm it now, don't charge twice), or belong to other keys (Test Mode).
+      const state = await reconcileOrder(db, razorpay, row.razorpay_order_id).catch((error) => {
+        console.error("create-order reconcile failed:", error?.error?.description || error?.message || error);
+        return "open"; // Razorpay didn't answer: offer the order as before
+      });
+      if (state === "paid") return res.status(409).json({ error: "This payment already went through.", alreadyPaid: true });
+      if (state === "refused") throw new HttpError(409, "We received a payment for this booking that needs a check. Please message us on WhatsApp before paying again.");
+      if (state === "open") return res.status(200).json(reply(row));
+      unusable.add(row.id);
+    }
+
     const order = await razorpay.orders.create({
       amount,
       currency: "INR",
@@ -240,10 +251,10 @@ module.exports = async function handler(req, res) {
       .eq("kind", kind)
       .eq("amount", amount)
       .neq("status", "paid")
-      .order("created_at", { ascending: true })
-      .limit(1);
+      .order("created_at", { ascending: true });
     if (oldestError) throw oldestError;
-    if (oldest && oldest.length > 0 && oldest[0].id !== row.id) return res.status(200).json(reply(oldest[0]));
+    const first = (oldest || []).find((o) => !unusable.has(o.id));
+    if (first && first.id !== row.id) return res.status(200).json(reply(first));
 
     await logActivity(db, user.id, "PAYMENT_INITIATED", {
       order_id: order.id,

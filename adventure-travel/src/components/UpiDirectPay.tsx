@@ -1,8 +1,11 @@
 "use client";
 
-import { UPI_ID, upiLink } from "@/data/upi";
+import { useSyncExternalStore } from "react";
+import { UPI_ID, googlePayScheme, upiLink } from "@/data/upi";
 import { buttonVariants } from "@/components/ui/button";
 import { BrandIcon } from "@/components/BrandIcon";
+
+const noSubscribe = () => () => {};
 
 /**
  * "Pay directly by UPI": Google Pay / PhonePe buttons with the amount filled in (phones), a QR to
@@ -10,6 +13,8 @@ import { BrandIcon } from "@/components/BrandIcon";
  * the owner confirms it by hand (see src/data/upi.ts).
  */
 export default function UpiDirectPay({ amountInr, reference }: { amountInr?: number; reference?: string }) {
+  // The static page can't know the phone: Android's link first, the iPhone one once loaded.
+  const gpay = useSyncExternalStore(noSubscribe, () => googlePayScheme(navigator.userAgent), () => googlePayScheme(""));
   const note = reference ? `Booking ${reference}` : "Himalayan Arc booking";
   const amount = amountInr && amountInr > 0 ? `Rs.${Math.round(amountInr).toLocaleString("en-IN")}` : null;
   const whatsapp = `https://wa.me/917817912062?text=${encodeURIComponent(
@@ -27,7 +32,7 @@ export default function UpiDirectPay({ amountInr, reference }: { amountInr?: num
       <div className="mt-4 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
         <div className="space-y-3">
           {/* Phones: the app opens with the amount filled in. upi:// lets Android pick any UPI app. */}
-          <a href={upiLink(amountInr, note, "tez://upi/pay")} className={btn}>Pay with Google Pay</a>
+          <a href={upiLink(amountInr, note, gpay)} className={btn}>Pay with Google Pay</a>
           <a href={upiLink(amountInr, note, "phonepe://pay")} className={btn}>Pay with PhonePe</a>
           <a href={upiLink(amountInr, note)} className={btn}>Other UPI app</a>
           <p className="text-xs text-muted dark:text-slate-400">

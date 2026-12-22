@@ -1,17 +1,5 @@
-const Razorpay = require("razorpay");
 const { getAdmin, getUserFromRequest } = require("./_lib/supabaseAdmin");
-const { hmacHex, safeEqual, applyPayment, bookingState } = require("./_lib/payments");
-
-// The method (UPI, card…) only appears in the receipt, so a lookup failure isn't fatal.
-async function paymentMethod(paymentId) {
-  try {
-    const razorpay = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
-    const payment = await razorpay.payments.fetch(paymentId);
-    return payment && typeof payment.method === "string" ? payment.method : null;
-  } catch {
-    return null;
-  }
-}
+const { hmacHex, safeEqual, applyPayment, bookingState, razorpayClient, settlePayment } = require("./_lib/payments");
 
 // POST { razorpay_order_id, razorpay_payment_id, razorpay_signature }
 // Called by the browser right after Razorpay Checkout succeeds so the customer sees the
@@ -53,7 +41,15 @@ module.exports = async function handler(req, res) {
     if (error) throw error;
     if (!row) return res.status(404).json({ error: "Payment not found." });
 
-    const result = await applyPayment(db, { orderId, paymentId, amount: row.amount, method: await paymentMethod(paymentId) });
+    // The signature proves the bank approved this payment; Razorpay says whether the money was
+    // collected. If Razorpay can't be reached the signature is enough, as before.
+    const razorpay = razorpayClient();
+    const payment = await razorpay.payments.fetch(paymentId).catch(() => null);
+    if (payment && !(await settlePayment(razorpay, payment))) {
+      return res.status(409).json({ error: "Payment could not be confirmed. Please contact us on WhatsApp." });
+    }
+
+    const result = await applyPayment(db, { orderId, paymentId, amount: row.amount, method: payment?.method });
     if (!result.ok) return res.status(409).json({ error: "Payment could not be confirmed. Please contact us on WhatsApp." });
 
     const state = result.already

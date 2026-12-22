@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const Razorpay = require("razorpay");
 const notify = require("./notify");
 
 function hmacHex(secret, data) {
@@ -114,4 +115,96 @@ async function markFailed(db, { orderId, reason, ip }) {
   return { ok: true };
 }
 
-module.exports = { hmacHex, safeEqual, logActivity, applyPayment, bookingState, markFailed };
+function razorpayClient() {
+  const { RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } = process.env;
+  if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET) return null;
+  return new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET });
+}
+
+/**
+ * Makes sure we really have the money for a payment before a booking is confirmed on it.
+ * "authorized" means the customer's bank said yes but nothing has been collected yet, and
+ * Razorpay sends it back if nobody captures it. Returns the payment once it is captured, or null.
+ */
+async function settlePayment(razorpay, payment) {
+  if (!payment) return null;
+  if (payment.status === "captured") return payment;
+  if (payment.status !== "authorized") return null;
+  try {
+    return await razorpay.payments.capture(payment.id, payment.amount, payment.currency);
+  } catch (error) {
+    // Razorpay's auto-capture can win the race: look again before giving up.
+    const latest = await razorpay.payments.fetch(payment.id);
+    if (latest.status === "captured") return latest;
+    throw error;
+  }
+}
+
+/**
+ * Asks Razorpay what happened to one of our orders and applies the payment if it was made:
+ * the backstop for a customer who closed the tab when the webhook didn't arrive either.
+ * Returns "paid" (applied now, or already), "open" (no money yet), "unknown" (Razorpay doesn't
+ * have this order under our keys, e.g. a Test Mode order now that the keys are live) or
+ * "refused" (paid, but the booking can't take it; apply_payment has flagged or logged it).
+ */
+async function reconcileOrder(db, razorpay, orderId) {
+  let payments;
+  try {
+    payments = (await razorpay.orders.fetchPayments(orderId)).items || [];
+  } catch (error) {
+    if (error && error.statusCode === 400) return "unknown";
+    throw error;
+  }
+  const paid =
+    payments.find((p) => p.status === "captured") ||
+    (await settlePayment(razorpay, payments.find((p) => p.status === "authorized")));
+  if (!paid) return "open";
+  const result = await applyPayment(db, { orderId, paymentId: paid.id, amount: paid.amount, method: paid.method });
+  if (result.ok && !result.already) console.error(`payment ${paid.id} was confirmed by reconciliation: check the Razorpay webhook`);
+  return result.ok ? "paid" : "refused";
+}
+
+const RECONCILE_DAYS = 7;
+const RECONCILE_PARALLEL = 5;
+
+/**
+ * Reconciles unpaid orders from the last week, newest first; only `userId`'s when given.
+ * One order failing doesn't stop the others. Returns how many payments were confirmed.
+ */
+async function reconcileOpenOrders(db, { userId, limit }) {
+  const razorpay = razorpayClient();
+  if (!razorpay) return 0;
+  let query = db
+    .from("payments")
+    .select("razorpay_order_id")
+    .neq("status", "paid")
+    .gte("created_at", new Date(Date.now() - RECONCILE_DAYS * 86400_000).toISOString());
+  if (userId) query = query.eq("user_id", userId);
+  const { data: rows, error } = await query.order("created_at", { ascending: false }).limit(limit);
+  if (error) throw error;
+
+  let confirmed = 0;
+  for (let i = 0; i < rows.length; i += RECONCILE_PARALLEL) {
+    const results = await Promise.allSettled(
+      rows.slice(i, i + RECONCILE_PARALLEL).map((r) => reconcileOrder(db, razorpay, r.razorpay_order_id))
+    );
+    for (const r of results) {
+      if (r.status === "fulfilled" && r.value === "paid") confirmed++;
+      if (r.status === "rejected") console.error("reconcile failed:", r.reason?.error?.description || r.reason?.message || r.reason);
+    }
+  }
+  return confirmed;
+}
+
+module.exports = {
+  hmacHex,
+  safeEqual,
+  logActivity,
+  applyPayment,
+  bookingState,
+  markFailed,
+  razorpayClient,
+  settlePayment,
+  reconcileOrder,
+  reconcileOpenOrders,
+};

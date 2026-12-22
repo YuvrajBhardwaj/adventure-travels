@@ -17,6 +17,13 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **22 Dec 2026 · Backend: a payment always ends in a confirmed booking; Google Pay on iPhones; end-to-end tests** (branch `claude/project-thread-jphar9`; owner: "fix the related issues asap", "check if google pay is working"). No prices or charges changed, no database change.
+  - **Visitors:** someone who pays and closes the page early sees the booking confirmed when they open My bookings. Pressing Pay again on a booking that was already paid confirms it instead of charging twice. After a payment, checkout no longer shows "Pay directly by UPI" under the success message, and its two buttons are full height on phones.
+  - **Visitors (direct UPI):** "Pay with Google Pay" uses Google's iPhone link (`gpay://`) on iPhones; Android keeps `tez://`. Spaces in the payee name and note no longer arrive as "+". Not yet tried on real phones.
+  - **Backend:** `reconcileOrder()` and `reconcileOpenOrders()` in `api/_lib/payments.js` ask Razorpay about unpaid orders from the last 7 days and apply any payment made, through `apply_payment()`. They run in `create-order` (before offering an old order again), `account` `claim` (My bookings) and the daily `cron` (new `confirmed` count). This backs up the webhook, it doesn't replace it. An order Razorpay doesn't know under the current keys (made in Test Mode) is replaced instead of offered again.
+  - **Backend:** `verify-payment` now checks the payment was captured, and captures it if the bank had only approved it, before confirming the booking.
+  - **Tests:** `npm run test:backend` runs quickstart scenarios on a private copy (Postgres, Supabase Auth and PostgREST in Docker, a pretend Razorpay and mailbox). Results are in `specs/001-persistent-backend/quickstart.md`.
+
 - **22 Dec 2026 · Links to our Google reviews** (branch `claude/project-thread-d5esrm`; owner: "do it for me"). The business already has a Google Maps listing ("Himalyan Arc adventure", same phone, address and website).
   - **Visitors:** the home page, trek booking cards, footer and contact page link to it. "Get directions" for the Joshimath office now opens the exact place, not the nearby hospital. No rating or review count is printed on the site.
   - **Code:** `GOOGLE_LISTING_URL` in `src/lib/seo.ts`. Backend: none.
@@ -1332,7 +1339,7 @@ After running them, give the business account admin rights (snippet at the top o
 | `bookings` | Create trek/course bookings with the price locked | Live (23 Oct) |
 | `create-order` | Start an advance, balance or full payment; holds a trek group's seats for 15 min | Live (seat hold from 5 Nov) |
 | `verify-payment` | Confirm a payment from the browser | Live (23 Oct) |
-| `razorpay-webhook` | Razorpay's confirmation (the source of truth) | Live; webhook registered in Razorpay Test Mode (7 Nov) |
+| `razorpay-webhook` | Razorpay's confirmation (the source of truth) | Live; webhook registered in Razorpay Test Mode (7 Nov), **Live Mode webhook not confirmed** |
 | `account` | Claim signed-out bookings; delete account | Live (23 Oct) |
 | `cron` | Daily reminders and email retries | Live (03:30 UTC daily) |
 | Region | All functions | `bom1` (Mumbai) from 5 Nov; was `iad1` (US East) |
@@ -1354,4 +1361,4 @@ After running them, give the business account admin rights (snippet at the top o
 | Unit tests (`npm test`) | 70/70 pass (5 Nov) |
 | Type-check, lint | Clean; 0 lint errors |
 | Production build | Passes (48 static pages) |
-| End-to-end scenarios V1–V22 (`specs/001-persistent-backend/quickstart.md`) | Not run; needs Supabase, Razorpay test keys and SMTP |
+| End-to-end scenarios V1–V22 (`specs/001-persistent-backend/quickstart.md`) | 22 Dec: 20 of 22 pass on a private copy with a pretend Razorpay (`npm run test:backend` plus browser checks). V2 and V3 (Google sign-in) not run |

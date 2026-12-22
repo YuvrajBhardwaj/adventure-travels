@@ -58,7 +58,10 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **You: answer for the Privacy and Terms pages:** does **support@himalayanarcadventure.com** exist (several pages use it)? Which email takes cancellations? How long are booking records kept? Who is the grievance contact (DPDP Act)? Are guest names shared with hotels, permit offices or trek leaders?
 
 ## 2. Dev: high
-- [ ] **Test (Razorpay Test Mode):** the full booking → payment → receipt flow with UPI, card and net banking; failed and cancelled payments; the back button from Razorpay; phones at 320–1440 px. Then checks V1–V22 of [quickstart.md](specs/001-persistent-backend/quickstart.md) and record the results there. Needs a test login.
+- [ ] **Test with real Razorpay:** cards and net banking in the real Razorpay window, the back button from it, and V2 and V3 (Google sign-in). (22 Dec: the rest of V1–V22 passes on a private copy with a pretend Razorpay; `npm run test:backend`, results in [quickstart.md](specs/001-persistent-backend/quickstart.md).)
+- [ ] **You: one real Google Pay payment on a phone** (22 Dec). Book 1 person, choose "Pay … with UPI", Google Pay, 30% advance; then refund it in Razorpay. It proves UPI is on in the live Razorpay account. Also tap "Pay with Google Pay" under "Pay directly by UPI" on an iPhone and an Android phone: UPI apps may refuse links to a personal UPI ID, and then only the QR code should stay.
+- [ ] **You: is `kuldeeprawat18081984-1@oksbi` the right UPI ID** for direct payments? (22 Dec)
+- [ ] **Dev: let admins record a direct UPI payment** (22 Dec). Today an admin can only set the booking to Confirmed; the amount paid stays 0 and the customer still sees "unpaid". Needs a small database function.
 - [ ] **Dev P1: 3% surcharge on card payments** (the owner chose to charge it). Needs Razorpay customer-fee settings, showing the fee before payment, and `apply_payment()` accepting the fee-inclusive amount. Until then the terms mention 3% but checkout doesn't charge it.
 - [x] ~~**Dev: lighter home hero layers.**~~ (24 Nov: re-compressed, 1.49 MB → 0.99 MB for all 4 slides. 800 px copies wouldn't help: on a phone the hero is ~1,070 CSS px wide, so 800 px would look blurry.)
 - [ ] **You: hero slideshow on phones:** show 2 slides instead of 4 to cut the phone download further (about 0.9 MB at start now), or keep it?

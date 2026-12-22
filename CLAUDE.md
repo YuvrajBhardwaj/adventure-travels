@@ -35,6 +35,7 @@ npm run lint                 # eslint
 npx tsc --noEmit             # type-check
 npm test                     # vitest: api/_lib/__tests__ and src/lib/__tests__
 npm run test:e2e             # Puppeteer browser checks in e2e/ against a running site (E2E_BASE_URL, default http://localhost:3000); never creates real bookings
+npm run test:backend         # booking and payment flow end to end on a private copy (needs Docker; no real keys, money or emails)
 npx vitest run src/lib/__tests__/season.test.ts   # one test file
 npx vitest run -t "orderAmount"                    # tests matching a name
 npm run build                # static export to out/
@@ -80,7 +81,7 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 - **`api/bookings.js`** creates trek and course bookings and locks the price in **integer paise** from the catalog. The browser never sends an amount.
 - **`api/account.js`** handles `claim` (course bookings made while signed out, matched on a verified email) and `delete` (anonymises the account; payments are kept).
 - **`api/cron.js`** runs daily (`vercel.json`): balance reminders, email retries, overdue count.
-- **Payments:** `create-order` (`advance` = 30%, `balance`, `full`; the rules are in `api/_lib/pricing.js` `orderAmount()`), `verify-payment` and `razorpay-webhook` all apply payments through the `apply_payment()` database function, which is exactly-once.
+- **Payments:** `create-order` (`advance` = 30%, `balance`, `full`; the rules are in `api/_lib/pricing.js` `orderAmount()`), `verify-payment` and `razorpay-webhook` all apply payments through the `apply_payment()` database function, which is exactly-once. `reconcileOpenOrders()` (`api/_lib/payments.js`) asks Razorpay about unpaid orders in case the webhook never came: in `create-order`, `account` `claim` and the daily cron.
 - **Emails** go through the `notifications` outbox (`api/_lib/notify.js`), always **after** the database write; a failed email never undoes a booking.
 - **Database:** SQL files in `adventure-travel/`, run in this order (the setup script does): `supabase-schema.sql`, `supabase-activity-payments.sql`, `supabase-backend.sql`, `supabase-room-sharing.sql`, `supabase-payments-v2.sql`, `supabase-departures.sql`, `supabase-scale.sql` (indexes, rewrites every RLS policy to `(select auth.uid())`, explicit grants), `supabase-payment-guard.sql` (`apply_payment()` flags payments on cancelled, refunded or overpaid bookings for refund), `supabase-nationality.sql` (`nationality` on bookings; foreign nationals pay `FOREIGN_MULTIPLIER` in `api/_lib/pricing.js`), `supabase-date-seats.sql` (last: `trek_date_seats()` seat counts on generated daily dates, and a 3-argument `hold_trek_seats()` that caps unlisted dates at the trek's `groupSize`, carried in the generated catalog). All are idempotent. Triggers guard the money columns and audit status changes into `booking_status_events`.
 - **New tables need explicit grants** (Supabase stopped auto-granting on 30 Oct 2026): add `grant … to anon, authenticated, service_role` next to the `create table`, then RLS.
