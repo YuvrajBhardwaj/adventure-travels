@@ -28,7 +28,7 @@ export default function CourseCompare() {
   const name = (c: Course) => (
     <Link
       href={`/courses/${c.slug}`}
-      className="font-heading text-lg font-semibold leading-tight text-slate-900 underline decoration-sky-400 decoration-2 underline-offset-4 hover:decoration-sky-700"
+      className="inline-block py-2.5 font-heading text-lg font-semibold leading-tight text-slate-900 underline decoration-sky-400 decoration-2 underline-offset-4 hover:decoration-sky-700"
     >
       {c.name}
     </Link>
@@ -71,9 +71,9 @@ export default function CourseCompare() {
         </summary>
       <ul className="mt-3 divide-y divide-slate-300 border-y border-slate-300">
         {courses.map((c) => (
-          <li key={c.slug} className="py-5">
+          <li key={c.slug} className="pb-5 pt-2.5">
             <h3>{name(c)}</h3>
-            <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-[15px] sm:grid-cols-3">
+            <dl className="mt-1 grid grid-cols-2 gap-x-6 gap-y-3 text-[15px] sm:grid-cols-3">
               {rows.map((r) => (
                 <div key={r.label} className={r.label.startsWith("By the end") ? "col-span-2 sm:col-span-3" : undefined}>
                   <dt className="text-xs font-medium text-slate-600">{r.label}</dt>

@@ -24,7 +24,7 @@ export const BOOKING_ANSWERS: BookingAnswer[] = [
     question: "Is that the full price?",
     answer: "Checkout asks for the page price.",
     detail:
-      "We add nothing to the trek fee at checkout. Foreign nationals have their own rate, shown before paying. The trek page lists what it leaves out: insurance, personal gear, offloading and getting to the start town. Our terms allow a 3% charge on credit cards; UPI has none.",
+      "Nothing is added to the trek fee, and each trek page lists what it leaves out, such as insurance and gear. Foreign nationals have their own rate. Our terms allow 3% on credit cards; UPI has none.",
     link: { label: "See a price in full", href: "/treks/kuari-pass" },
   },
   {

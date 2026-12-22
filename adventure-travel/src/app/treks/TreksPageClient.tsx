@@ -583,7 +583,7 @@ function TrekRow({ trek, className }: { trek: Trek; className?: string }) {
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col py-1 pr-1">
-        <p className="truncate text-xs text-muted"><SeasonNow trek={trek} /></p>
+        <p className="text-xs text-muted"><SeasonNow trek={trek} /></p>
         <h3 className="mt-0.5 line-clamp-2 font-heading text-lg font-medium leading-tight text-foreground">{trek.name}</h3>
         <p className="mt-1 text-[13px] tabular-nums text-slate-600">
           {trek.days} days · {trek.maxAltitude.toLocaleString("en-IN")} m · {trek.difficulty}
