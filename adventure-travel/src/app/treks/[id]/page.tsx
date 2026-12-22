@@ -6,13 +6,16 @@ import { absoluteUrl, fitDescription, fitTitle, ORGANIZATION_ID, pageMetadata, S
 import { shareImage } from "@/lib/shareImage";
 import TrekDetailClient from "./TrekDetailClient";
 import RelatedTreks from "@/components/RelatedTreks";
-import { guideBySlug, guideForTrek } from "@/data/guides";
+import { guideForTrek, guidesAbout } from "@/data/guides";
+import { PLACES, trekPlaces, type PlaceKey } from "@/data/places";
+import { trekAnswers, trekTitle } from "@/data/trekAnswers";
 
 /** Links to the guides about this trek and its start town (server-rendered, so Google sees them). */
 function TrekGuides({ trek }: { trek: (typeof treks)[number] }) {
-  const list = [guideForTrek(trek.slug), trek.startsFrom === "Joshimath" ? guideBySlug("how-to-reach-joshimath") : undefined].filter(
-    (g): g is NonNullable<typeof g> => !!g
-  );
+  // The trek's own guide first, then others about the same place or its base town.
+  const places: PlaceKey[] = [...(trek.slug in PLACES ? [trek.slug as PlaceKey] : []), ...(trek.startsFrom === "Joshimath" ? (["joshimath"] as const) : [])];
+  const own = guideForTrek(trek.slug);
+  const list = [...new Set([...(own ? [own] : []), ...places.flatMap(guidesAbout)])].slice(0, 4);
   if (!list.length) return null;
   return (
     <section aria-labelledby="trek-guides" className="frame bg-white">
@@ -32,9 +35,35 @@ function TrekGuides({ trek }: { trek: (typeof treks)[number] }) {
   );
 }
 
-// "Kalindi Khal Expedition" and "Ghiya Vinayak Pass (Nandi Kund Trek)" already say what they are.
-const trekTitle = (name: string) => (/\b(trek|expedition)\)?$/i.test(name) ? name : `${name} Trek`);
-
+/** Short, complete answers to what people search for about this trek. Closed by default, but always in the HTML. */
+function TrekAnswers({ trek }: { trek: (typeof treks)[number] }) {
+  return (
+    <section aria-labelledby="trek-answers" className="frame bg-white">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 id="trek-answers" className="font-heading text-2xl font-medium tracking-[-0.02em] text-slate-900 sm:text-3xl">Quick answers</h2>
+        <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+          {trekAnswers(trek).map((a, i) => (
+            <details key={a.question} open={i === 0} className="group">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                <h3 className="font-heading text-lg font-medium text-slate-900">{a.question}</h3>
+                <span aria-hidden className="text-xl text-emerald-700 group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-3xl pb-4 leading-relaxed text-slate-700">
+                {a.answer}
+                {a.link && (
+                  <>
+                    {" "}
+                    <Link href={a.link.href} className="font-semibold text-emerald-700 underline underline-offset-4">{a.link.label}</Link>
+                  </>
+                )}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function generateStaticParams() {
   return treks.map((trek) => ({ id: trek.slug }));
@@ -89,6 +118,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ id:
 
   const url = absoluteUrl(`/treks/${trek.slug}`);
   const route = priceRoute(trek);
+  const places = trekPlaces(trek);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -100,6 +130,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ id:
         url,
         image: trek.image ? absoluteUrl(trek.image) : undefined,
         touristType: "Trekkers",
+        ...(places.length ? { about: places } : {}),
         itinerary: {
           "@type": "ItemList",
           numberOfItems: trek.itinerary.length,
@@ -151,6 +182,7 @@ export default async function TrekDetailPage({ params }: { params: Promise<{ id:
         trek={trek}
         related={
           <>
+            <TrekAnswers trek={trek} />
             <TrekGuides trek={trek} />
             <RelatedTreks trek={trek} />
           </>

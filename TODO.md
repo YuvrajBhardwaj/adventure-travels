@@ -43,6 +43,14 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
 
+## 0b. AI search (22 Dec 2026)
+- [x] ~~**Dev:** guides, quick answers, place records, official sources and internal links.~~ (22 Dec, branch `claude/project-thread-t1i5nw`; `adventure-travel/docs/seo/ai-search.md`.)
+- [ ] **You: confirm** the course price includes the Auli chairlift, and that the Joshimath–Auli cable car is still stopped. The courses promised cable car rides until 22 Dec.
+- [ ] **You: decide** on altitude for Kuari Pass and Pangarchula: day 2 goes from Joshimath (1,875 m) to sleep at Khulara (about 3,360–3,390 m). The CDC advises against sleeping above 2,750 m after one day's climb. Offer an extra night on the way?
+- [ ] **You: check** "the most training per day of any Indian snow school" (2-Week Snowboard Intensive). Nothing backs it up, so it should go unless you can prove it.
+- [ ] **You: check the Rs.5,000 price** of the Mana Pass (10 days), Niti Pass (9 days) and Rimkhim (8 days) expeditions. It is lower than our 5-day Kuari Pass trek, and AI tools will now quote it.
+- [ ] **You:** use the outreach pack (listicles, mentions, press). Nothing is sent for you.
+
 ## 1. Before real customers can pay (You)
 - [ ] **You: privacy decisions from the 24 Nov audit** (Claude can build each once you choose):
   - **Minors:** sign-up and booking don't ask age. Under India's DPDP Act, a child's (under 18) data needs a parent's verifiable consent. Options: an "I am 18 or older" tick at sign-up and a note that minors book through a parent, or ask age per traveller.

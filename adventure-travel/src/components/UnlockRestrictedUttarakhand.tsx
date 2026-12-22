@@ -63,7 +63,10 @@ export default function UnlockRestrictedUttarakhand() {
           <div className="mt-14 flex flex-col gap-5 border-t border-white/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-base leading-relaxed text-white/75">
               <span className="font-semibold text-amber-300">Permit handled by us.</span>{" "}
-              These are frontier-zone expeditions, not open treks. Limited seats, so availability is confirmed on request.
+              These are frontier-zone expeditions, not open treks. Limited seats, so availability is confirmed on request.{" "}
+              <Link href="/guides/inner-line-permit-chamoli" className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                How the permit works
+              </Link>
             </p>
             <Link
               href="/contact"

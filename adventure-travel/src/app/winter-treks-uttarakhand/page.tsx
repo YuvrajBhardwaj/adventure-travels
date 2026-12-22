@@ -44,6 +44,10 @@ export default function WinterTreksPage() {
         <h2 id="more" className="font-heading text-3xl font-medium tracking-[-0.02em] text-slate-900 sm:text-4xl lg:col-span-5">More winter ideas</h2>
         <ul className="mt-4 space-y-2 text-slate-600 lg:col-span-7 lg:mt-1">
           <li>
+            Can&apos;t decide? Read{" "}
+            <Link href="/guides/kuari-pass-vs-kedarkantha-vs-brahmatal" className="font-semibold text-emerald-700 hover:underline">Kuari Pass, Kedarkantha or Brahmatal</Link>.
+          </li>
+          <li>
             Learn to ski or snowboard: <Link href="/courses" className="font-semibold text-emerald-700 hover:underline">our courses in Auli</Link>.
           </li>
           <li>

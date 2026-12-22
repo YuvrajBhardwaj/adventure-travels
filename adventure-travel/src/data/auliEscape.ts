@@ -42,7 +42,7 @@ export const AULI_ESCAPE = {
         "See Auli with your local guide.",
         "Visit the Auli Artificial Lake below the high peaks.",
         "Walk the trails towards Gorson Bugyal, depending on weather and trail conditions.",
-        "Optional skiing or a chairlift/ropeway ride, at extra cost.",
+        "Optional skiing or a chairlift ride, at extra cost.",
         "Return to your accommodation for dinner.",
       ],
       meals: "Breakfast and dinner",
@@ -72,7 +72,7 @@ export const AULI_ESCAPE = {
   excluded: [
     "Lunch on Day 2 and all meals on Day 3",
     "Skiing lessons, equipment rental and activity charges",
-    "Chairlift/ropeway tickets",
+    "Chairlift tickets",
     "Personal expenses and anything not listed in the inclusions",
   ],
   transport: [
@@ -161,8 +161,8 @@ export const AULI_ESCAPE = {
       photo: "/commons/joshimath-narsingh-temple.jpg",
       photoAlt: "Narsingh Temple in Joshimath, with the town and mountains behind",
       credit: { author: "Rohanshah657", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Historic_Narsingh_Temple_complex_in_Joshimath.jpg" },
-      points: "Narsingh temple • Jyotirmath • Ropeway to Auli",
-      text: "The town below Auli that the tour passes through on the way up and back, and where the ropeway to Auli starts. Home to the Narsingh temple and Jyotirmath, the monastery founded by Adi Shankaracharya, and the gateway to Badrinath.",
+      points: "Narsingh temple • Jyotirmath • Road to Auli",
+      text: "The town below Auli that the tour passes through on the way up and back. Home to the Narsingh temple and Jyotirmath, the monastery founded by Adi Shankaracharya, and the gateway to Badrinath.",
     },
   ],
   whatToCarry: [

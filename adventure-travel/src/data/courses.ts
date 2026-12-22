@@ -193,14 +193,14 @@ export const courses: Course[] = [
       "Small group sizes (max 6:1) for personal attention",
       "HD video movement analysis of your technique",
       "Structured weekly progression with personalised evaluations",
-      "Full Auli lift pass: cable car & chairlift access",
+      "Auli chairlift pass included",
       "Off-snow seminars: mountain safety, equipment care, snow science",
       "Weekly social après sessions with fellow riders",
       "Course completion certificate",
     ],
     itinerary: [
       { day: 1, title: "Arrive Joshimath & Gear Up", description: "Transfer from Joshimath to Auli. Meet your instructors, get fitted for boots and skis by our equipment specialists, and settle into your room with a mountain view." },
-      { day: 2, title: "First Turns on the Nursery Slopes", description: "Ride the Auli cable car up (one of the world's highest) and learn the basics: stance, balance, the snowplough and how to stop with confidence. Afternoon: theory session on mountain safety and weather." },
+      { day: 2, title: "First Turns on the Nursery Slopes", description: "Head up to the nursery slopes and learn the basics: stance, balance, the snowplough and how to stop with confidence. Afternoon: theory session on mountain safety and weather." },
       { day: 3, title: "Snowplough & Controlled Stops", description: "Build control on gentle gradients: snowplough turns, edging, and safe falling techniques. Afternoon: equipment tuning clinic, where you learn to maintain your own gear." },
       { day: 4, title: "Linking Your Turns", description: "Start linking turns down beginner blue runs. Your instructor films your technique for the afternoon video analysis session, so you can see exactly what to improve." },
       { day: 5, title: "Chairlift & Longer Descents", description: "Take the chairlift for longer runs across Auli's varied terrain. Refine your parallel turns and carry more speed across wider pistes. Afternoon: snow science seminar." },
@@ -237,7 +237,7 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "20+ hrs/week from Level 4 qualified coaches", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Skis, boots, helmets & poles fitted by specialists", details: SKI_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full Auli cable car & chairlift access" },
+      { icon: "lift", label: "Lift Passes", description: "Auli chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "7 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily", details: MEALS_DETAILS },
@@ -310,7 +310,7 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "International-style progressive coaching, certified", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Skis, boots, helmets & poles fitted by specialists", details: SKI_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full 14-day Auli cable car & chairlift access" },
+      { icon: "lift", label: "Lift Passes", description: "14 days of Auli chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "13 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily (with-stay packages)", details: MEALS_DETAILS },
@@ -357,7 +357,7 @@ export const courses: Course[] = [
       "Weekly personalised evaluations from Level 4 Pros",
       "Theory seminars: mountain safety, equipment tuning, snow science",
       "Weekly social après with fellow riders",
-      "Full Auli lift pass: cable car & chairlift access",
+      "Auli chairlift pass included",
       "Course completion certificate",
     ],
     itinerary: [
@@ -372,7 +372,7 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "20+ hrs/week from Level 4 qualified coaches", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Boards, boots, helmets & bindings fitted by specialists", details: BOARD_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full Auli cable car & chairlift access" },
+      { icon: "lift", label: "Lift Passes", description: "Auli chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "7 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily", details: MEALS_DETAILS },
@@ -445,7 +445,7 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "25+ hrs/week from Level 4 qualified coaches", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Boards, boots, helmets & bindings fitted by specialists", details: BOARD_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full 14-day Auli cable car & chairlift access" },
+      { icon: "lift", label: "Lift Passes", description: "14 days of Auli chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "14 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily", details: MEALS_DETAILS },
@@ -511,7 +511,7 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Mountain Guide", description: "Certified backcountry & avalanche guide (15+ yrs)" },
       { icon: "equipment", label: "Touring Equipment", description: "Skins, beacons, probes & shovels provided" },
-      { icon: "lift", label: "Lift Access", description: "Initial cable car access for touring" },
+      { icon: "lift", label: "Lift Access", description: "Chairlift access for touring" },
       { icon: "bed", label: "Accommodation", description: "7 nights in Auli mountain-view stay" },
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included" },
       { icon: "certificate", label: "Certification", description: "AST 1 avalanche safety certification" },

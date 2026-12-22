@@ -3,6 +3,8 @@ import { formatRupees } from "@/lib/utils";
 import Link from "@/components/Link";
 import { courses, type Course } from "@/data/courses";
 import { absoluteUrl, fitDescription, fitTitle, ORGANIZATION_ID, pageMetadata, SITE_URL } from "@/lib/seo";
+import { guidesAbout } from "@/data/guides";
+import { placeLd } from "@/data/places";
 import { shareImage } from "@/lib/shareImage";
 import CourseDetailClient from "./CourseDetailClient";
 
@@ -87,7 +89,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ c
         hasCourseInstance: {
           "@type": "CourseInstance",
           courseMode: "Onsite",
-          location: { "@type": "Place", name: course.location },
+          location: placeLd("auli"),
           ...(Number.isFinite(days) && { courseWorkload: `P${days}D` }),
         },
       },
@@ -108,6 +110,16 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ c
       {/* The page's one <main> landmark (axe landmark-one-main / region). */}
       <main id="main">
         <CourseDetailClient course={course} />
+        <section aria-labelledby="course-guides" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <h2 id="course-guides" className="font-heading text-2xl font-medium tracking-[-0.02em] text-slate-900 sm:text-3xl">Guides</h2>
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+            {guidesAbout("auli").filter((g) => !g.trekSlug).map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="inline-flex min-h-11 items-center font-semibold text-sky-800 hover:underline">{g.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
     </>
   );

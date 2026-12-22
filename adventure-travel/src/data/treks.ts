@@ -600,7 +600,7 @@ export const treks: Trek[] = [
     itinerary: [
       { day: 1, title: "Drive Rishikesh to Joshimath", altitude: 1875, hours: 10, description: "Drive through the Garhwal Himalayas to Joshimath via Devprayag, Rudraprayag, Karnaprayag and Nandaprayag, the four holy confluences of the Ganga." },
       { day: 2, title: "Drive to Mana Village, trek to Chattra", altitude: 3400, hours: 4, description: "Drive to the last Indian village before the Tibet border. Trek 8km through the narrow gorge of the Saraswati River to Chattra camp." },
-      { day: 3, title: "Chattra to Vasudhara Falls camp", altitude: 3800, hours: 5, description: "Trek past the thundering Vasudhara Falls (400m drop) and into the wide alpine valley. First views of the pass ahead." },
+      { day: 3, title: "Chattra to Vasudhara Falls camp", altitude: 3800, hours: 5, description: "Trek past the thundering Vasudhara Falls (about 400 ft) and into the wide alpine valley. First views of the pass ahead." },
       { day: 4, title: "Vasudhara to Lakhmandal camp", altitude: 4200, hours: 6, description: "Climb through boulder fields and glacial moraine with Mana Parvat and Balakun peaks towering above." },
       { day: 5, title: "Lakhmandal to Mana Pass Base Camp", altitude: 4800, hours: 5, description: "Enter the restricted zone. Trek across glacial moraines to base camp with panoramic views of the pass and Tibetan Plateau beyond." },
       { day: 6, title: "Summit Mana Pass (5,616m) and descend", altitude: 5616, hours: 10, description: "The big day. Cross the 5,616m pass, with views into Tibet and the old trade route below. Descend to Lakhmandal." },
