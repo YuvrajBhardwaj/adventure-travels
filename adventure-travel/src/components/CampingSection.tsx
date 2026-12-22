@@ -8,43 +8,10 @@ import CardSlideshow from "./CardSlideshow";
 import ContactPopup from "./ContactPopup";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
+import { CAMPS } from "@/data/camps";
 import { cn } from "@/lib/utils";
 
 const HERO_IMAGE = "/assets/camping/camp-12.jpg";
-
-/* Real camp photos (local, compressed). camp-NN doubles as popup gallery material. */
-const CAMPS = [
-  {
-    name: "Auli",
-    points: "Mountain camping • Stargazing • Bonfire • Nature walks",
-    image: "/assets/camping/camp-06.jpg",
-    gallery: ["/assets/camping/camp-06.jpg", "/assets/camping/camp-05.jpg", "/assets/camping/camp-07.jpg"],
-  },
-  {
-    name: "Joshimath",
-    points: "Our base town • Garhwali villages • Narsingh temple",
-    image: "/assets/camping/camp-01.jpg",
-    gallery: ["/assets/camping/camp-01.jpg", "/assets/camping/camp-02.jpg", "/assets/camping/camp-03.jpg"],
-  },
-  {
-    name: "Tapovan",
-    points: "Quiet camps • Himalayan views • Local villages",
-    image: "/assets/camping/camp-04.jpg",
-    gallery: ["/assets/camping/camp-04.jpg", "/assets/camping/camp-10.jpg", "/assets/camping/camp-09.jpg"],
-  },
-  {
-    name: "Niti Valley",
-    points: "Remote landscapes • High Himalayan villages • Near the Tibet border",
-    image: "/assets/camping/camp-11.jpg",
-    gallery: ["/assets/camping/camp-11.jpg", "/assets/camping/camp-08.jpg", "/assets/camping/camp-07.jpg"],
-  },
-  {
-    name: "Malari",
-    points: "Raw Himalayan scenery • Remote villages",
-    image: "/assets/camping/camp-02.jpg",
-    gallery: ["/assets/camping/camp-02.jpg", "/assets/camping/camp-09.jpg", "/assets/camping/camp-05.jpg"],
-  },
-];
 
 /* Every photo, for the "moments" filmstrip. */
 const ALL_MOMENTS = [
@@ -86,6 +53,7 @@ const FILM_CROPS = ["h-64 w-44", "h-64 w-72", "h-64 w-56", "h-64 w-44", "h-64 w-
 const lightboxControl =
   "absolute z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/40 text-white/80 transition-colors duration-150 ease-out hover:bg-black/60 hover:text-white";
 
+/** The body of /camping: the photo header (the page's h1), the places, and photos from our camps. */
 export default function CampingSection() {
   const [selected, setSelected] = useState<Camp | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -114,20 +82,19 @@ export default function CampingSection() {
 
   return (
     <section className="relative bg-background">
-      {/* Full-bleed photo band with one big line */}
-      <div className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-navy-deep text-white md:min-h-[44rem]">
+      {/* Framed photo header with one big line */}
+      <div className="frame relative isolate flex min-h-[34rem] items-end overflow-hidden bg-navy-deep text-white md:min-h-[44rem]">
         <SmartImage
           src={HERO_IMAGE}
-          alt="Tent camped under Himalayan stars"
+          alt="Lit tents below a snow-streaked ridge at dusk"
           className="absolute inset-0 z-0 h-full w-full object-cover"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-navy-deep/10" />
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 md:pb-16 lg:px-8">
-          <p className="sr-only">Camping</p>
           <FadeUp>
-            <h2 className="max-w-4xl font-heading text-5xl font-medium leading-[1.0] tracking-[-0.03em] sm:text-6xl lg:text-8xl">
-              Tent camps in five Himalayan villages
-            </h2>
+            <h1 className="max-w-4xl font-heading text-5xl font-medium leading-[1.0] tracking-[-0.03em] sm:text-6xl lg:text-8xl">
+              Tent camps in five Himalayan places
+            </h1>
             <p className="mt-5 max-w-xl font-heading text-xl font-normal text-white/90 sm:text-2xl">
               Local food, short walks and starry skies.
             </p>
@@ -136,38 +103,34 @@ export default function CampingSection() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-section sm:px-6 lg:px-8">
         {/* Editorial two-column: what we do and why (left), where (right) */}
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <FadeUp className="min-w-0 lg:col-span-5">
             <p className="text-lg leading-relaxed text-foreground/80 sm:text-xl">
-              From the slopes of Auli and forests around Joshimath to the remote landscapes of Tapovan, Niti Valley and
-              Malari, we run tent camps there.
+              No trek needed. We set up tent camps on the slopes of Auli, in the forests around Joshimath, and further out in
+              Tapovan, the Niti Valley and Malari.
             </p>
             <Button size="lg" onClick={() => setSelected(GENERAL_ENQUIRY)} className="mt-6 px-6">
-              Explore Camping
+              Ask about a camp
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3" />
               </svg>
             </Button>
 
             <div className="mt-14 border-t border-foreground/15 pt-8">
-              <p className="sr-only">Why camp with us</p>
-              <h3 className="font-heading text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground">
+              <h2 className="font-heading text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground">
                 Tapovan, Niti Valley and Malari get few visitors.
-              </h3>
+              </h2>
               <p className="mt-5 text-base leading-relaxed text-muted">
-                These villages see few visitors.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-muted">
-                Himalayan Arc Adventure plans camps in lesser-explored Himalayan places, with local exploration, short
-                hikes, nature, photography, good food and a bit of adventure.
+                The valleys beyond Joshimath run up towards the Tibet border. Days there are short hikes, village walks and
+                photography; evenings are hot food and very dark skies.
               </p>
             </div>
           </FadeUp>
 
           <FadeUp delay={0.05} className="min-w-0 lg:col-span-7">
-            <h3 className="font-heading text-2xl font-medium tracking-[-0.015em] text-foreground sm:text-3xl">Choose Your Mountain</h3>
+            <h2 className="font-heading text-2xl font-medium tracking-[-0.015em] text-foreground sm:text-3xl">Choose your mountain</h2>
 
             {/* Phones and tablets: camp photo cards you swipe; each opens photos and the enquiry form */}
             <SwipeRail label="Camps" className="mt-6 lg:hidden">
@@ -254,11 +217,11 @@ export default function CampingSection() {
       </div>
 
       {/* Real moments, shot on our camps: a filmstrip with mixed crops, bleeding off both edges */}
-      <div className="border-t border-foreground/10 bg-card py-14 md:py-20">
+      <div className="frame overflow-hidden bg-card py-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeUp>
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h3 className="font-heading text-3xl font-medium tracking-[-0.02em] text-foreground sm:text-4xl">Moments from our camps</h3>
+              <h2 className="font-heading text-3xl font-medium tracking-[-0.02em] text-foreground sm:text-4xl">Moments from our camps</h2>
               <p className="font-nav text-sm text-muted">Shot by our teams. No stock photos.</p>
             </div>
           </FadeUp>

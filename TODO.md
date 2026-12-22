@@ -75,6 +75,13 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] Before about 1,000 customers: move admin search into the database (the lists load at most 500 bookings per type and 1,000 customers).
 
 ## 4. Decisions and content from you
+**What would make buyers choose us (22 Dec 2026)**
+- [ ] **Reviews: the biggest gap.** Trek The Himalayas shows many customer reviews on its trek pages; we show none. Ask past customers for Google reviews and send Claude the profile link and any quotes you may publish.
+- [ ] **Camping:** a starting price, the months each camp runs and the group size for Auli, Joshimath, Tapovan, Niti and Malari. /camping says "we quote each one" until then, and describes camp comforts from the trek FAQ: confirm they apply.
+- [ ] **Snowboard and backcountry courses:** does the price include stay and meals? The ski courses list both prices; these show one.
+- [ ] **GST:** checkout charges the listed price and adds no tax line, but the refund terms say "5% GST is non-refundable". Is GST included in the listed price? If yes, we can say "GST included", a clear edge over Indiahikes and Trek The Himalayas, which add 5%.
+- [ ] **Trek leaders:** names, photos and certificates to publish.
+
 **Treks and prices**
 - [ ] **Kuari Pass and Pangarchula itineraries:** both start and end with the Rishikesh ↔ Joshimath drive (Kuari 5 days, Pangarchula 6), which only the Rishikesh/Haridwar/Dehradun package includes. How many days do the Joshimath-only packages run?
 - [ ] **The other Joshimath treks:** day 1 of 5 itineraries is still "Drive Rishikesh to Joshimath" while the price is "Joshimath to Joshimath". Is that drive included, extra, or on request? Which treks get a Rishikesh/Haridwar/Dehradun package, and at what price?

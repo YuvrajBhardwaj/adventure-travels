@@ -17,6 +17,15 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **22 Dec 2026 · Clearer reasons to choose us, for treks, Snow School and camping** (branch `claude/project-thread-d5esrm`, uncommitted; owner: "think how a user would review our site ... make our products stand out"). No prices, booking or payment logic changed. Everything shown comes from facts already on the site.
+  - **Visitors (home):** "Six questions for any trekking company" replaces the old reasons section: price, dates, group size, who leads, changing dates and safety, each answered plainly with a link (cards to swipe on phones). A camping band links to the new /camping page. "Read before you go" links to our real guides instead of story cards that opened product pages.
+  - **Visitors (/treks):** each trek says "Open now, starts any day" or "Opens 1 Mar". Quick picks: good this month, my first trek, 3 days or less, under Rs.10,000.
+  - **Visitors (trek pages):** the overview opens with "Is this trek for you?" (go for it if / talk to us first if, plus a gentler trek) and "What Rs.X covers" beside what you pay for separately. Repeated facts sit behind "Show more facts" on phones.
+  - **Visitors (Snow School):** the "No snow, no loss" promise, until now only in the terms, is on the home page, /courses and course pages. /courses compares all five courses.
+  - **Visitors (/camping, new):** the five camps, what a night in camp is like, and how to plan one. The navbar and footer link to it.
+  - **Corrected claims:** acclimatisation or buffer days are promised only where the itinerary has one; "Free cancellation" on courses is now "Full refund up to 20 days before".
+  - **Code:** new `bookingAnswers.ts`, `camps.ts`, `SeasonNow`, `CampingBand`, `NoSnowNote`, `CourseCompare`, `useToday`, `seasonStatus()` (`departures.ts`), `longestTrekDay()` (`trekPackage.ts`) and `buyerInfo.test.ts`. Backend: none.
+
 - **19 Dec 2026 · Shorter trek reservation form; liquid glass tab pills** (branch `claude/project-thread-fov8kt`; owner: "continue" then "tabs transition liquid glass ni h sare tabs ko kro even navigation ko bi nd double triple ko bi"). No booking or payment logic changed.
   - **Visitors (trek reservation form):** two short cards, "Your trip" (start date and a −/+ group stepper side by side, package or room, nationality) and "Your details" (name, WhatsApp phone, email). The note is folded behind "+ Add a note". The submit button is lime. About 110px shorter on phones.
   - **Visitors (tabs):** every sliding tab highlight is now a glass pill with a lit top edge and soft shadow that springs to the new tab: trek and course section tabs, the Triple/Double occupancy switch, course tier switch, the desktop nav hover, the Treks menu filters, the /treks grid/list switch and the home finder. Snow School pills are icy blue. New utilities `glass-pill` (dark), `glass-pill-frost` (white) and `glass-pill-clear` (over dark glass) in `globals.css`; they carry no backdrop blur because Chromium drops blurred children inside the masked tab rows.

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import NationalityField from "@/components/NationalityField";
+import NoSnowNote from "@/components/NoSnowNote";
 import Link from "@/components/Link";
 import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { motion, useAnimate, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -630,6 +631,7 @@ export default function CourseDetailClient({ course }: Props) {
                   {course.milestones && course.milestones.length > 0 && (
                     <SkillTrack items={course.milestones} duration={course.duration} />
                   )}
+                  <NoSnowNote className="mb-10" />
                   <div>
                     <h2 className={cn(PANEL_H2, "mb-4")}>About This Course</h2>
                     <p className="mb-8 text-base leading-relaxed text-slate-600">{course.description}</p>
@@ -1276,8 +1278,8 @@ export default function CourseDetailClient({ course }: Props) {
                 {[
                   { d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z", label: "Certified instruction" },
                   { d: INC_ICONS.equipment, label: "All equipment included" },
-                  { d: INC_ICONS.bed, label: "Accommodation & meals" },
-                  { d: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5", label: "Free cancellation" },
+                  { d: INC_ICONS.bed, label: tiers.length === 0 || stay === "full" ? "Accommodation & meals" : "Training only: add stay and meals above" },
+                  { d: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5", label: "Full refund up to 20 days before" },
                 ].map((b) => (
                   <div key={b.label} className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2 ring-1 ring-slate-100">
                     <svg className="h-4 w-4 text-sky-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={b.d} /></svg>
