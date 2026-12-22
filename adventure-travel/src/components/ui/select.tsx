@@ -19,7 +19,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       <select
         ref={ref}
         aria-invalid={invalid || props["aria-invalid"] || undefined}
-        className={cn(fieldClasses, "h-11 cursor-pointer appearance-none pr-10 dark:[&>option]:bg-navy", className)}
+        className={cn(fieldClasses, "h-11 cursor-pointer appearance-none truncate pr-10 dark:[&>option]:bg-navy", className)}
         {...props}
       >
         {children}

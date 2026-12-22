@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import Price from "@/components/Price";
+import Price, { TripTotal } from "@/components/Price";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -166,6 +166,7 @@ export function TourEnquiry({ tourName, packages, offer }: { tourName: string; p
           </div>
         )}
         <NationalityField id="enq-nationality" />
+        {pkg && pkg.price !== null && <TripTotal inr={pkg.price} groupSize={form.travellers} />}
         <div>
           <Label htmlFor="enq-message">Message (optional)</Label>
           <Textarea id="enq-message" rows={3} value={form.message} onChange={set("message")} />

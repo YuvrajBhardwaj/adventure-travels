@@ -70,7 +70,7 @@ import NoPhoto from "@/components/NoPhoto";
 import WallpaperCarousel, { type WallpaperSlide } from "@/components/WallpaperCarousel";
 import DetailGallery from "@/components/DetailGallery";
 import MediaViewer from "@/components/MediaViewer";
-import Price, { PriceNote } from "@/components/Price";
+import Price, { PriceNote, TripTotal, usePriceText } from "@/components/Price";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -82,7 +82,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DURATION, EASE, SPRING, transition } from "@/lib/motion";
-import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
+import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL, markTabsEnd } from "@/components/ui/section-tabs";
 // The site's one difficulty palette (also used by QuickInfoModal and the trek cards).
 import { DIFFICULTIES, DIFFICULTY_COLORS, DIFFICULTY_INK, treks } from "@/data/treks";
 
@@ -142,6 +142,17 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
     name: "", email: "", phone: "", date: "", groupSize: "1", message: "",
     sharing: priceOptions(trek)?.[0].label ?? "",
   });
+  // The option picked (form, sidebar or package cards) sets the price and pickup town shown everywhere.
+  const options = priceOptions(trek);
+  const chosen = options?.find((o) => o.label === bookingForm.sharing);
+  const chosenPkg = trek.packages?.find((p) => p.label === bookingForm.sharing);
+  const chosenTrek = useMemo(
+    () => ({ ...trek, price: chosen?.price ?? trek.price, startsFrom: chosenPkg?.from ?? trek.startsFrom }),
+    [trek, chosen?.price, chosenPkg?.from]
+  );
+  const people = Number(bookingForm.groupSize) || 1; // "10+" is quoted, so it shows the per-person price
+  // "From" only until the visitor starts choosing.
+  const choosing = activeTab === "Make Reservation" || people > 1 || (!!chosen && chosen.label !== options![0].label);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const dates = useDepartures(trek);
@@ -328,7 +339,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
       <div className="max-w-7xl mx-auto px-4 pt-8 pb-28 sm:px-6 lg:px-8 lg:pb-16">
         {/* Sticky section tabs: a floating bar inside the content edges (see ui/section-tabs) */}
         <div className={SECTION_TABS_BAR}>
-          <div className={SECTION_TABS_SCROLL}>
+          <div className={SECTION_TABS_SCROLL} onScroll={markTabsEnd}>
             <div role="tablist" aria-label="Trek details" className="flex min-w-max gap-0.5">
               {TABS.map((tab, index) => (
                 <button
@@ -369,7 +380,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
             <div id="trek-tabpanels" className="scroll-mt-36">
               {TABS.map((tab, index) => (
                 <TabPanel key={tab} index={index} active={activeTab === tab} reduceMotion={!!shouldReduceMotion}>
-                  {tab === "Overview" && <OverviewTab trek={trek} onNav={goToTab} />}
+                  {tab === "Overview" && <OverviewTab trek={trek} chosenTrek={chosenTrek} option={chosen?.label} onNav={goToTab} />}
                   {tab === "Dates" && <DatesTab trek={trek} dates={dates} onRegister={registerForDate} />}
                   {tab === "Itinerary" && (
                     <ItineraryTab
@@ -384,7 +395,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
                   {tab === "T&C" && <TermsConditions />}
                   {tab === "Photo Gallery" && <GalleryTab trek={trek} />}
                   {tab === "Scholarships" && <ScholarshipsTab trek={trek} />}
-                  {tab === "What's Included" && <IncludedTab trek={trek} onNav={goToTab} />}
+                  {tab === "What's Included" && <IncludedTab trek={chosenTrek} onNav={goToTab} />}
                   {tab === "Packing List" && <PackingListTab />}
                   {tab === "Make Reservation" && (
                     <ReservationTab
@@ -420,6 +431,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
                 onContact={() => setShowContact(true)}
                 onNav={(tab) => goToTab(tab)}
                 selected={bookingForm.sharing}
+                people={people}
                 onSelect={(sharing) => setBookingForm((form) => ({ ...form, sharing }))}
                 onChoose={(sharing) => {
                   setBookingForm((form) => ({ ...form, sharing }));
@@ -448,9 +460,13 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
         style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="flex items-center gap-2 p-2">
-          <div className="min-w-0 flex-shrink-0 pl-2 leading-tight">
-            <div className="text-[11px] leading-none text-white/70">From</div>
-            <div className="mt-1 text-[17px] font-bold leading-none tabular-nums text-white"><Price inr={trek.price} /></div>
+          <div className="min-w-[6.5rem] shrink-[99] pl-2 leading-tight">
+            <div className="truncate text-[11px] leading-[1.2] text-white/80">
+              {!choosing ? "From" : people > 1 ? `Total for ${people} people` : (chosen?.label ?? "Per person")}
+            </div>
+            <div className="mt-0.5 whitespace-nowrap text-[17px] font-bold leading-none tabular-nums text-white">
+              <Price inr={chosenTrek.price * people} />
+            </div>
           </div>
           <Button
             variant="ghost"
@@ -557,6 +573,8 @@ function PackagePicker({
               {s === sharing && (
                 <motion.span
                   layoutId={reduceMotion ? undefined : "occupancy-pill"}
+                  // Slide only on a new choice, not when the price block above changes height.
+                  layoutDependency={sharing}
                   transition={SPRING.pill}
                   aria-hidden
                   className="glass-pill absolute inset-0 -z-10 rounded-full"
@@ -601,6 +619,12 @@ function PackagePicker({
   );
 }
 
+/** "Joshimath to Joshimath", or "Pickup and drop: …" when the package has several pickup towns. */
+function routeText(from?: string) {
+  if (!from) return undefined;
+  return /,| or /.test(from) ? `Pickup and drop: ${from}` : `${from} to ${from}`;
+}
+
 function BookingCard({
   trek,
   dates,
@@ -608,6 +632,7 @@ function BookingCard({
   onContact,
   onNav,
   selected,
+  people,
   onSelect,
   onChoose,
 }: {
@@ -617,6 +642,8 @@ function BookingCard({
   onContact: () => void;
   onNav: (tab: Tab) => void;
   selected: string;
+  /** Group size in the reservation form; above 1 the card adds the total. */
+  people: number;
   onSelect: (sharing: string) => void;
   onChoose: (sharing: string) => void;
 }) {
@@ -624,9 +651,7 @@ function BookingCard({
   const chosen = priceOptions(trek)?.find((o) => o.label === selected);
   const chosenPkg = trek.packages?.find((p) => p.label === selected);
   const shownPrice = chosen?.price ?? trek.price;
-  const shownRoute = chosenPkg
-    ? /,| or /.test(chosenPkg.from) ? `Pickup and drop: ${chosenPkg.from}` : `${chosenPkg.from} to ${chosenPkg.from}`
-    : priceRoute(trek);
+  const shownRoute = routeText(chosenPkg?.from ?? trek.startsFrom);
   // Ratings removed from UI until verified review collection exists.
 
   // Kept after closing (open: false) so the dialog can animate out with its content.
@@ -690,6 +715,11 @@ function BookingCard({
             </p>
           )}
           {chosen && priceOptions(trek)!.length > 1 && <p className="mt-2 text-xs text-muted">{chosen.label}</p>}
+          {people > 1 && (
+            <p className="mt-2 text-sm font-semibold text-foreground">
+              <Price inr={shownPrice * people} /> total for {people} people
+            </p>
+          )}
           <PriceNote inr={shownPrice} className="mt-2 text-muted" />
         </div>
       </div>
@@ -1029,8 +1059,9 @@ function QuickInfo({ trek }: { trek: Trek }) {
  * "Is this trek for you?": an honest yes / not yet, worked out from the trek's own data, so people
  * can rule a trek out as easily as in. Then the price: what it covers and what they pay elsewhere.
  */
-function FitAndPrice({ trek, onNav }: { trek: Trek; onNav: (tab: Tab) => void }) {
-  const pkg = getTrekPackage(trek);
+function FitAndPrice({ trek, chosenTrek, option, onNav }: OverviewProps) {
+  const pkg = getTrekPackage(chosenTrek);
+  const route = routeText(chosenTrek.startsFrom);
   const hard = longestTrekDay(trek);
   const experienced = needsExperience(trek);
   const altitude = `${trek.maxAltitude.toLocaleString("en-IN")} m`;
@@ -1096,10 +1127,10 @@ function FitAndPrice({ trek, onNav }: { trek: Trek; onNav: (tab: Tab) => void })
 
       <section aria-labelledby="price-h" className="p-5 sm:p-6">
         <h3 id="price-h" className={h3}>
-          What <Price inr={trek.price} /> covers
+          What <Price inr={chosenTrek.price} /> covers
         </h3>
         <p className="mt-1.5 text-sm text-muted">
-          Per person{priceRoute(trek) ? `, ${priceRoute(trek)}` : ""}. Checkout adds nothing to the trek fee.
+          Per person{option ? `, ${option}` : ""}{route ? `. ${route}` : ""}. Checkout adds nothing to the trek fee.
         </p>
         <div className="mt-4 grid gap-6 sm:grid-cols-2 sm:gap-8">
           <div>
@@ -1119,12 +1150,21 @@ function FitAndPrice({ trek, onNav }: { trek: Trek; onNav: (tab: Tab) => void })
   );
 }
 
-function OverviewTab({ trek, onNav }: { trek: Trek; onNav: (tab: Tab) => void }) {
+interface OverviewProps {
+  trek: Trek;
+  /** The trek with the picked option's price and pickup town. */
+  chosenTrek: Trek;
+  /** The picked option's label, when the trek has options. */
+  option?: string;
+  onNav: (tab: Tab) => void;
+}
+
+function OverviewTab({ trek, chosenTrek, option, onNav }: OverviewProps) {
   return (
     <div>
       <h2 className="mb-3 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">About this trek</h2>
       <p className="mb-6 max-w-prose text-base leading-relaxed text-slate-600 sm:text-lg">{trek.blurb}</p>
-      <FitAndPrice trek={trek} onNav={onNav} />
+      <FitAndPrice trek={trek} chosenTrek={chosenTrek} option={option} onNav={onNav} />
       <h3 className="mb-4 font-heading text-2xl font-semibold tracking-[-0.015em] text-foreground">Good to know</h3>
       <QuickInfo trek={trek} />
     </div>
@@ -1893,6 +1933,8 @@ function ReservationTab({
   const [sent, setSent] = useState(false);
   const [showNote, setShowNote] = useState(false);
   const [minDate, setMinDate] = useState("");
+  const priceText = usePriceText();
+  const unitPrice = priceOptions(trek)?.find((o) => o.label === form.sharing)?.price ?? trek.price;
 
   // Set the date floor client-side only, to avoid a hydration mismatch at midnight.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -2041,14 +2083,15 @@ function ReservationTab({
           {trek.packages && (
             <div className="mt-4">
               <Label htmlFor="res-sharing">Package</Label>
-              <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
+              {/* "sharing" is dropped from the wording so the price fits in the closed box on phones. */}
+              <Select id="res-sharing" className="max-[359px]:pr-8 max-[359px]:text-[13px]" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
                 {trek.packages.map((p) => (
-                  <option key={p.label} value={p.label}>{p.label}</option>
+                  <option key={p.label} value={p.label}>{`${p.label.replace(/ sharing$/i, "")} · ${priceText(p.price)}`}</option>
                 ))}
               </Select>
               {(() => {
                 const picked = trek.packages.find((p) => p.label === form.sharing);
-                return picked ? <p className="mt-1.5 text-xs text-muted"><Price inr={picked.price} /> per person</p> : null;
+                return picked ? <p className="mt-1.5 text-xs text-muted">{picked.sharing && `${picked.sharing}. `}Pickup and drop: {picked.from}</p> : null;
               })()}
             </div>
           )}
@@ -2057,16 +2100,17 @@ function ReservationTab({
               <Label htmlFor="res-sharing">Room sharing</Label>
               <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
                 {trek.roomSharing.map((r) => (
-                  <option key={r.label} value={r.label}>{r.label} ({r.perRoom} per room)</option>
+                  <option key={r.label} value={r.label}>{`${r.label} · ${priceText(r.price)}`}</option>
                 ))}
               </Select>
               {(() => {
                 const picked = trek.roomSharing.find((r) => r.label === form.sharing);
-                return picked ? <p className="mt-1.5 text-xs text-muted"><Price inr={picked.price} /> per person</p> : null;
+                return picked ? <p className="mt-1.5 text-xs text-muted">{picked.perRoom} people per room</p> : null;
               })()}
             </div>
           )}
           <NationalityField id="res-nationality" className="mt-4" />
+          <TripTotal inr={unitPrice} groupSize={form.groupSize} className="mt-4" />
         </div>
 
         <div role="group" aria-labelledby="res-details" className={FORM_GROUP}>

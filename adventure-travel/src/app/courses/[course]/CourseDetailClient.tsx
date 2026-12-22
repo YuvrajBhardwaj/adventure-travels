@@ -17,7 +17,7 @@ import { videoPoster } from "@/lib/videoPoster";
 import ShareButton from "@/components/ShareButton";
 import SmartImage from "@/components/SmartImage";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
-import Price, { PriceNote } from "@/components/Price";
+import Price, { PriceNote, TripTotal } from "@/components/Price";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,7 +29,7 @@ import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui
 import { SPRING, transition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import Snowfall from "@/components/Snowfall";
-import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
+import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL, markTabsEnd } from "@/components/ui/section-tabs";
 import { BrandIcon } from "@/components/BrandIcon";
 import StartDatePicker from "@/components/StartDatePicker";
 import ItineraryTerms from "@/components/ItineraryTerms";
@@ -342,6 +342,7 @@ export default function CourseDetailClient({ course }: Props) {
   const [stay, setStay] = useState<"base" | "full">("base");
   const selectedTier = tiers.find((t) => t.id === tierId) ?? tiers[0];
   const total = selectedTier ? (stay === "full" ? selectedTier.priceFull : selectedTier.priceBase) : course.price;
+  const people = Number(bookingForm.groupSize) || 1;
   const packages = tiers.flatMap((t) => (["base", "full"] as const).map((s) => ({ tier: t, stay: s })));
   // "13 nights", read from the course's own Accommodation line so the cards can't disagree with it.
   const nights = course.inclusions?.find((i) => i.icon === "bed")?.description.match(/\d+ nights/)?.[0] ?? "Auli stay";
@@ -589,7 +590,7 @@ export default function CourseDetailClient({ course }: Props) {
           <div className="min-w-0 flex-1">
             {/* Tab Navigation */}
             <div className={SECTION_TABS_BAR}>
-              <div className={SECTION_TABS_SCROLL}>
+              <div className={SECTION_TABS_SCROLL} onScroll={markTabsEnd}>
               <div role="tablist" aria-label="Course details" className="flex min-w-max gap-0.5">
                 {TAB_LIST.map((t, i) => (
                   <button
@@ -1085,6 +1086,7 @@ export default function CourseDetailClient({ course }: Props) {
                         </div>
                       </div>
                       <NationalityField id="cb-nationality" />
+                      <TripTotal inr={total} groupSize={bookingForm.groupSize} />
                       <div>
                         <Label htmlFor="cb-msg">Message (optional)</Label>
                         <Textarea
@@ -1238,9 +1240,9 @@ export default function CourseDetailClient({ course }: Props) {
       >
         <div className="flex items-center gap-2 p-2">
           <div className="min-w-0 flex-shrink-0 pl-2">
-            <div className="text-[11px] leading-none text-slate-600">{selectedTier ? (stay === "full" ? "With stay" : "No stay") : "From"}</div>
+            <div className="text-[11px] leading-none text-slate-600">{people > 1 ? `Total for ${people} people` : selectedTier ? (stay === "full" ? "With stay" : "No stay") : "Per person"}</div>
             <div className="text-lg font-bold leading-tight tabular-nums text-forest-deep">
-              <Price inr={total} />
+              <Price inr={total * people} />
             </div>
           </div>
           <a
