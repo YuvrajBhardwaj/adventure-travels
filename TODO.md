@@ -114,7 +114,8 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] Booking-boost ideas: sticky Pay bar on phones, WhatsApp on every trek card, a balance-due banner on the dashboard, a trust line under the hero buttons. Say which to build.
 
 ## 5. Off-site (You)
-- [ ] **You: finish Google Analytics:** accept Google's terms for the Analytics account under himalayanarcadventure@gmail.com. **Dev:** then create the web stream, turn Enhanced measurement off, and put its Measurement ID in `GA_ID` (`adventure-travel/src/lib/analytics.ts`). (22 Dec: the code is ready and stays off until then.)
+- [x] ~~**You: finish Google Analytics**~~ (22 Dec: account and web stream created under himalayanarcadventure@gmail.com, Enhanced measurement off, Measurement ID in the code.) It starts collecting once PR 21 is merged.
+- [ ] **You:** after PR 21 is live, open the site, tap "Allow", and check that Analytics → Realtime shows your visit.
 - [ ] **You or Claude:** a few days after GA is live, mark `generate_lead`, `booking_request` and `purchase` as key events, and link Search Console to the property.
 - [ ] **You:** add `utm_` tags to links in Instagram and YouTube posts (example in `adventure-travel/docs/seo/google-analytics.md`).
 - [ ] **You: after the 26 Nov Google description is deployed**, Search Console → URL Inspection → home page → Request indexing, so the new search snippet shows sooner.

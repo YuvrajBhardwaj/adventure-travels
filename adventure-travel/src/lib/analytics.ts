@@ -21,7 +21,7 @@ export const isAdminPath = (pathname: string) => pathname === "/admin" || pathna
 // domain, and never on /admin. Setup and event list: docs/seo/google-analytics.md.
 
 /** The GA4 web stream's Measurement ID (public, not a secret). Empty = Google Analytics is off. */
-export const GA_ID: string = "";
+export const GA_ID: string = "G-CKRFH98HVQ";
 
 const CAMPAIGN = /^utm_(source|medium|campaign|term|content|id)$/;
 

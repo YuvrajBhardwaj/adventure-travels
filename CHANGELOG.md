@@ -22,7 +22,7 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
     - A small bar asks whether we may use Google Analytics cookies. Nothing loads from Google before "Allow". "Cookie choices" in the footer and on /privacy reopens it, and /privacy describes it.
     - Courses, tours and guides get a share button like treks have. Phones open their own share sheet; computers get WhatsApp, Facebook, email and copy link.
     - Trek, course and tour heroes send phones the 800px photo when it is sharp enough, wait before loading the next slide, and /treks no longer downloads its hidden slideshow on phones.
-  - **Business:** GA4 records page views, enquiries (WhatsApp, phone, email), sign-ups, booking requests, checkouts and payments with the rupee amount. No names, phones, emails or messages are sent. Settings and event list: `adventure-travel/docs/seo/google-analytics.md`.
+  - **Business:** GA4 (property G-CKRFH98HVQ, under himalayanarcadventure@gmail.com) records page views, enquiries (WhatsApp, phone, email), sign-ups, booking requests, checkouts and payments with the rupee amount. No names, phones, emails or messages are sent. Settings and event list: `adventure-travel/docs/seo/google-analytics.md`.
   - **Search and sharing:** the sitemap no longer claims every page changed on each deploy; guides carry their published date; "How to Reach Joshimath" has a description that fits and its own 1200×630 share image; `lang="en-IN"`; the web app manifest uses the current brand colour and name.
   - **Code:** `src/lib/analytics.ts`, `GoogleAnalytics.tsx`, `ShareButton.tsx`, `WallpaperCarousel.tsx` (`sizes`, `hiddenOnPhones`), `vercel.json` (Content-Security-Policy allows Google Analytics). No database, API or environment variable changes.
 
