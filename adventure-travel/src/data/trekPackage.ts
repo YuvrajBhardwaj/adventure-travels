@@ -54,7 +54,10 @@ export function getTrekPackage(trek: Trek, opts: { lastDayMeals?: boolean } = {}
     "Daily medical and safety check-ups on the trail",
     "First-aid kit and group camping equipment",
   ];
-  if (trek.maxAltitude > 3000) included.push("Acclimatization time built into the itinerary");
+  // Only promised when the itinerary really has such a day; most short treks don't.
+  if (trek.itinerary.some((d) => /acclimati|buffer|rest day/i.test(`${d.title} ${d.description}`))) {
+    included.push("A rest, acclimatization or buffer day, as marked in the itinerary");
+  }
   if (demanding) included.push("Gamow bag and pulse oximeter carried with the team");
 
   const excluded = [
@@ -73,4 +76,10 @@ export function getTrekPackage(trek: Trek, opts: { lastDayMeals?: boolean } = {}
   }
 
   return { facts, included, excluded };
+}
+
+/** The hardest day on foot. Drive days say "drive" or give a road distance of 100 km or more. */
+export function longestTrekDay(trek: Trek) {
+  const onFoot = trek.itinerary.filter((d) => /\btrek\b/i.test(d.title) || !/\bdrive\b|\d{3} km/i.test(d.title));
+  return onFoot.reduce((max, d) => (d.hours > max.hours ? d : max), onFoot[0] ?? trek.itinerary[0]);
 }

@@ -8,6 +8,7 @@ import SmartImage from "./SmartImage";
 import CardSlideshow from "./CardSlideshow";
 import { SwipeRail, RailItem } from "./SwipeRail";
 import Price from "@/components/Price";
+import NoSnowNote from "./NoSnowNote";
 
 // Facts for the glacier-glass strip on the photo; all from the course data.
 const FROM_PRICE = Math.min(...courses.map((c) => c.price));
@@ -52,9 +53,10 @@ export default function SnowSchool() {
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <p className="text-base leading-relaxed text-foreground/75 sm:text-lg">
-              Skiing, snowboarding, and backcountry courses under Nanda Devi. Certified instructors, 6:1 ratios, and a
-              completion certificate.
+              Ski, snowboard and backcountry courses facing Nanda Devi. Learn from zero in seven days, with equipment
+              included.
             </p>
+            <NoSnowNote className="mt-5" />
             <Link
               href="/courses"
               className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-700 underline decoration-secondary decoration-2 underline-offset-[6px] transition-colors duration-150 ease-out hover:text-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"

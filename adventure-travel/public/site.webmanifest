@@ -1,11 +1,11 @@
 {
   "name": "Himalayan Arc Adventure",
-  "short_name": "HAAdventure",
-  "description": "Premium Himalayan Adventures in Uttarakhand & Himachal Pradesh",
+  "short_name": "Himalayan Arc",
+  "description": "Guided Himalayan treks in Uttarakhand and Himachal Pradesh, and a ski and snowboard school in Auli",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#10B981",
+  "theme_color": "#12382A",
   "icons": [
     {
       "src": "/favicon.png",

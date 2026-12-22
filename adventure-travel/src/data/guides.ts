@@ -35,6 +35,8 @@ export interface Guide {
   imageAlt?: string;
   /** Trek the guide is about; its page links back here. */
   trekSlug?: string;
+  /** The day it first went live. */
+  published: string;
   updated: string;
   sections: GuideSection[];
 }
@@ -78,6 +80,7 @@ const KUARI: Guide = {
   image: kuari.image,
   imageAlt: "Trekkers on the Kuari Pass trail above Joshimath",
   trekSlug: kuari.slug,
+  published: "2026-11-25",
   updated: "2026-11-25",
   sections: [
     {
@@ -231,13 +234,14 @@ const JOSHIMATH: Guide = {
   title: "How to Reach Joshimath",
   titleDetails: ["Air, Train, Road"],
   description:
-    `How to reach Joshimath (${m(JOSHIMATH_ALT)} m), the base for Auli and treks like Kuari Pass: nearest airport and railway, the 245–270 km road from Rishikesh, and our pickup packages.`,
+    `How to reach Joshimath (${m(JOSHIMATH_ALT)} m), the base for Auli and treks like Kuari Pass: nearest airport and railway, the road from Rishikesh, and our pickup packages.`,
   summary:
     `Joshimath is a hill town at ${m(JOSHIMATH_ALT)} m (${ft(JOSHIMATH_ALT)} ft) in Chamoli district, Uttarakhand, and the base for Auli and for treks such as Kuari Pass. ` +
     "There's no airport or railway in Joshimath itself: you come by road from Rishikesh, Haridwar or Dehradun, 245–270 km and about 9–10 hours up the Alaknanda valley. " +
     "The nearest airport is Jolly Grant (Dehradun) and the nearest railhead is Dehradun.",
   image: "/assets/tours/auli/IMG_3961.jpg",
   imageAlt: "Snow slopes and peaks at Auli above Joshimath",
+  published: "2026-11-25",
   updated: "2026-11-25",
   sections: [
     {

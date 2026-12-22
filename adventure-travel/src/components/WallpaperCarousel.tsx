@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { animate, motion, AnimatePresence, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { DURATION, EASE, SPRING } from "@/lib/motion";
 import { project, rubberband } from "@/lib/gesture";
 import { cn } from "@/lib/utils";
+import { photoSrcSet } from "@/components/SmartImage";
 
 export interface WallpaperSlide {
   src: string;
@@ -16,6 +17,8 @@ export interface WallpaperSlide {
 }
 
 const SLIDE_MS = 5500;
+/** When the next photo starts loading, counted from the current one appearing. */
+const WARM_MS = 2500;
 /** Ambient photo crossfade (contracts/motion.md allows ~1.2s for slideshows). */
 const CROSSFADE_S = 1.2;
 /** Round control: a 44px hit area around a 32px glass circle. */
@@ -41,6 +44,8 @@ export default function WallpaperCarousel({
   controls = "bottom",
   controlsClassName,
   fallback,
+  sizes = "100vw",
+  hiddenOnPhones = false,
   children,
 }: {
   slides: WallpaperSlide[];
@@ -53,6 +58,10 @@ export default function WallpaperCarousel({
   controlsClassName?: string;
   /** Background shown when there are no slides. */
   fallback?: ReactNode;
+  /** How wide the photo is drawn, so phones can pick the 800px copy. A tall hero crops a wide photo: pass more than 100vw. */
+  sizes?: string;
+  /** The parent hides it below `lg`: load lazily, so phones don't download photos nobody sees. */
+  hiddenOnPhones?: boolean;
   children?: ReactNode;
 }) {
   const reduceMotion = useReducedMotion();
@@ -60,6 +69,7 @@ export default function WallpaperCarousel({
   const [paused, setPaused] = useState(false);
   const [holding, setHolding] = useState(false);
   const [tall, setTall] = useState<Record<string, boolean>>({});
+  const root = useRef<HTMLElement>(null);
   // Touch swipe: the photo leans the way the finger goes while it moves, growing just enough that
   // its edges never show, then springs back as the next photo fades in.
   const lean = useMotionValue(0);
@@ -83,11 +93,18 @@ export default function WallpaperCarousel({
   // Warm the next photo so the crossfade never fades into a blank frame (and we know its shape in time).
   useEffect(() => {
     if (n < 2) return;
-    const src = slides[(idx + 1) % n].src;
-    const img = new Image();
-    img.onload = () => measure(src, img);
-    img.src = src;
-  }, [idx, n, slides]);
+    // Not straight away: on a slow phone it would compete with the first photo and the text.
+    const t = setTimeout(() => {
+      if (!root.current?.offsetParent) return; // hidden at this screen size
+      const src = slides[(idx + 1) % n].src;
+      const img = new Image();
+      img.onload = () => measure(src, img);
+      img.sizes = sizes;
+      img.srcset = photoSrcSet(src) ?? "";
+      img.src = src;
+    }, WARM_MS);
+    return () => clearTimeout(t);
+  }, [idx, n, slides, sizes]);
 
   const MAX_DOTS = 7;
   const go = (step: number) => setIdx((i) => (i + step + n) % n);
@@ -171,6 +188,7 @@ export default function WallpaperCarousel({
 
   return (
     <motion.section
+      ref={root}
       aria-roledescription={n > 1 ? "carousel" : undefined}
       aria-label={label}
       className={`relative touch-pan-y overflow-hidden bg-navy ${className}`}
@@ -198,17 +216,20 @@ export default function WallpaperCarousel({
           >
             {isTall && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={slide.src} alt="" aria-hidden className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-70 blur-2xl sm:block" />
+              <img src={photoSrcSet(slide.src) ? slide.src.replace(/(\.[a-z]+)$/i, ".800$1") : slide.src} alt="" aria-hidden className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-70 blur-2xl sm:block" />
             )}
             <motion.img
               ref={(el: HTMLImageElement | null) => {
                 if (el?.complete) measure(slide.src, el);
               }}
+              srcSet={photoSrcSet(slide.src)}
+              sizes={sizes}
               src={slide.src}
               alt=""
               aria-hidden
               decoding="async"
-              fetchPriority={idx === 0 ? "high" : "auto"}
+              loading={hiddenOnPhones ? "lazy" : "eager"}
+              fetchPriority={idx === 0 && !hiddenOnPhones ? "high" : "auto"}
               onLoad={(e) => measure(slide.src, e.currentTarget)}
               initial={reduceMotion ? false : { scale: 1.08 }}
               animate={{ scale: 1 }}

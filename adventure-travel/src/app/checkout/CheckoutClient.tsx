@@ -12,6 +12,7 @@ import { claimBookings, type BookingStatus, type PaymentKind, type PaymentState 
 import { treks, pricePerPerson } from "@/data/treks";
 import { courses } from "@/data/courses";
 import { formatPaise } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import { advanceAmount, balanceDueDate, isAdvanceAllowed } from "@/lib/paymentRules";
 import { transition } from "@/lib/motion";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -80,6 +81,8 @@ interface Payable {
   type: "trek" | "course";
   id: string;
   title: string;
+  /** The trek or course slug, for analytics. */
+  slug: string;
   startDate: string;
   persons: number | null;
   image?: string;
@@ -105,6 +108,7 @@ function toPayable(type: "trek" | "course", row: Record<string, unknown>): Payab
     return {
       ...base,
       title: `${row.course_name}${row.package_name ? ` · ${row.package_name}` : ""}`,
+      slug: String(row.course_slug ?? ""),
       startDate: row.preferred_date as string,
       persons: Number(row.group_size),
       image: course?.image,
@@ -121,12 +125,20 @@ function toPayable(type: "trek" | "course", row: Record<string, unknown>): Payab
   return {
     ...base,
     title: `${row.trek_name}${row.room_sharing ? ` · ${row.room_sharing}` : ""}`,
+    slug: String(row.trek_slug ?? ""),
     startDate: row.trek_date as string,
     persons,
     image: trek?.image,
     total: (row.amount as number | null) ?? legacy,
   };
 }
+
+/** What Google Analytics gets about a payment: the trip and the amount in rupees, nothing personal. */
+const saleParams = (p: Payable, paise: number) => ({
+  currency: "INR",
+  value: paise / 100,
+  items: [{ item_id: p.slug, item_name: p.title, item_category: p.type, price: paise / 100, quantity: 1 }],
+});
 
 /** Where the booking stands after a payment, read from the booking row itself. */
 function describePaid(p: Payable) {
@@ -247,6 +259,7 @@ export default function CheckoutClient() {
         setPayable(latest);
         setSuccessDetail(describePaid(latest));
         setPhase("success");
+        track("purchase", { transaction_id: resp.razorpay_payment_id, ...saleParams(latest, latest.amountPaid - paidBefore) });
       } else {
         setPhase("pending");
       }
@@ -267,6 +280,7 @@ export default function CheckoutClient() {
       const order = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(order.error || "We couldn't start the payment. Please try again.");
       await loadRazorpay();
+      track("begin_checkout", saleParams(payable, order.amount));
 
       const paidBefore = payable.amountPaid;
       // The server holds the seats for this checkout until seatsHeldUntil; Razorpay closes

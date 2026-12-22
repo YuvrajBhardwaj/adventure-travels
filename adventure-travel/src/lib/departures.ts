@@ -173,6 +173,18 @@ const mdLabel = (md: string) => `${Number(md.slice(3))} ${MONTHS[Number(md.slice
 /** "15 Sep – 30 Jun" or "1 Jun – 30 Jun & 1 Sep – 30 Sep". */
 export const windowsLabel = (cal: DepartureCalendar) => cal.windows.map(([a, b]) => `${mdLabel(a)} – ${mdLabel(b)}`).join(" & ");
 
+/**
+ * Is a trek running now, and if not, when does its season open? "Open" means today is inside a
+ * season window and a start date is still coming up in it. Null when the calendar has no dates.
+ */
+export function seasonStatus(cal: DepartureCalendar, today: string): { open: boolean; next: string } | null {
+  const next = seasonDates(cal, today)[0];
+  if (!next) return null;
+  const day = today.slice(5);
+  const open = cal.windows.some((w) => inWindow(day, w) && inWindow(next.slice(5), w)) && Date.parse(next) - Date.parse(today) < 60 * DAY_MS;
+  return { open, next };
+}
+
 /** Today in India, YYYY-MM-DD (the team's calendar, whatever the visitor's time zone). */
 export const todayInIndia = (now = new Date()) => new Date(now.getTime() + 330 * 60_000).toISOString().slice(0, 10);
 

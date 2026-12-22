@@ -5,7 +5,7 @@ import { treks } from "@/data/treks";
 import SmartImage from "@/components/SmartImage";
 import NoPhoto from "@/components/NoPhoto";
 import { Credit } from "@/components/TourAttractions";
-import CampingSection from "@/components/CampingSection";
+import CampingBand from "@/components/CampingBand";
 import SkillsAcademy from "@/components/SkillsAcademy";
 import ActivityRequestForm from "@/components/ActivityRequestForm";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/MotionWrapper";
@@ -27,21 +27,6 @@ const activities = [
     ],
     stats: { treks: String(treks.length), difficulty: "Easy to Expert", duration: "4-12 Days" },
     cta: { label: "Explore Treks", href: "/treks" },
-  },
-  {
-    id: "camping",
-    name: "Camping",
-    tagline: "Under the Himalayan stars",
-    image: "/assets/camping/camp-03.jpg",
-    description: "Riverside camps in Rishikesh, mountain camps in Uttarakhand, and basecamp setups for treks. Clear skies for stargazing.",
-    features: [
-      "Rishikesh riverside camps with bonfires",
-      "Mountain basecamp experiences",
-      "Swiss tents with modern amenities",
-      "Stargazing & nature walks",
-    ],
-    stats: { locations: "5+", type: "Riverside & Mountain", season: "Year-round" },
-    cta: { label: "View Camps", href: "/contact" },
   },
   {
     id: "paragliding",
@@ -97,7 +82,7 @@ const HAIRLINE = "border-slate-200 dark:border-white/10";
 
 export default function ActivitiesPage() {
   const hero = RESTRICTED[0];
-  const [featured, ...others] = activities.filter((act) => act.id !== "camping");
+  const [featured, ...others] = activities;
   const [placeFeature, ...placeRest] = RESTRICTED;
 
   return (
@@ -184,9 +169,9 @@ export default function ActivitiesPage() {
         <SkillsAcademy className="pb-16 md:pb-24" />
       </section>
 
-      {/* Camping — detailed section (anchor target for #camping) */}
+      {/* Camping: the short version; old links to #camping land here and lead on to /camping */}
       <div id="camping" className="scroll-mt-24">
-        <CampingSection />
+        <CampingBand />
       </div>
 
       {/* Trekking leads; the rest follow as a quieter list */}

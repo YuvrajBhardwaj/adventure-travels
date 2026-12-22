@@ -95,6 +95,8 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 - **Metadata helpers** in `src/lib/seo.ts`: `pageMetadata()`, `fitTitle()` (60 characters max), `fitDescription()` (160 max), `absoluteUrl()`, `ORGANIZATION_ID`. Structured data lives in the server `page.tsx` files.
 - **Structured data facts** come only from `src/data`: no invented ratings, review counts or claims.
 - **Link previews:** `src/lib/shareImage.ts` uses `public/og/<slug>.jpg` (and `course-<slug>.jpg`) when it exists, otherwise the `/social-share.png` route.
+- **Google Analytics 4** (`src/lib/analytics.ts`, `GoogleAnalytics.tsx`, `docs/seo/google-analytics.md`): loads only after the visitor allows it, only on the live domain, never on /admin. Record actions with `track()`; never pass names, phones, emails, messages or `wa.me` links. Keep GA's Enhanced measurement off. Changes to what is sent must be reflected on /privacy.
+- **Share buttons:** use `ShareButton` (phone share sheet, or a panel on computers).
 - **`sitemap.ts`** includes an image sitemap. **`robots.ts`** blocks AI training crawlers and `/dashboard`, `/checkout` and `/admin`; the account pages stay crawlable so Google can see their noindex.
 - **Audit and plan:** `adventure-travel/docs/seo/2026-10-19-audit-and-plan.md`.
 

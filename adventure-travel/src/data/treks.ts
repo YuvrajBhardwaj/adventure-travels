@@ -757,13 +757,13 @@ export const processSteps = [
   { n: "02", title: "Customize the Plan", text: "Solo, couple, or group. We adjust pacing, acclimatization days, and lodging to match your fitness and time." },
   { n: "03", title: "Permits & Prep", text: "National park permits, inner-line permits, and a full gear checklist handled before you arrive at the trailhead." },
   { n: "04", title: "Trek With a Local Guide", text: "Licensed guides from the region you're walking through." },
-  { n: "05", title: "Summit & Return", text: "Buffer days are built in for weather and altitude." },
+  { n: "05", title: "Summit & Return", text: "Your trek leader checks the weather and the group each day, and changes the route when it isn't safe." },
 ];
 
 export const faqItems = [
   { q: "Do I need previous trekking experience?", a: "For Easy and Moderate treks, no. A reasonable fitness level is enough. Challenging and Strenuous routes involve high-altitude passes above 4,500m, so prior multi-day hiking experience is strongly recommended." },
-  { q: "How do you handle altitude sickness?", a: "Every itinerary above 3,000m includes built-in acclimatization days. Guides are trained in AMS recognition and carry a Gamow bag and pulse oximeter on all Challenging routes." },
-  { q: "What's included in the price?", a: "Permits, a licensed guide, porter support, teahouse or camp lodging, and transfers from the trek's start town (Joshimath, Dehradun, Manali or Delhi, depending on the trek). Personal gear and travel insurance are not included." },
+  { q: "How do you handle altitude sickness?", a: "Trek leaders check on everyone each day, including oxygen level and pulse. Anyone with symptoms stops going higher and, if they don't improve, goes down with our staff. Longer, higher expeditions have rest or acclimatization days marked in the itinerary. Challenging and Strenuous routes also carry a Gamow bag." },
+  { q: "What's included in the price?", a: "Permits, a licensed trek leader and crew, tents or the stay listed on the trek page, the meals marked in the itinerary, and the road transfers listed for that trek. Personal gear, backpack offloading and travel insurance are not included. Every trek page lists both sides." },
   { q: "What's the best season to trek in Uttarakhand?", a: "Pre-monsoon (March–May) and post-monsoon (September–November) offer the clearest skies. For snow, winter treks like Kedarkantha and Brahmatal run from December to March." },
   { q: "Can you customize a group itinerary?", a: "Yes. Group size, pacing and rest days are adjustable on every route. Private departures are available for groups of 2 or more." },
 ];

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import NationalityField from "@/components/NationalityField";
+import NoSnowNote from "@/components/NoSnowNote";
 import Link from "@/components/Link";
 import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { motion, useAnimate, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -11,7 +12,9 @@ import EnquireTab from "@/components/EnquireTab";
 import WallpaperCarousel from "@/components/WallpaperCarousel";
 import DetailGallery from "@/components/DetailGallery";
 import MediaViewer from "@/components/MediaViewer";
+import { track } from "@/lib/analytics";
 import { videoPoster } from "@/lib/videoPoster";
+import ShareButton from "@/components/ShareButton";
 import SmartImage from "@/components/SmartImage";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import Price, { PriceNote } from "@/components/Price";
@@ -479,6 +482,7 @@ export default function CourseDetailClient({ course }: Props) {
       }
       if (!response.ok) throw new Error(result?.error || "We couldn't send your booking request. Please try again.");
       setSaved(result?.bookingId ? { id: result.bookingId, amount: result.amount ?? null, signedIn: Boolean(token) } : null);
+      track("booking_request", { item_id: course.slug, item_name: course.name, item_category: "course" });
       setSent(true);
     } catch (err) {
       // fetch() itself failed (offline, blocked): same as unreachable.
@@ -514,6 +518,7 @@ export default function CourseDetailClient({ course }: Props) {
         slides={heroSlides}
         label={`Photos from the ${course.name}`}
         className="frame min-h-[82vh]"
+        sizes="(max-width: 640px) 160vw, 100vw"
         scrimClassName="bg-gradient-to-t from-black/80 via-black/35 to-black/45"
         controlsClassName="bottom-7 sm:bottom-12"
       >
@@ -545,7 +550,8 @@ export default function CourseDetailClient({ course }: Props) {
               <p className="mt-2 text-sm text-white/75">{course.dates}</p>
             </div>
           </div>
-          <p className="mt-8 border-t border-white/20 pt-4 text-sm text-white/80">
+          <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/20 pt-3">
+          <p className="text-sm text-white/80">
             {[course.location, course.level, "Certified"].map((label, i) => (
               <span key={label}>
                 {i > 0 && <span aria-hidden className="mx-2 text-white/40">·</span>}
@@ -553,6 +559,14 @@ export default function CourseDetailClient({ course }: Props) {
               </span>
             ))}
           </p>
+          <ShareButton
+            title={`${course.name} | Himalayan Arc Adventure`}
+            text={course.shortDescription}
+            path={`/courses/${course.slug}`}
+            label="Share this course"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors duration-150 ease-out hover:bg-white/30"
+          />
+          </div>
           <a href="#course-content" className="sr-only focus:not-sr-only focus:mt-4 focus:inline-block focus:text-white">Scroll</a>
         </motion.div>
       </div>
@@ -616,6 +630,7 @@ export default function CourseDetailClient({ course }: Props) {
                   {course.milestones && course.milestones.length > 0 && (
                     <SkillTrack items={course.milestones} duration={course.duration} />
                   )}
+                  <NoSnowNote className="mb-10" />
                   <div>
                     <h2 className={cn(PANEL_H2, "mb-4")}>About This Course</h2>
                     <p className="mb-8 text-base leading-relaxed text-slate-600">{course.description}</p>
@@ -1184,8 +1199,8 @@ export default function CourseDetailClient({ course }: Props) {
                 {[
                   { d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z", label: "Certified instruction" },
                   { d: INC_ICONS.equipment, label: "All equipment included" },
-                  { d: INC_ICONS.bed, label: "Accommodation & meals" },
-                  { d: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5", label: "Free cancellation" },
+                  { d: INC_ICONS.bed, label: tiers.length === 0 || stay === "full" ? "Accommodation & meals" : "Training only: add stay and meals above" },
+                  { d: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5", label: "Full refund up to 20 days before" },
                 ].map((b) => (
                   <div key={b.label} className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2 ring-1 ring-slate-100">
                     <svg className="h-4 w-4 text-sky-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={b.d} /></svg>

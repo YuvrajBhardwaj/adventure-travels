@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { guideBySlug, guides, type GuideBlock } from "@/data/guides";
 import { absoluteUrl, breadcrumbLd, fitTitle, ORGANIZATION_ID, pageMetadata, WEBSITE_ID } from "@/lib/seo";
 import { shareImage } from "@/lib/shareImage";
+import ShareButton from "@/components/ShareButton";
 import { JsonLd } from "@/components/JsonLd";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const guide = guideBySlug((await params).slug);
   if (!guide) return {};
-  const share = guide.trekSlug ? shareImage(guide.trekSlug) : guide.image ? { image: guide.image } : {};
+  const share = guide.trekSlug ? shareImage(guide.trekSlug) : shareImage(`guide-${guide.slug}`);
   return pageMetadata({
     title: fitTitle(guide.title, guide.titleDetails),
     description: guide.description,
@@ -118,6 +119,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             description: guide.description,
             url: absoluteUrl(path),
             ...(guide.image ? { image: absoluteUrl(guide.image) } : {}),
+            datePublished: guide.published,
             dateModified: guide.updated,
             inLanguage: "en-IN",
             author: { "@id": ORGANIZATION_ID },
@@ -141,6 +143,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <h1 className="font-heading text-5xl font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl">{guide.title}</h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg"><Rich text={guide.summary} /></p>
           <p className="mt-4 font-nav text-xs uppercase tracking-[0.14em] text-white/50">Updated {updated} · Himalayan Arc Adventure, Joshimath</p>
+          <ShareButton
+            title={guide.title}
+            text={guide.description}
+            path={path}
+            label="Share this guide"
+            className="mt-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors duration-150 ease-out hover:bg-white/25"
+          />
         </div>
       </header>
 

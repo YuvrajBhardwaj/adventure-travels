@@ -23,7 +23,7 @@ export default function EnquireTab({
   message,
 }: {
   subject: string;
-  kind: "trek" | "course" | "tour";
+  kind: "trek" | "course" | "tour" | "camp";
   photos?: string[];
   /** Overrides for list pages, where no single trek or course is in view. */
   heading?: string;
