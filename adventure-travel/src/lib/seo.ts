@@ -33,6 +33,9 @@ export const SOCIAL_PROFILES = [
   "https://www.youtube.com/@HimalayanArcAdventure",
 ];
 
+/** Our Google Maps listing (Joshimath office) with customer reviews. Checked 22 Dec 2026: phone, address and website match ours. */
+export const GOOGLE_LISTING_URL = "https://www.google.com/maps?cid=12091365918661257668";
+
 /** Absolute URL on this site for a path such as "/assets/kuari-pass-trek/x.jpeg"; full URLs pass through. */
 export function absoluteUrl(pathOrUrl: string): string {
   return new URL(pathOrUrl, SITE_URL).href;

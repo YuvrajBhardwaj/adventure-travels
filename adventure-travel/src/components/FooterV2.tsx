@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { GOOGLE_LISTING_URL } from "@/lib/seo";
 import Link from "@/components/Link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { StaggerContainer, StaggerItem } from "./MotionWrapper";
@@ -27,6 +28,7 @@ const quickLinks = [
   { label: "About us", href: "/#about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
+  { label: "Google reviews", href: GOOGLE_LISTING_URL },
 ];
 
 // Site-wide links, so these carry the most internal weight: the routes we run from our

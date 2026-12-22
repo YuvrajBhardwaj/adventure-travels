@@ -1,5 +1,6 @@
 import Link from "@/components/Link";
 import { BOOKING_ANSWERS } from "@/data/bookingAnswers";
+import { GOOGLE_LISTING_URL } from "@/lib/seo";
 import { FadeUp } from "./MotionWrapper";
 import { RailItem, SwipeRail } from "./SwipeRail";
 
@@ -19,9 +20,19 @@ export default function WhyTrekWithUs() {
           >
             Six questions for any trekking company
           </h2>
-          <p className="max-w-md text-base leading-relaxed text-muted sm:text-lg lg:col-span-5">
-            Ask them wherever you book. Here is what we say.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="max-w-md text-base leading-relaxed text-muted sm:text-lg">
+              Ask them wherever you book. Here is what we say. For what trekkers say, read the reviews.
+            </p>
+            <a
+              href={GOOGLE_LISTING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex min-h-11 items-center text-base font-semibold text-moss underline decoration-moss/40 decoration-2 underline-offset-[6px] transition-colors duration-150 ease-out hover:decoration-moss focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Our reviews on Google
+            </a>
+          </div>
         </FadeUp>
 
         <SwipeRail label="Six questions and our answers" className="mt-8 lg:mt-14" desktop="lg:grid lg:grid-cols-3 lg:gap-x-12 lg:gap-y-0">

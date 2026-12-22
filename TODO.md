@@ -79,7 +79,8 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 
 ## 4. Decisions and content from you
 **What would make buyers choose us (22 Dec 2026)**
-- [ ] **Reviews: the biggest gap.** Trek The Himalayas shows many customer reviews on its trek pages; we show none. Ask past customers for Google reviews and send Claude the profile link and any quotes you may publish.
+- [x] **Google reviews link** (22 Dec 2026): the listing exists and the site links to it.
+- [ ] **Google listing (You):** fix the name's spelling ("Himalyan" → "Himalayan") and confirm which Google account manages it.
 - [ ] **Camping:** a starting price, the months each camp runs and the group size for Auli, Joshimath, Tapovan, Niti and Malari. /camping says "we quote each one" until then, and describes camp comforts from the trek FAQ: confirm they apply.
 - [ ] **Snowboard and backcountry courses:** does the price include stay and meals? The ski courses list both prices; these show one.
 - [ ] **GST:** checkout charges the listed price and adds no tax line, but the refund terms say "5% GST is non-refundable". Is GST included in the listed price? If yes, we can say "GST included", a clear edge over Indiahikes and Trek The Himalayas, which add 5%.
@@ -130,7 +131,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **You:** add `utm_` tags to links in Instagram and YouTube posts (example in `adventure-travel/docs/seo/google-analytics.md`).
 - [ ] **You: after the 26 Nov Google description is deployed**, Search Console → URL Inspection → home page → Request indexing, so the new search snippet shows sooner.
 - [ ] **Google Search Console:** submit `https://www.himalayanarcadventure.com/sitemap.xml`; request indexing for the home page (also refreshes the favicon), `/treks`, `/tours`, `/courses`, `/activities`, `/treks-from-joshimath`, `/winter-treks-uttarakhand` and the top 5 trek pages.
-- [ ] **Google Business Profile** for the Joshimath office (same name, address and phone as the footer, real photos), and a review request after every batch.
+- [ ] **Google Business Profile:** exists. Add 20+ real photos and ask for a review after every batch.
 - [ ] The rest of `adventure-travel/docs/seo/2026-10-21-traffic-and-bookings-plan.md`: Instagram reels linking to trek pages, WhatsApp Business, listings on Thrillophilia, TripAdvisor and JustDial; recreate the Facebook and YouTube pages if you want them linked.
 - [ ] After tour changes go live, check a tour link's preview in WhatsApp (or the Facebook Sharing Debugger).
 - [ ] Clean-up: delete `C:/Users/yuvra/dev/adventure-travels-3d` (the old 3D experiment).

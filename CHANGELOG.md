@@ -17,6 +17,10 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **22 Dec 2026 · Links to our Google reviews** (branch `claude/project-thread-d5esrm`; owner: "do it for me"). The business already has a Google Maps listing ("Himalyan Arc adventure", same phone, address and website).
+  - **Visitors:** the home page, trek booking cards, footer and contact page link to it. "Get directions" for the Joshimath office now opens the exact place, not the nearby hospital. No rating or review count is printed on the site.
+  - **Code:** `GOOGLE_LISTING_URL` in `src/lib/seo.ts`. Backend: none.
+
 - **22 Dec 2026 · Prices follow what you pick in the reservation form** (branch `claude/project-thread-2x5lbs`; owner: "the options nd rates dont change when clicking make reservation dropdown list"). No price changed.
   - **Visitors (trek pages):** picking a package or room updates the phone bar (it stayed on "From Rs.6,999"), the Trek Cost card, "What Rs.X covers" on the overview and the pickup town under What's Included. Each option in the list shows its price. The form shows a live total for the group size and nationality; groups over 10 get "We'll send a group quote".
   - **Visitors (courses and tours):** the same live total in the course booking form and the tour enquiry box; the course phone bar shows the group total.
