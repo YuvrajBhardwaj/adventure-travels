@@ -148,7 +148,7 @@ export default function FooterV2() {
   );
 
   const iconButton =
-    "flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition-colors duration-150 ease-out hover:border-lime/40 hover:text-white active:bg-white/10";
+    "flex h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition-colors duration-150 ease-out hover:border-lime/40 hover:text-white active:bg-white/10";
   // Desktop footer: an invisible 30px-tall hit area around each link (WCAG 2.5.8), without a taller footer.
   const linkClass = "relative text-sm text-white/60 transition-colors duration-150 ease-out hover:text-lime before:absolute before:-inset-x-1 before:-inset-y-[5px] before:content-['']";
 

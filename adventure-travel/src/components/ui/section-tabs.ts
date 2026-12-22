@@ -11,4 +11,4 @@ export const SECTION_TABS_SCROLL =
   "overflow-x-auto overscroll-x-contain rounded-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-md:[mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)]";
 
 export const SECTION_TAB =
-  "relative isolate min-h-10 whitespace-nowrap rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500 sm:px-4 sm:text-sm";
+  "relative isolate min-h-10 pointer-coarse:min-h-11 whitespace-nowrap rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500 sm:px-4 sm:text-sm";

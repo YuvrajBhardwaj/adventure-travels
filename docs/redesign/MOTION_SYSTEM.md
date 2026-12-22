@@ -9,7 +9,7 @@ Master prompt section 15 and the owner's 13 motion rules. Tokens live in `advent
 3. Short and interruptible. A new input starts from wherever the last animation had got to.
 4. **Every framer-motion animation is gated on `useReducedMotion()`**; CSS transitions carry `motion-reduce:` variants. With reduced motion, things still change state (cross-fade or swap); nothing is lost.
 5. Content is visible in the static HTML and on first paint. No loading screens, no `opacity: 0` entrances for content above the fold.
-6. One pinned scroll moment on the site (`ClimbHook`), with a static fallback. No scroll hijacking (Lenis smooth scroll is the only scroll treatment and it respects reduced motion).
+6. One pinned scroll moment on the site (`ClimbHook`), with a static fallback. No scroll hijacking (native scrolling everywhere; Lenis was removed 22 Dec 2026).
 
 ## Tokens
 
@@ -20,9 +20,10 @@ Master prompt section 15 and the owner's 13 motion rules. Tokens live in `advent
 | `DURATION.slow` | 320 ms | Dialogs, sheets, page fade, card re-sort |
 | `EASE.out` | cubic-bezier(0.16, 1, 0.3, 1) | Entering, moving into place |
 | `EASE.inOut` | cubic-bezier(0.65, 0, 0.35, 1) | Leaving, cross-fades |
-| `SPRING.sheet` | stiffness 420, damping 38 | Sheets, drag, gallery slides |
-| `SPRING.pop` | stiffness 480, damping 32 | Panels growing out of their button (phone menu) |
-| `SPRING.pill` | stiffness 500, damping 40 | Selection pills sliding between options |
+| `SPRING.sheet` | response 0.32 s, damping 1 | Sheets, dialogs, accordions, gallery steps |
+| `SPRING.pop` | response 0.30 s, damping 1 | Panels growing out of their button (phone menu) |
+| `SPRING.pill` | response 0.28 s, damping 1 | Selection pills sliding between options |
+| `SPRING.flick` | response 0.34 s, damping 0.82 | Only after a swipe: the one place a small bounce belongs |
 | `--ease-spring` (CSS `linear()`) | small overshoot | Button press release |
 
 These sit inside the prompt's suggested ranges: buttons 120–180 ms (150), dropdowns 200–300 (220), navigation 250–350 (navbar compaction 300), cards 250–400 (320), reveals 400–650 (`FadeUp` uses 320 ms, a little quicker than the range, so text never lags the scroll), hero 600–1000.
@@ -64,6 +65,25 @@ These sit inside the prompt's suggested ranges: buttons 120–180 ms (150), drop
 | Hero slideshow | cross-fade, pausable | paused, no auto-advance |
 | Snowfall (Snow School heroes, PR 9) | continuous canvas, stops off-screen | not drawn |
 
-## GSAP
+## Apple rules applied (22 Dec 2026)
 
-GSAP's only job is in `SmoothScrollProvider.tsx`: its ticker drives Lenis smooth scrolling (ScrollTrigger is registered there). The provider removes its ticker callback and destroys Lenis on unmount, and skips Lenis with reduced motion. Everything else is framer-motion and CSS: each sequence here is a state change or one scroll-linked value, which framer-motion handles with less code and automatic cleanup. No GSAP timelines were added this round. The GSAP skills named in the prompt are not installed in this environment.
+Reviewed against two skills the owner named: `emilkowalski/skills` apple-design (Apple's WWDC motion talks, for the web) and `dickwu/apple-design-skill` (Apple's Human Interface Guidelines, written for apps, so only its general rules on type, contrast, target size and glass carry over). Both were read as reference; neither is installed in the repo.
+
+| Rule | What it means here |
+|---|---|
+| Follow the finger 1:1 | `SwipePager`: the photo stays under the finger with the next one beside it (it used to move 18 px per 100). The hero slideshow leans with the finger while you swipe. |
+| Carry the speed on, land where it was heading | `project()` and `landingSlide()` in `src/lib/gesture.ts`; the release speed goes into the spring. |
+| Catch it mid-move | Touching a moving photo or a sheet's grabber stops it where it is on screen. Arrows re-aim a moving photo. |
+| Soft edges | `rubberband()`: pulling a sheet up, or a swipe past the next photo, resists more and more. |
+| Out the way it came in | Bottom sheets slide from the bottom edge and back; centred dialogs grow from the tap that opened them and close back to it. |
+| Never block input | A closing dialog's backdrop stops taking taps at once. |
+| Bounce only after a flick | All other springs are critically damped. |
+| Feedback on press | `press` utility: `transition-colors` had removed `scale` from most buttons' transitions, so they snapped. |
+| No loops in the corner of the eye | The Enquire tab's glint runs once. |
+| Type tracks with size | Heading tracking is in the base layer by level, so `tracking-*` classes on headings work. |
+| Increase Contrast | `prefers-contrast: more`: solid glass, clear edges, darker greys. |
+| 44 px targets | Section tabs, slider arrows, footer icons and small kit buttons on touch screens. |
+
+Not taken: the system font (Fraunces and Inter are the brand), and haptics and sound (iPhones don't support web vibration).
+
+GSAP and Lenis are gone from the project: their only job was smooth scrolling on the home page, which put a 1.2 s glide between the mouse wheel and the page, and no other page had it.
