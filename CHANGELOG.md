@@ -17,7 +17,7 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
-- **22 Dec 2026 · Clearer reasons to choose us, for treks, Snow School and camping** (branch `claude/project-thread-d5esrm`, uncommitted; owner: "think how a user would review our site ... make our products stand out"). No prices, booking or payment logic changed. Everything shown comes from facts already on the site.
+- **22 Dec 2026 · Clearer reasons to choose us, for treks, Snow School and camping** (branch `claude/project-thread-d5esrm`; owner: "think how a user would review our site ... make our products stand out"). No prices, booking or payment logic changed. Everything shown comes from facts already on the site.
   - **Visitors (home):** "Six questions for any trekking company" replaces the old reasons section: price, dates, group size, who leads, changing dates and safety, each answered plainly with a link (cards to swipe on phones). A camping band links to the new /camping page. "Read before you go" links to our real guides instead of story cards that opened product pages.
   - **Visitors (/treks):** each trek says "Open now, starts any day" or "Opens 1 Mar". Quick picks: good this month, my first trek, 3 days or less, under Rs.10,000.
   - **Visitors (trek pages):** the overview opens with "Is this trek for you?" (go for it if / talk to us first if, plus a gentler trek) and "What Rs.X covers" beside what you pay for separately. Repeated facts sit behind "Show more facts" on phones.
