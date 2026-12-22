@@ -1,5 +1,6 @@
 "use client";
 
+import { GOOGLE_LISTING_URL } from "@/lib/seo";
 import { useState, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCurrency } from "@/contexts/CurrencyContext";
@@ -869,6 +870,9 @@ function BookingCard({
           <span className="h-4 w-px bg-slate-900/30 dark:bg-white/30" aria-hidden />
           <a href="tel:+918650561564" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-glacier hover:underline dark:hover:bg-white/10">+91 86505 61564</a>
         </div>
+        <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl px-2.5 text-sm font-semibold text-moss underline underline-offset-4 dark:text-emerald-300">
+          Read our Google reviews
+        </a>
       </div>
 
       {/* CTA */}

@@ -1,5 +1,6 @@
 "use client";
 
+import { GOOGLE_LISTING_URL } from "@/lib/seo";
 import Link from "@/components/Link";
 import { useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -275,7 +276,7 @@ export default function ContactPage() {
                   <div>
                     <p className="text-base font-medium text-foreground">Uttarakhand Office</p>
                     <p className="text-sm text-muted">Chamoli, Joshimath, Near Military Hospital</p>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Military%20Hospital%2C%20Joshimath%2C%20Chamoli%2C%20Uttarakhand" target="_blank" rel="noopener noreferrer" className={`${infoLink} py-1 text-sm underline underline-offset-4`}>Get directions</a>
+                    <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className={`${infoLink} py-1 text-sm underline underline-offset-4`}>Directions and Google reviews</a>
                   </div>
                 </div>
               </div>
