@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const WHATSAPP = "https://wa.me/917817912062?text=Hi%20Himalayan%20Arc%20Adventure%2C%20I%27d%20like%20to%20know%20more%20about%20your%20treks.";
 
 const ITEM =
-  "flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium text-white/85 transition-[background-color,color,transform] duration-150 ease-out hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:transition-none motion-reduce:active:scale-100";
+  "flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium text-white/85 press hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:transition-none motion-reduce:active:scale-100";
 
 /**
  * Phones (home page): one floating forest-glass dock for treks, search, the Snow School and

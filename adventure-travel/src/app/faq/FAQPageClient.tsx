@@ -12,7 +12,7 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/empty-state";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 // Inline SVG Icons
@@ -514,7 +514,7 @@ function Collapse({ open, id, children }: { open: boolean; id: string; children:
       id={id}
       initial={false}
       animate={{ height: open ? "auto" : 0 }}
-      transition={reduce ? { duration: 0 } : transition("base")}
+      transition={reduce ? { duration: 0 } : SPRING.sheet}
       onAnimationComplete={() => setSettledClosed(!open)}
       hidden={!open && settledClosed}
       className="overflow-hidden"

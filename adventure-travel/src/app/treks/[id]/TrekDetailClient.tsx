@@ -68,6 +68,7 @@ import { printItinerary } from "./printItinerary";
 import NoPhoto from "@/components/NoPhoto";
 import WallpaperCarousel, { type WallpaperSlide } from "@/components/WallpaperCarousel";
 import DetailGallery from "@/components/DetailGallery";
+import MediaViewer from "@/components/MediaViewer";
 import Price, { PriceNote } from "@/components/Price";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
@@ -79,7 +80,6 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { DURATION, EASE, SPRING, transition } from "@/lib/motion";
 import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
 // The site's one difficulty palette (also used by QuickInfoModal and the trek cards).
@@ -1526,14 +1526,8 @@ function GalleryTab({ trek }: { trek: Trek }) {
   // Photos go in the swipeable gallery; videos stay in a grid below with the full-screen player.
   const photos = media.filter((m) => !isVideo(m)).map((src, i) => ({ src, alt: `${trek.name}, photo ${i + 1}` }));
   const images = media.filter(isVideo);
-  const reduceMotion = useReducedMotion();
-  // The index is kept after closing so the viewer can animate out on the photo it showed.
+  // The index is kept after closing so the viewer can animate out on the video it showed.
   const [viewer, setViewer] = useState({ index: 0, open: false });
-  const step = (by: number) => setViewer((v) => ({ ...v, index: (v.index + by + images.length) % images.length }));
-  const current = images[viewer.index];
-
-  const navButton =
-    "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-150 ease-out hover:bg-white/20";
 
   return (
     <div>
@@ -1588,83 +1582,13 @@ function GalleryTab({ trek }: { trek: Trek }) {
       </div>
 
       {images.length > 0 && (
-        <Dialog open={viewer.open} onOpenChange={(open) => setViewer((v) => ({ ...v, open }))}>
-          <DialogContent
-            size="full"
-            tone="dark"
-            hideClose
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") step(1);
-              else if (e.key === "ArrowLeft") step(-1);
-            }}
-          >
-            <DialogTitle className="sr-only">{`${trek.name} photo viewer`}</DialogTitle>
-            {/* Tapping the dark area around the photo closes the viewer, as before. */}
-            <motion.div
-              className="relative flex h-full w-full touch-pan-y items-center justify-center p-4"
-              onClick={(e) => e.target === e.currentTarget && setViewer((v) => ({ ...v, open: false }))}
-              onPanEnd={(_, info) => {
-                if (isVideo(current)) return; // dragging a video scrubs it instead
-                // Swipe left/right on phones moves between photos.
-                if (Math.abs(info.offset.x) > 50 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) step(info.offset.x < 0 ? 1 : -1);
-              }}
-            >
-              <DialogClose
-                aria-label="Close photo viewer"
-                className="absolute top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-150 ease-out hover:bg-white/20"
-              >
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </DialogClose>
-              <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={`${navButton} left-2 sm:left-4`}>
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-                </svg>
-              </button>
-              {isVideo(current) ? (
-                <motion.div
-                  key={viewer.index}
-                  initial={reduceMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={transition("base")}
-                  className="max-h-[85vh] max-w-[92vw]"
-                >
-                  <video
-                    src={current}
-                    poster={videoPoster(current)}
-                    controls
-                    controlsList="nodownload"
-                    autoPlay
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="max-h-[85vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
-                  />
-                </motion.div>
-              ) : (
-                <motion.img
-                  key={viewer.index}
-                  src={current}
-                  alt={`${trek.name}, photo ${viewer.index + 1}`}
-                  draggable={false}
-                  initial={reduceMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={transition("base")}
-                  className="max-h-[85vh] max-w-[92vw] select-none rounded-xl object-contain shadow-2xl"
-                />
-              )}
-              <button type="button" onClick={() => step(1)} aria-label="Next photo" className={`${navButton} right-2 sm:right-4`}>
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                </svg>
-              </button>
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-sm text-white/80" aria-live="polite">
-                {viewer.index + 1} / {images.length}
-              </div>
-            </motion.div>
-          </DialogContent>
-        </Dialog>
+        <MediaViewer
+          open={viewer.open}
+          onClose={() => setViewer((v) => ({ ...v, open: false }))}
+          start={viewer.index}
+          items={images.map((src, i) => ({ src, alt: `${trek.name}, video ${i + 1}`, poster: videoPoster(src) }))}
+          label={`${trek.name} videos`}
+        />
       )}
     </div>
   );

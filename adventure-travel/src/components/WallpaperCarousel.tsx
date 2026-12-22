@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { DURATION, EASE } from "@/lib/motion";
+import { animate, motion, AnimatePresence, useMotionValue, useTransform, type PanInfo } from "framer-motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { DURATION, EASE, SPRING } from "@/lib/motion";
+import { project, rubberband } from "@/lib/gesture";
 import { cn } from "@/lib/utils";
 import { photoSrcSet } from "@/components/SmartImage";
 
@@ -68,7 +70,11 @@ export default function WallpaperCarousel({
   const [holding, setHolding] = useState(false);
   const [tall, setTall] = useState<Record<string, boolean>>({});
   const root = useRef<HTMLElement>(null);
-  const touchX = useRef<number | null>(null);
+  // Touch swipe: the photo leans the way the finger goes while it moves, growing just enough that
+  // its edges never show, then springs back as the next photo fades in.
+  const lean = useMotionValue(0);
+  const leanX = useTransform(lean, (v) => `${v * 100}%`);
+  const leanScale = useTransform(lean, (v) => 1 + 2 * Math.abs(v));
   const n = slides.length;
   const playing = !reduceMotion && !paused && !holding && n > 1;
 
@@ -102,6 +108,17 @@ export default function WallpaperCarousel({
 
   const MAX_DOTS = 7;
   const go = (step: number) => setIdx((i) => (i + step + n) % n);
+  const isSwipe = (e: PointerEvent, info: PanInfo) =>
+    e.pointerType === "touch" && n > 1 && Math.abs(info.offset.x) > Math.abs(info.offset.y);
+  const onPan = (e: PointerEvent, info: PanInfo) => {
+    if (isSwipe(e, info) && !reduceMotion) lean.set(rubberband(info.offset.x / window.innerWidth, 1, 0.16));
+  };
+  const onPanEnd = (e: PointerEvent, info: PanInfo) => {
+    if (e.type !== "pointercancel" && isSwipe(e, info) && Math.abs(info.offset.x + project(info.velocity.x)) > window.innerWidth / 4) {
+      go(info.offset.x + project(info.velocity.x) < 0 ? 1 : -1);
+    }
+    animate(lean, 0, SPRING.sheet);
+  };
   const slide = slides[idx % Math.max(n, 1)];
   const isTall = slide && tall[slide.src];
 
@@ -170,30 +187,24 @@ export default function WallpaperCarousel({
   );
 
   return (
-    <section
+    <motion.section
       ref={root}
       aria-roledescription={n > 1 ? "carousel" : undefined}
       aria-label={label}
-      className={`relative overflow-hidden bg-navy ${className}`}
+      className={`relative touch-pan-y overflow-hidden bg-navy ${className}`}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHolding(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHolding(false)}
       onFocus={() => setHolding(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHolding(false);
       }}
-      onTouchStart={(e) => {
-        touchX.current = e.touches[0].clientX;
-      }}
-      onTouchEnd={(e) => {
-        if (touchX.current === null || n < 2) return;
-        const dx = e.changedTouches[0].clientX - touchX.current;
-        touchX.current = null;
-        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-      }}
+      onPan={onPan}
+      onPanEnd={onPanEnd}
     >
       {slide ? (
         // initial={false}: the first slide renders at full opacity in the static HTML (no fade-in on
         // first paint); only later slides crossfade in.
+        <motion.div className="absolute inset-0" style={{ x: leanX, scale: leanScale }}>
         <AnimatePresence initial={false}>
           <motion.div
             key={idx}
@@ -228,6 +239,7 @@ export default function WallpaperCarousel({
             />
           </motion.div>
         </AnimatePresence>
+        </motion.div>
       ) : (
         <div className="absolute inset-0">{fallback}</div>
       )}
@@ -261,7 +273,7 @@ export default function WallpaperCarousel({
           {controlButtons}
         </div>
       )}
-    </section>
+    </motion.section>
   );
 }
 

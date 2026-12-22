@@ -73,7 +73,7 @@ export default function CardSlider({
   const scrolls = !(edge.start && edge.end);
   const dark = tone === "dark";
   const btn = cn(
-    "flex h-10 w-10 items-center justify-center rounded-full border transition-[opacity,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-30",
+    "flex h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 items-center justify-center rounded-full border press focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-30",
     dark
       ? "border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.14] focus-visible:outline-emerald-400"
       : "border-foreground/15 bg-white text-foreground shadow-sm hover:bg-slate-50 focus-visible:outline-primary"
@@ -103,7 +103,6 @@ export default function CardSlider({
         ref={listRef}
         aria-label={label}
         tabIndex={0}
-        data-lenis-prevent-touch
         className={cn(
           "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-scrollbar]:hidden",
           dark ? "focus-visible:outline-emerald-400" : "focus-visible:outline-primary",

@@ -50,7 +50,7 @@ node scripts/setup-backend.mjs [--dry-run]   # Supabase migrations + auth config
 
 ## Stack
 
-Next.js 16 App Router with **`output: "export"`** (fully static: no runtime server, no `headers()` or middleware, `images.unoptimized`) · React 19 · TypeScript (strict) · Tailwind CSS v4 · framer-motion (+ gsap) · Supabase (Auth + Postgres) · Vercel Node functions + Cron · Razorpay · nodemailer.
+Next.js 16 App Router with **`output: "export"`** (fully static: no runtime server, no `headers()` or middleware, `images.unoptimized`) · React 19 · TypeScript (strict) · Tailwind CSS v4 · framer-motion · Supabase (Auth + Postgres) · Vercel Node functions + Cron · Razorpay · nodemailer.
 
 - **Tailwind:** v4 has no `tailwind.config`. The theme is the `@theme inline { … }` block in `src/app/globals.css`.
 - **Fonts:** two families. Headings use Fraunces (variable serif, theme token plus an `h1–h6` base style); Inter for everything else. `font-nav` is kept as a class name but now means Inter (Space Grotesk was dropped in the Dec 2026 redesign).
@@ -125,6 +125,7 @@ Next.js 16 App Router with **`output: "export"`** (fully static: no runtime serv
 - **Card rows:** `CardSlider` (`src/components/CardSlider.tsx`) for any horizontal row of cards that should swipe and page with arrows (Treks menu, More treks like this, home Treks row); `SwipeRail` for rows that turn into a grid on desktop.
 - **Photos:** `SmartImage` shows the `ui-skeleton-photo` shimmer while loading, fades the photo in, and shows a "Photo didn't load" panel on error; its img is `z-[1]`, so overlays on top of it need `z-[2]`.
 - **Loading:** layout-true `<Skeleton>` shapes (never "Loading…" text); a spinner only inside a busy control (`Button loading`). Nothing may hide content on first paint (no full-screen overlay, no `opacity:0` entrance for content in the static HTML).
+- **Gestures and springs (Apple rules, Dec 2026; `docs/redesign/MOTION_SYSTEM.md`):** `SPRING.*` are critically damped (`spring(response, damping)` in Apple's terms); only `SPRING.flick`, after a swipe, bounces. Bottom sheets (`Sheet side="bottom"`, `Dialog placement="bottom"` on phones) get a grabber from `ui/sheet-pull.tsx`. Photos you swipe use `SwipePager` (inside `DetailGallery` and `MediaViewer`, the one full-screen photo and video viewer); don't write swipe handlers that act only on `touchend`. Gesture maths is in `src/lib/gesture.ts`. A control with a custom transition list takes the `press` utility, or its press snaps. Native scrolling only, no smooth-scroll library.
 - **Motion tokens:** `src/lib/motion.ts` (`DURATION`, `EASE`, `SPRING`, `transition()`); Tailwind `ease-out` and `ease-in-out` use the same curves. Spec and audit: `specs/002-ui-polish-consistency/`.
 
 ### Animation
