@@ -45,10 +45,11 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 
 ## 0b. AI search (22 Dec 2026)
 - [x] ~~**Dev:** guides, quick answers, place records, official sources and internal links.~~ (22 Dec, branch `claude/project-thread-t1i5nw`; `adventure-travel/docs/seo/ai-search.md`.)
-- [ ] **You: confirm** the course price includes the Auli chairlift, and that the Joshimath–Auli cable car is still stopped. The courses promised cable car rides until 22 Dec.
+- [x] ~~**You: confirm** whether the course price includes the Auli chairlift.~~ (22 Dec: it does not. Course pages and the Auli guide now say so.)
+- [ ] **You: confirm** the Joshimath–Auli cable car is still stopped. The courses promised cable car rides until 22 Dec.
 - [ ] **You: decide** on altitude for Kuari Pass and Pangarchula: day 2 goes from Joshimath (1,875 m) to sleep at Khulara (about 3,360–3,390 m). The CDC advises against sleeping above 2,750 m after one day's climb. Offer an extra night on the way?
 - [ ] **You: check** "the most training per day of any Indian snow school" (2-Week Snowboard Intensive). Nothing backs it up, so it should go unless you can prove it.
-- [ ] **You: check the Rs.5,000 price** of the Mana Pass (10 days), Niti Pass (9 days) and Rimkhim (8 days) expeditions. It is lower than our 5-day Kuari Pass trek, and AI tools will now quote it.
+- [x] ~~**You: check the Rs.5,000 price** of the Mana Pass, Niti Pass and Rimkhim expeditions.~~ (22 Dec: confirmed right.)
 - [ ] **You:** use the outreach pack (listicles, mentions, press). Nothing is sent for you.
 
 ## 1. Before real customers can pay (You)
@@ -101,7 +102,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **Kuari Pass and Pangarchula itineraries:** both start and end with the Rishikesh ↔ Joshimath drive (Kuari 5 days, Pangarchula 6), which only the Rishikesh/Haridwar/Dehradun package includes. How many days do the Joshimath-only packages run?
 - [ ] **The other Joshimath treks:** day 1 of 5 itineraries is still "Drive Rishikesh to Joshimath" while the price is "Joshimath to Joshimath". Is that drive included, extra, or on request? Which treks get a Rishikesh/Haridwar/Dehradun package, and at what price?
 - [ ] **Confirm Rishikesh/Haridwar/Dehradun rates:** Kuari Pass triple Rs.8,499 / double Rs.9,000; Pangarchula double Rs.11,000 / triple Rs.10,499.
-- [ ] **Placeholder prices:** Mana Pass, Niti Pass, Rimkhim and Bhrigu Lake still show Rs.5,000. Also the Nanda Devi campsite height.
+- [ ] **Placeholder price:** Bhrigu Lake still shows Rs.5,000 (Mana Pass, Niti Pass and Rimkhim were confirmed on 22 Dec). Also the Nanda Devi campsite height.
 - [ ] **Season windows** in `adventure-travel/src/data/trekSeasons.ts` (e.g. should Roopkund or Satopanth run daily instead of weekly; the 3-day / 21-day booking notice), and whether to delete the old seeded Saturday dates that fall outside the new windows (a live database change).
 - [ ] **Kuari Pass Day 4** if the group turned back to Khulara on Day 3: walk out to Joshimath, or retry the pass?
 - [ ] **Claims Claude can't check:** "Certified Instructors … international certifications" (/courses), "Every activity is guided and insured" (/activities), "trained to recognise AMS" and the Gamow bag (home), "Level 4 Pro" (snowboard course), the softened safety FAQ, the backcountry ski claims in `courses.ts`, and the foreign-national price wording. Keep only what's true.

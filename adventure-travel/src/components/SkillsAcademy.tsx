@@ -48,7 +48,7 @@ const TRACKS: Track[] = [
     "skiing-course",
     "Alpine Skiing",
     ["Snowplough", "Parallel Turns", "Off-Piste"],
-    "Learn stance, balance and stopping on nursery slopes. Progress through linked turns to chairlift runs with an instructor at your side.",
+    "Learn stance, balance and stopping on nursery slopes. Progress through linked turns to longer runs with an instructor at your side.",
   ),
   courseTrack(
     "board",

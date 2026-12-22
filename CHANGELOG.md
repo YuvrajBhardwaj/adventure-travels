@@ -20,7 +20,7 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 - **22 Dec 2026 · Easier for AI search to find and quote us** (branch `claude/project-thread-t1i5nw`; owner's list of 11 AI SEO techniques). No prices or booking logic changed.
   - **Visitors (guides):** three new guides: Auli skiing, "Kuari Pass, Kedarkantha or Brahmatal?", and Inner Line Permits for Niti, Mana and Rimkhim. Guides now link to official sources and list them, and end with "Read next".
   - **Visitors (trek pages):** "Quick answers" on every trek: length and height, difficulty, cost, season, and the permit where one is needed.
-  - **Corrected claims:** courses no longer promise the Joshimath–Auli cable car, which has been stopped since January 2023; they say chairlift. The Auli tour and the Joshimath guide say to go by road. Vasudhara Falls is about 400 ft, not 400 m.
+  - **Corrected claims:** courses no longer promise the Joshimath–Auli cable car, which has been stopped since January 2023. **Chairlift not included** (owner, 22 Dec): all five courses listed Auli chairlift access as included; that is gone, and each course page and the Auli skiing guide now say chairlift tickets are extra. The Auli tour and the Joshimath guide say to go by road. Vasudhara Falls is about 400 ft, not 400 m.
   - **Search and AI:** places are tied to their public records in the structured data; the business entry has its Google Maps listing and what it sells; related pages link to each other; `llms.txt` lists the guides. How each technique is covered: `adventure-travel/docs/seo/ai-search.md`.
   - **Code:** new `places.ts`, `trekAnswers.ts`, `format.ts`; `sources`, `about` and `related` on guides. Backend: none.
 

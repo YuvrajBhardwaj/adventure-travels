@@ -430,7 +430,7 @@ const AULI_SKI: Guide = {
       id: "cost",
       heading: "How much does a ski course in Auli cost?",
       blocks: [
-        { p: "These are our prices per person for Indian nationals. Foreign nationals have a separate rate." },
+        { p: "These are our prices per person for Indian nationals. Foreign nationals have a separate rate. Auli chairlift tickets are not included in any course price." },
         {
           table: {
             head: ["Course", "Level", "Price", "With stay and meals"],
@@ -445,8 +445,8 @@ const AULI_SKI: Guide = {
         {
           p:
             "The state tourism corporation, GMVN, also runs group ski courses in Auli from January to March. " +
-            "Its dates and fees are on [its own skiing page](https://gmvnonline.com/skiing). When you compare any two courses, check three things: " +
-            "whether equipment is in the price, how many students share an instructor, and what happens if there is no snow.",
+            "Its dates and fees are on [its own skiing page](https://gmvnonline.com/skiing). When you compare any two courses, check four things: " +
+            "whether equipment is in the price, whether chairlift tickets are, how many students share an instructor, and what happens if there is no snow.",
         },
       ],
     },
@@ -468,7 +468,7 @@ const AULI_SKI: Guide = {
         {
           p:
             `Go by road to Joshimath, then about 16 km up to Auli by taxi. The Joshimath–Auli ropeway was [stopped in January 2023](${ROPEWAY_SOURCE}) after the ground sank in Joshimath, ` +
-            "and we found no announcement of it reopening when we checked on 22 December 2026. The chairlift on the Auli slope is a separate lift.",
+            "and we found no announcement of it reopening when we checked on 22 December 2026. The chairlift on the Auli slope is a separate lift, and its tickets are not part of our course prices.",
         },
         { p: "Our guide on [how to reach Joshimath](/guides/how-to-reach-joshimath) covers the airport, trains and the road from Rishikesh." },
       ],
