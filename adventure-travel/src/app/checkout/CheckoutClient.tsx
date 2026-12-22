@@ -278,6 +278,16 @@ export default function CheckoutClient() {
         body: JSON.stringify({ bookingType: payable.type, bookingId: payable.id, kind: plan.kind }),
       });
       const order = await res.json().catch(() => ({}));
+      // An earlier payment had gone through without us hearing; the server has just confirmed it.
+      if (order.alreadyPaid) {
+        const latest = await loadPayable();
+        if (latest) {
+          setPayable(latest);
+          setSuccessDetail(describePaid(latest));
+        }
+        setPhase("success");
+        return;
+      }
       if (!res.ok) throw new Error(order.error || "We couldn't start the payment. Please try again.");
       await loadRazorpay();
       track("begin_checkout", saleParams(payable, order.amount));
@@ -443,10 +453,10 @@ export default function CheckoutClient() {
                     />
                     {(phase === "success" || phase === "pending") && (
                       <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                        <Link href="/dashboard" className={buttonVariants({ className: "flex-1" })}>
+                        <Link href="/dashboard" className={buttonVariants({ className: "sm:flex-1" })}>
                           View my bookings
                         </Link>
-                        <Link href="/treks" className={buttonVariants({ variant: "outline", className: "flex-1" })}>
+                        <Link href="/treks" className={buttonVariants({ variant: "outline", className: "sm:flex-1" })}>
                           Explore more treks
                         </Link>
                       </div>
@@ -551,7 +561,8 @@ export default function CheckoutClient() {
               </AnimatePresence>
 
               {/* Direct UPI to the owner, alongside Razorpay; confirmed by hand from the WhatsApp screenshot. */}
-              {plan && payable && <UpiDirectPay amountInr={plan.now / 100} reference={payable.id.slice(0, 8).toUpperCase()} />}
+              {/* Never beside "Payment successful" or "Confirming": people would pay a second time. */}
+              {plan && payable && !["processing", "success", "pending"].includes(phase) && <UpiDirectPay amountInr={plan.now / 100} reference={payable.id.slice(0, 8).toUpperCase()} />}
 
               <TrustSection />
 

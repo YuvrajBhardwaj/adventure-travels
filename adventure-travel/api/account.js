@@ -1,4 +1,5 @@
 const { getAdmin, getUserFromRequest } = require("./_lib/supabaseAdmin");
+const { reconcileOpenOrders } = require("./_lib/payments");
 
 // POST { action } + Authorization: Bearer <supabase token>
 // specs/001-persistent-backend/contracts/http-api.md — replaces api/claim-bookings.js.
@@ -87,7 +88,15 @@ module.exports = async function handler(req, res) {
   const body = req.body && typeof req.body === "object" ? req.body : {};
 
   try {
-    if (body.action === "claim") return res.status(200).json(await claim(db, user));
+    if (body.action === "claim") {
+      const claimed = await claim(db, user);
+      // The dashboard calls this before it loads, so someone who paid and closed the tab sees
+      // the booking confirmed even if the webhook never came. Never blocks the claim.
+      await reconcileOpenOrders(db, { userId: user.id, limit: 5 }).catch((error) =>
+        console.error("account reconcile failed:", error instanceof Error ? error.message : error)
+      );
+      return res.status(200).json(claimed);
+    }
     if (body.action === "delete") {
       if (body.confirm !== "DELETE") return res.status(400).json({ error: "Type DELETE to confirm." });
       return res.status(200).json(await remove(db, user));

@@ -1,10 +1,11 @@
 const pricing = require("./_lib/pricing");
 const notify = require("./_lib/notify");
-const { safeEqual } = require("./_lib/payments");
+const { safeEqual, reconcileOpenOrders } = require("./_lib/payments");
 const { getAdmin } = require("./_lib/supabaseAdmin");
 
 const MAX_ATTEMPTS = 3;
 const RETRY_BATCH = 50;
+const RECONCILE_BATCH = 100;
 // An email queued this recently may still be mid-send by the request that queued it.
 const PENDING_GRACE_MS = 10 * 60 * 1000;
 
@@ -112,11 +113,17 @@ module.exports = async function handler(req, res) {
   if (!db) return res.status(503).json({ error: "Database not configured." });
 
   try {
+    // 0. Payments the webhook missed, first: a booking paid today shouldn't get a reminder.
+    // Razorpay being down mustn't stop the emails below.
+    const confirmed = await reconcileOpenOrders(db, { limit: RECONCILE_BATCH }).catch((error) => {
+      console.error("cron reconcile failed:", error instanceof Error ? error.message : error);
+      return null;
+    });
     const today = pricing.istDate();
     const reminders = await queueReminders(db, today);
     const retried = await retryEmails(db);
     const overdue = await countOverdue(db, today);
-    return res.status(200).json({ reminders, retried, overdue });
+    return res.status(200).json({ confirmed, reminders, retried, overdue });
   } catch (error) {
     console.error("cron failed:", error instanceof Error ? error.message : error);
     return res.status(500).json({ error: "Cron run failed." });
