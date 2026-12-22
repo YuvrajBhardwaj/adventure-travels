@@ -11,7 +11,6 @@ import StoriesTestimonials from "@/components/StoriesTestimonials";
 import CallToActionV2 from "@/components/CallToActionV2";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileDock from "@/components/MobileDock";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import WelcomeChooser from "@/components/WelcomeChooser";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -33,7 +32,7 @@ const FAQV2 = dynamic(() => import("@/components/FAQV2"), {
 // already picks by level, and Where to today? and The range both list every trek.
 export default function Home() {
   return (
-    <SmoothScrollProvider>
+    <>
       <main className="relative overflow-x-clip">
         <AscentHero />
         <div className="relative z-10">
@@ -51,6 +50,6 @@ export default function Home() {
         <FloatingWhatsApp className="max-md:hidden" />
         <MobileDock />
       </main>
-    </SmoothScrollProvider>
+    </>
   );
 }

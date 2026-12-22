@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { FadeUp } from "@/components/MotionWrapper";
-import { transition } from "@/lib/motion";
+import { SPRING } from "@/lib/motion";
 
 const FAQS = [
   {
@@ -42,7 +42,7 @@ function Collapse({ open, id, children }: { open: boolean; id: string; children:
       id={id}
       initial={false}
       animate={{ height: open ? "auto" : 0 }}
-      transition={reduce ? { duration: 0 } : transition("base")}
+      transition={reduce ? { duration: 0 } : SPRING.sheet}
       onAnimationComplete={() => setSettledClosed(!open)}
       hidden={!open && settledClosed}
       className="overflow-hidden"

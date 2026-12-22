@@ -102,19 +102,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Lenis smooth scroll must disable the browser's native smooth scroll, or the
-   two fight on every wheel/trackpad event and the page feels janky. */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 body {
   background: var(--color-background);
   color: var(--color-foreground);
@@ -125,7 +112,13 @@ h1, h2, h3, h4, h5, h6 {
   font-family: "Fraunces", Georgia, serif;
   font-optical-sizing: auto;
   font-variation-settings: "SOFT" 40;
-  letter-spacing: -0.015em;
+}
+/* Tracking follows size: large headings tighten, small ones sit near zero. In the base layer, so a
+   heading's own `tracking-*` class wins (it used to lose to an unlayered -0.015em for all sizes). */
+@layer base {
+  h1, h2 { letter-spacing: -0.02em; }
+  h3 { letter-spacing: -0.012em; }
+  h4, h5, h6 { letter-spacing: -0.005em; }
 }
 
 /* ========== ALPINE LIQUID GLASS ==========
@@ -258,6 +251,27 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Someone who asked the OS for more contrast gets solid glass with a clear edge, and darker greys. */
+@media (prefers-contrast: more) {
+  .glass-clear,
+  .glass-forest,
+  .glass-glacier {
+    background: var(--glass-solid);
+    border-color: currentColor;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass-pill { background: rgb(7 28 21); }
+  .glass-pill-frost { background: #fff; box-shadow: inset 0 0 0 1.5px rgb(18 56 42); }
+  .glass-pill-clear { background: rgb(255 255 255 / 0.28); box-shadow: inset 0 0 0 1px #fff; }
+  .text-muted:not(.dark *),
+  .text-slate-400:not(.dark *),
+  .text-slate-500:not(.dark *),
+  .text-slate-600:not(.dark *) {
+    color: #25302b;
+  }
+}
+
 /* ========== LIQUID GLASS BUTTONS (owner, 19 Dec: "every button should feel like liquid glass") ==========
    Every Button (and buttonVariants link) carries `liquid-glass`: a bright specular rim on the
    top edge, a curved sheen over the upper half like light on a glass pill, a darker lower lip
@@ -314,8 +328,9 @@ h1, h2, h3, h4, h5, h6 {
    Buttons dip slightly while pressed and spring back on release, like iOS. On phones and
    tablets links and tappable cards do it too; with a mouse only buttons do, so text links
    don't wobble. The dip is quick; the release uses a spring curve with a tiny overshoot.
-   Uses the standalone `scale` property in the base layer, so any element with its own
-   scale or transition utility keeps those. Off with reduced motion. */
+   Uses the standalone `scale` property in the base layer. A `transition-*` utility would drop
+   `scale` from the transition and make the press snap, so buttons with `transition-colors` get it
+   back below, and controls that need a custom list use the `press` utility. Off with reduced motion. */
 @layer base {
   :root {
     --ease-spring: linear(0, 0.3 6%, 0.86 16%, 1.08 25%, 1.1 30%, 1.05 40%, 0.99 52%, 1 70%, 1);
@@ -354,6 +369,24 @@ h1, h2, h3, h4, h5, h6 {
     label:has(> input[type="radio"]):active {
       scale: 0.97;
       transition-duration: 90ms, 150ms, 150ms, 150ms, 150ms;
+      transition-timing-function: var(--ease-out);
+    }
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .press,
+    button.transition-colors,
+    [role="button"].transition-colors {
+      transition-property: scale, color, background-color, border-color, opacity, box-shadow;
+      transition-duration: 450ms, 150ms, 150ms, 150ms, 150ms, 150ms;
+      transition-timing-function: var(--ease-spring), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out);
+    }
+    .press:active,
+    button.transition-colors:active,
+    [role="button"].transition-colors:active {
+      transition-duration: 90ms, 150ms, 150ms, 150ms, 150ms, 150ms;
       transition-timing-function: var(--ease-out);
     }
   }
@@ -485,10 +518,13 @@ section.py-section:not(.frame) + section.py-section:not(.frame) {
 /* ========== KEYBOARD FOCUS RING ========== */
 /* Visible ring for keyboard users only (not mouse), site-wide baseline. */
 
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-radius: 6px;
+/* In the base layer, so a control with its own ring replaces this one instead of showing both. The
+   outline follows the control's own corners; don't set a radius here (it reshaped pills and fields). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
 
 /* ========== CUSTOM SCROLLBAR (desktop) ========== */

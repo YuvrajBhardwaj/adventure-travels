@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { faqItems } from "@/data/treks";
 import { FadeUp, StaggerContainer, StaggerItem } from "./MotionWrapper";
 import { Input } from "@/components/ui/input";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
 
 function FAQItem({ faq, isOpen, onToggle }: { faq: (typeof faqItems)[0]; isOpen: boolean; onToggle: () => void }) {
   const reduce = useReducedMotion();
@@ -22,7 +22,7 @@ function FAQItem({ faq, isOpen, onToggle }: { faq: (typeof faqItems)[0]; isOpen:
         </span>
         <motion.span
           animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={reduce ? { duration: 0 } : transition("fast")}
+          transition={reduce ? { duration: 0 } : SPRING.pill}
           className={`mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center ${isOpen ? "text-primary" : "text-foreground"}`}
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} aria-hidden>
@@ -38,7 +38,7 @@ function FAQItem({ faq, isOpen, onToggle }: { faq: (typeof faqItems)[0]; isOpen:
             initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
             animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-            transition={transition("base", "inOut")}
+            transition={reduce ? transition("base", "inOut") : { ...SPRING.sheet, opacity: transition("base", "inOut") }}
             className="overflow-hidden"
           >
             <p className="max-w-2xl pb-6 pr-10 text-base leading-relaxed text-muted">{faq.a}</p>
