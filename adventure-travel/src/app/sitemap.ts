@@ -3,6 +3,7 @@ import { treks } from "@/data/treks";
 import { courses } from "@/data/courses";
 import { TOURS } from "@/data/tours";
 import { guides } from "@/data/guides";
+import { CAMPS } from "@/data/camps";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -24,6 +25,7 @@ const STATIC_ROUTES = [
   { url: `${BASE}/courses`, changeFrequency: "monthly" as const, priority: 0.8 },
   { url: `${BASE}/destinations`, changeFrequency: "monthly" as const, priority: 0.8 },
   { url: `${BASE}/activities`, changeFrequency: "monthly" as const, priority: 0.8 },
+  { url: `${BASE}/camping`, changeFrequency: "monthly" as const, priority: 0.8, ...ownImages("/assets/camping/camp-12.jpg", ...CAMPS.map((c) => c.image)) },
   { url: `${BASE}/contact`, changeFrequency: "yearly" as const, priority: 0.5 },
   { url: `${BASE}/faq`, changeFrequency: "monthly" as const, priority: 0.7 },
   { url: `${BASE}/cancellation-policy`, changeFrequency: "yearly" as const, priority: 0.3 },

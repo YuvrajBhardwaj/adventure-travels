@@ -22,6 +22,7 @@ const quickLinks = [
   { label: "All treks", href: "/treks" },
   { label: "Snow School", href: "/courses" },
   { label: "Destinations", href: "/destinations" },
+  { label: "Camping", href: "/camping" },
   { label: "Activities", href: "/activities" },
   { label: "About us", href: "/#about" },
   { label: "FAQ", href: "/faq" },

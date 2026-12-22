@@ -23,14 +23,14 @@ const WHATSAPP = "https://wa.me/917817912062";
 type MenuId = "treks" | "tours" | "account";
 
 // Desktop links (master prompt 11): the four experiences, then About and Contact. Every target is
-// an existing route or anchor: Snow School = /courses, Camping = the camping section of
-// /activities, About = the "why trek with us" section on the home page (id="about").
+// an existing route or anchor: Snow School = /courses, Camping = /camping,
+// About = the "why trek with us" section on the home page (id="about").
 // Destinations and Activities moved into the Tours & Holidays menu.
 const NAV: { label: string; href: string; menu?: MenuId }[] = [
   { label: "Treks", href: "/treks", menu: "treks" },
   { label: "Snow School", href: "/courses" },
   { label: "Tours & Holidays", href: "/tours", menu: "tours" },
-  { label: "Camping", href: "/activities#camping" },
+  { label: "Camping", href: "/camping" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -81,7 +81,7 @@ const MOBILE_NAV: (MobileLink & { sub?: MobileLink[] })[] = [
       { label: "All tours", href: "/tours" },
     ],
   },
-  { label: "Camping", href: "/activities#camping" },
+  { label: "Camping", href: "/camping" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];

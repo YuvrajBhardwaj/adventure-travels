@@ -27,6 +27,7 @@ import {
   BedDouble,
   CalendarDays,
   Car,
+  Check,
   ChevronRight,
   ClipboardList,
   FileCheck2,
@@ -62,7 +63,7 @@ import {
 } from "@/lib/departures";
 import { MONTHS } from "@/lib/season";
 import { DEPARTURE_CALENDAR, MONTH_HIGHLIGHTS } from "@/data/trekSeasons";
-import { getTrekPackage } from "@/data/trekPackage";
+import { getTrekPackage, longestTrekDay } from "@/data/trekPackage";
 import ScholarshipsTab from "./ScholarshipsTab";
 import { printItinerary } from "./printItinerary";
 import NoPhoto from "@/components/NoPhoto";
@@ -83,7 +84,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { DURATION, EASE, SPRING, transition } from "@/lib/motion";
 import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
 // The site's one difficulty palette (also used by QuickInfoModal and the trek cards).
-import { DIFFICULTY_COLORS, DIFFICULTY_INK } from "@/data/treks";
+import { DIFFICULTIES, DIFFICULTY_COLORS, DIFFICULTY_INK, treks } from "@/data/treks";
 
 const SEAT_STYLE: Record<SeatStatus, { dot: string; text: string; legend: string }> = {
   available: { dot: "bg-emerald-600", text: "text-emerald-700", legend: "Available" },
@@ -368,7 +369,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
             <div id="trek-tabpanels" className="scroll-mt-36">
               {TABS.map((tab, index) => (
                 <TabPanel key={tab} index={index} active={activeTab === tab} reduceMotion={!!shouldReduceMotion}>
-                  {tab === "Overview" && <OverviewTab trek={trek} />}
+                  {tab === "Overview" && <OverviewTab trek={trek} onNav={goToTab} />}
                   {tab === "Dates" && <DatesTab trek={trek} dates={dates} onRegister={registerForDate} />}
                   {tab === "Itinerary" && (
                     <ItineraryTab
@@ -916,27 +917,38 @@ const ONE_TONE =
   "from-glacier/70 to-glacier/40 text-moss ring-moss/15 dark:from-white/10 dark:to-white/5 dark:text-emerald-300 dark:ring-white/10";
 const TILE_TONES: Record<Tone, string> = { emerald: ONE_TONE, sky: ONE_TONE, amber: ONE_TONE, orange: ONE_TONE };
 
+// ponytail: age/fitness heuristics keyed off difficulty; replace with per-trek data if it ever matters
+const AGE_BY_DIFFICULTY: Record<Trek["difficulty"], string> = {
+  Easy: "8 – 62 years",
+  Moderate: "10 – 60 years",
+  Challenging: "14 – 55 years",
+  Strenuous: "16 – 50 years",
+};
+const FITNESS_BY_DIFFICULTY: Record<Trek["difficulty"], string> = {
+  Easy: "5 km in 45 mins",
+  Moderate: "5 km in 40 mins",
+  Challenging: "5 km in 35 mins",
+  Strenuous: "10 km in 60 mins",
+};
+/** Same rule as the FAQ: no experience for Easy and Moderate, multi-day hiking for the rest. */
+const needsExperience = (trek: Trek) => trek.difficulty === "Challenging" || trek.difficulty === "Strenuous";
+
 function QuickInfo({ trek }: { trek: Trek }) {
   const totalHours = trek.itinerary.reduce((sum, d) => sum + d.hours, 0);
   const ft = Math.round(trek.maxAltitude * 3.28084);
-  // ponytail: age/fitness heuristics keyed off difficulty — replace with per-trek data if it ever matters
-  const AGE_BY_DIFFICULTY: Record<string, string> = {
-    Easy: "8 – 62 years",
-    Moderate: "10 – 60 years",
-    Challenging: "14 – 55 years",
-    Strenuous: "16 – 50 years",
-  };
-  const FITNESS_BY_DIFFICULTY: Record<string, string> = {
-    Easy: "5 km in 45 mins",
-    Moderate: "5 km in 40 mins",
-    Challenging: "5 km in 35 mins",
-    Strenuous: "10 km in 60 mins",
-  };
   // Kept after closing (open: false) so the dialog can animate out with its content.
   const [openModal, setOpenModal] = useState<{ id: QuickInfoId; open: boolean } | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const items: { id: QuickInfoId; label: string; value: string; color?: string; icon: LucideIcon; tone: Tone }[] = [
     { id: "difficulty", label: "Trek Difficulty", value: trek.difficulty, color: DIFFICULTY_COLORS[trek.difficulty], icon: Gauge, tone: "emerald" },
+    { id: "basecamp", label: "Basecamp", value: trek.location ?? trek.region, icon: MapPin, tone: "orange" },
+    { id: "age", label: "Suitable For", value: AGE_BY_DIFFICULTY[trek.difficulty], icon: UserCheck, tone: "emerald" },
+    { id: "accommodation", label: "Accommodation", value: trek.stay?.label ?? "Tents & Mountain Lodges", icon: Tent, tone: "amber" },
+    { id: "fitness", label: "Fitness Criteria", value: FITNESS_BY_DIFFICULTY[trek.difficulty], icon: Footprints, tone: "orange" },
+    { id: "offloading", label: "Offloading", value: "Available", icon: Backpack, tone: "sky" },
+    { id: "cloakroom", label: "Cloakroom", value: "Available at Basecamp", icon: Luggage, tone: "emerald" },
+    // Already in the spec strip under the hero, so phones keep these four behind "Show more".
     { id: "duration", label: "Trek Duration", value: `${trek.days} Days · ${totalHours}h Trekking`, icon: Timer, tone: "sky" },
     {
       id: "altitude",
@@ -947,23 +959,21 @@ function QuickInfo({ trek }: { trek: Trek }) {
     },
     { id: "season", label: "Best Season", value: trek.bestSeason, icon: Sun, tone: "amber" },
     { id: "group", label: "Group Size", value: trek.groupSize ? `Max ${trek.groupSize} Trekkers` : "Small Groups", icon: Users, tone: "sky" },
-    { id: "basecamp", label: "Basecamp", value: trek.location ?? trek.region, icon: MapPin, tone: "orange" },
-    { id: "age", label: "Suitable For", value: AGE_BY_DIFFICULTY[trek.difficulty], icon: UserCheck, tone: "emerald" },
-    { id: "accommodation", label: "Accommodation", value: trek.stay?.label ?? "Tents & Mountain Lodges", icon: Tent, tone: "amber" },
-    { id: "fitness", label: "Fitness Criteria", value: FITNESS_BY_DIFFICULTY[trek.difficulty], icon: Footprints, tone: "orange" },
-    { id: "offloading", label: "Offloading", value: "Available", icon: Backpack, tone: "sky" },
-    { id: "cloakroom", label: "Cloakroom", value: "Available at Basecamp", icon: Luggage, tone: "emerald" },
   ];
+  const FIRST = items.length - 4;
 
   return (
     <div>
       {/* Phones: one grouped list (like iOS Settings), so 11 facts take a third of the height; sm+: tiles. */}
       <div className="grid grid-cols-1 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:divide-white/10 dark:border-white/10 dark:bg-card sm:grid-cols-3 sm:gap-3 sm:divide-y-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:shadow-none sm:dark:bg-transparent">
-        {items.map((item) => (
+        {items.map((item, i) => (
           <button
             key={item.id}
             onClick={() => setOpenModal({ id: item.id, open: true })}
-            className="group relative flex items-center gap-3 overflow-hidden bg-white px-4 py-3 text-left transition-[border-color,box-shadow,transform,background-color] duration-200 ease-out active:bg-slate-50 motion-reduce:transition-none dark:bg-card sm:block sm:rounded-2xl sm:border sm:border-slate-200 sm:p-4 sm:shadow-sm sm:hover:-translate-y-0.5 sm:hover:border-emerald-300 sm:hover:shadow-lg sm:hover:shadow-emerald-900/10 sm:active:translate-y-0 sm:active:bg-white motion-reduce:hover:translate-y-0 sm:dark:border-white/10 sm:dark:hover:border-emerald-700"
+            className={cn(
+              "group relative flex items-center gap-3 overflow-hidden bg-white px-4 py-3 text-left transition-[border-color,box-shadow,transform,background-color] duration-200 ease-out active:bg-slate-50 motion-reduce:transition-none dark:bg-card sm:block sm:rounded-2xl sm:border sm:border-slate-200 sm:p-4 sm:shadow-sm sm:hover:-translate-y-0.5 sm:hover:border-emerald-300 sm:hover:shadow-lg sm:hover:shadow-emerald-900/10 sm:active:translate-y-0 sm:active:bg-white motion-reduce:hover:translate-y-0 sm:dark:border-white/10 sm:dark:hover:border-emerald-700",
+              i >= FIRST && !showAll && "max-sm:hidden"
+            )}
           >
             <div className="flex shrink-0 items-start justify-between sm:mb-3">
               <div
@@ -997,6 +1007,11 @@ function QuickInfo({ trek }: { trek: Trek }) {
           </button>
         ))}
       </div>
+      {!showAll && (
+        <Button variant="link" onClick={() => setShowAll(true)} className="mt-1 h-11 px-0 text-sm sm:hidden">
+          Show more facts
+        </Button>
+      )}
       {openModal && (
         <QuickInfoModal
           id={openModal.id}
@@ -1010,37 +1025,107 @@ function QuickInfo({ trek }: { trek: Trek }) {
   );
 }
 
-function OverviewTab({ trek }: { trek: Trek }) {
+/**
+ * "Is this trek for you?": an honest yes / not yet, worked out from the trek's own data, so people
+ * can rule a trek out as easily as in. Then the price: what it covers and what they pay elsewhere.
+ */
+function FitAndPrice({ trek, onNav }: { trek: Trek; onNav: (tab: Tab) => void }) {
+  const pkg = getTrekPackage(trek);
+  const hard = longestTrekDay(trek);
+  const experienced = needsExperience(trek);
+  const altitude = `${trek.maxAltitude.toLocaleString("en-IN")} m`;
+  const easier = treks
+    .filter((t) => t.slug !== trek.slug && t.region === trek.region && t.maxAltitude < trek.maxAltitude && DIFFICULTIES.indexOf(t.difficulty) < DIFFICULTIES.indexOf(trek.difficulty))
+    .sort((a, b) => DIFFICULTIES.indexOf(b.difficulty) - DIFFICULTIES.indexOf(a.difficulty) || a.price - b.price)[0];
+
+  const yes = [
+    experienced ? "You've done a multi-day trek before" : "You're new to trekking and reasonably fit",
+    `You can run ${FITNESS_BY_DIFFICULTY[trek.difficulty].replace("mins", "minutes")}`,
+    `You're fine walking ${hard.hours} hours on day ${hard.day}, the longest on foot`,
+  ];
+  const notYet = [
+    trek.maxAltitude >= 3500 ? `You have a heart, lung or blood-pressure condition and no doctor's clearance for ${altitude}` : "You have a heart, lung or blood-pressure condition and no doctor's clearance",
+    trek.stay ? "You'd rather not share a room" : "You need a private bathroom or mains power every night",
+    `You're outside the usual age range, ${AGE_BY_DIFFICULTY[trek.difficulty]}: ask us first`,
+  ];
+  // The lines a buyer weighs; the full lists are one tap away on What's Included.
+  const covered = pkg.included.slice(0, 5);
+  const separate = pkg.excluded.slice(0, 4);
+
+  const list = (items: string[], good: boolean) => (
+    <ul className="mt-3 space-y-2.5">
+      {items.map((t) => (
+        <li key={t} className="flex items-start gap-2.5 text-[15px] leading-snug text-foreground">
+          {good ? (
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-moss" strokeWidth={2.5} aria-hidden />
+          ) : (
+            <Minus className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" strokeWidth={2.5} aria-hidden />
+          )}
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  const h3 = "font-heading text-2xl font-semibold tracking-[-0.015em] text-foreground";
+  const h4 = "font-sans text-sm font-semibold tracking-normal text-foreground";
+
+  return (
+    <div className="mb-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-card">
+      <section aria-labelledby="fit-h" className="p-5 sm:p-6">
+        <h3 id="fit-h" className={h3}>Is this trek for you?</h3>
+        <div className="mt-4 grid gap-6 sm:grid-cols-2 sm:gap-8">
+          <div>
+            <h4 className={h4}>Go for it if</h4>
+            {list(yes, true)}
+          </div>
+          <div>
+            <h4 className={h4}>Talk to us first if</h4>
+            {list(notYet, false)}
+          </div>
+        </div>
+        {easier && (
+          <p className="mt-5 text-sm text-muted">
+            Want something gentler?{" "}
+            <Link href={`/treks/${easier.slug}`} className="font-semibold text-moss underline decoration-moss/40 underline-offset-4 hover:decoration-moss">
+              {easier.name}
+            </Link>{" "}
+            is graded {easier.difficulty.toLowerCase()} and tops out at {easier.maxAltitude.toLocaleString("en-IN")} m.
+          </p>
+        )}
+      </section>
+
+      <section aria-labelledby="price-h" className="p-5 sm:p-6">
+        <h3 id="price-h" className={h3}>
+          What <Price inr={trek.price} /> covers
+        </h3>
+        <p className="mt-1.5 text-sm text-muted">
+          Per person{priceRoute(trek) ? `, ${priceRoute(trek)}` : ""}. Checkout adds nothing to the trek fee.
+        </p>
+        <div className="mt-4 grid gap-6 sm:grid-cols-2 sm:gap-8">
+          <div>
+            <h4 className={h4}>In the price</h4>
+            {list(covered, true)}
+          </div>
+          <div>
+            <h4 className={h4}>You pay for separately</h4>
+            {list(separate, false)}
+          </div>
+        </div>
+        <Button variant="link" onClick={() => onNav("What's Included")} className="mt-3 h-11 px-0 text-sm">
+          See the full list
+        </Button>
+      </section>
+    </div>
+  );
+}
+
+function OverviewTab({ trek, onNav }: { trek: Trek; onNav: (tab: Tab) => void }) {
   return (
     <div>
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-foreground mb-6">Key Facts</h2>
-
-      {/* About This Trek */}
-      <div className="mb-6 rounded-2xl border border-emerald-100 bg-white p-5 sm:p-6 shadow-sm dark:border-emerald-800/30 dark:bg-card">
-        <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-          About This Trek
-          <span className="h-px flex-1 bg-emerald-200/70 dark:bg-emerald-800/40" aria-hidden />
-        </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-muted">{trek.blurb}</p>
-        <p className="mt-4 mb-2 font-nav text-xs font-semibold text-muted">Highlights</p>
-        <ul className="space-y-1.5">
-          {[
-            `Small-group departure, capped at ${trek.groupSize ?? 15} trekkers`,
-            "All permits & national park entry fees arranged",
-            "Experienced local trek leaders on every batch",
-            "All camping equipment provided · Freshly cooked meals on trail",
-            "First-aid kit & safety gear carried by the crew",
-          ].map((h) => (
-            <li key={h} className="flex items-start gap-2 text-sm text-foreground">
-              <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>{h}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
+      <h2 className="mb-3 text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-4xl">About this trek</h2>
+      <p className="mb-6 max-w-prose text-base leading-relaxed text-slate-600 sm:text-lg">{trek.blurb}</p>
+      <FitAndPrice trek={trek} onNav={onNav} />
+      <h3 className="mb-4 font-heading text-2xl font-semibold tracking-[-0.015em] text-foreground">Good to know</h3>
       <QuickInfo trek={trek} />
     </div>
   );

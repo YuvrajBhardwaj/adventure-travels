@@ -23,6 +23,8 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { EmptyState } from "@/components/ui/empty-state";
 import { seasonMonths } from "@/lib/season";
+import SeasonNow from "@/components/SeasonNow";
+import { useToday } from "@/lib/useToday";
 
 // Hero wallpaper: our own photos from these treks. Landscape shots only — portrait ones crop badly this wide.
 const HERO_PHOTOS = [
@@ -51,12 +53,15 @@ const DURATION_OPTIONS = [
   { label: "Up to 7 days", min: 0, max: 7 },
   { label: "8-14 days", min: 8, max: 14 },
   { label: "15+ days", min: 15, max: 999 },
+  // Last, so links already shared with ?duration=1..3 keep their meaning.
+  { label: "Up to 3 days", min: 0, max: 3 },
 ];
 const PRICE_OPTIONS = [
   { label: "Any Price", min: 0, max: 999999 },
   { label: "Under 20,000", min: 0, max: 20000 },
   { label: "20,000 - 30,000", min: 20000, max: 30000 },
   { label: "Above 30,000", min: 30000, max: 999999 },
+  { label: "Under 10,000", min: 0, max: 10000 },
 ];
 const SORT_OPTIONS = ["Sort by Popularity", "Price: Low to High", "Price: High to Low", "Duration: Short to Long", "Difficulty: Easy to Hard", "Altitude: High to Low"];
 // Shorter words on screen (the values above stay as they are): "Sort by Popularity" didn't fit
@@ -125,6 +130,17 @@ export default function TreksPage() {
   const [sort, setSort] = useState("Sort by Popularity");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const today = useToday();
+  const thisMonth = today ? Number(today.slice(5, 7)) - 1 : -1;
+
+  // One-tap answers to what people arrive asking. Each sets an ordinary filter, so it shows as a
+  // chip, lands in the URL and combines with the rest; tapping it again takes it off.
+  const quickPicks = [
+    ...(thisMonth >= 0 ? [{ label: `Good in ${MONTH_NAMES[thisMonth]}`, on: month === thisMonth, toggle: () => setMonth(month === thisMonth ? -1 : thisMonth) }] : []),
+    { label: "My first trek", on: difficulty === "Easy", toggle: () => setDifficulty(difficulty === "Easy" ? "All Levels" : "Easy") },
+    { label: "3 days or less", on: durationIdx === 4, toggle: () => setDurationIdx(durationIdx === 4 ? 0 : 4) },
+    { label: "Under Rs.10,000", on: priceIdx === 4, toggle: () => setPriceIdx(priceIdx === 4 ? 0 : 4) },
+  ];
 
   const filtered = useMemo(() => {
     let result = [...treks];
@@ -402,6 +418,23 @@ export default function TreksPage() {
               </Select>
             </div>
 
+            <div role="group" aria-label="Quick picks" className="-mx-4 -mt-2 mb-6 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+              {quickPicks.map((q) => (
+                <button
+                  key={q.label}
+                  type="button"
+                  aria-pressed={q.on}
+                  onClick={q.toggle}
+                  className={cn(
+                    "min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss",
+                    q.on ? "border-forest bg-forest text-white" : "border-slate-200 bg-card text-slate-700 hover:border-moss/50 hover:text-forest"
+                  )}
+                >
+                  {q.label}
+                </button>
+              ))}
+            </div>
+
             <h2 className="sr-only">Treks</h2>
             <div aria-live="polite">
               <AnimatePresence initial={false}>
@@ -552,7 +585,7 @@ function TrekRow({ trek, className }: { trek: Trek; className?: string }) {
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col py-1 pr-1">
-        <p className="truncate text-xs text-muted">{trek.location || trek.region}</p>
+        <p className="text-xs text-muted"><SeasonNow trek={trek} /></p>
         <h3 className="mt-0.5 line-clamp-2 font-heading text-lg font-medium leading-tight text-foreground">{trek.name}</h3>
         <p className="mt-1 text-[13px] tabular-nums text-slate-600">
           {trek.days} days · {trek.maxAltitude.toLocaleString("en-IN")} m · {trek.difficulty}
@@ -601,6 +634,7 @@ export function TrekCard({ trek, featured = false }: { trek: Trek; featured?: bo
       {/* Same edges and layout on the wide card as on the others: the content runs the full width. */}
       <div className="absolute inset-x-0 bottom-0 z-20 p-4 @xs:p-5">
         <p className="truncate text-xs text-white/70 @xs:text-sm">{trek.location || trek.region}</p>
+        <p className="mt-1 text-xs text-white/80 @xs:text-sm"><SeasonNow trek={trek} tone="dark" /></p>
         <h3 className="mt-1 font-heading text-2xl font-medium leading-[1.08] tracking-[-0.01em] text-white @xs:text-[1.75rem]">
           {trek.name}
         </h3>

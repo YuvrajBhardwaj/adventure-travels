@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: "What happens if weather affects my trek?",
-    a: "If weather conditions make a route unsafe, we'll adjust the itinerary or reschedule your trek. We build buffer days into our plans specifically for this purpose.",
+    a: "If weather conditions make a route unsafe, your trek leader changes the route or the day's plan. Some longer expeditions also keep a buffer day, marked in the itinerary. You can also move to another date of the same trek for free if you ask at least 7 days before departure.",
   },
 ];
 

@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { courses } from "@/data/courses";
 import Price from "@/components/Price";
+import CourseCompare from "@/components/CourseCompare";
+import NoSnowNote from "@/components/NoSnowNote";
 import { buttonVariants } from "@/components/ui/button";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/MotionWrapper";
 import { EASE, transition } from "@/lib/motion";
@@ -158,8 +160,9 @@ export default function CoursesPageClient() {
         <FadeUp className="mb-10 max-w-2xl sm:mb-14">
           <h2 className={cn(H2, "mb-4")}>Choose Your Course</h2>
           <p className="text-lg text-slate-600">
-            For first-timers and experienced skiers alike: step-by-step tracks taught by certified mountain guides.
+            Four courses start from zero. The fifth, backcountry touring, is for people who already ride red runs.
           </p>
+          <NoSnowNote className="mt-6" />
         </FadeUp>
 
         <StaggerContainer className="grid gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-1 lg:gap-14">
@@ -237,6 +240,8 @@ export default function CoursesPageClient() {
         </StaggerContainer>
       </section>
 
+      <CourseCompare />
+
       {/* Why Choose Us — a plain ruled list, no icon tiles */}
       <section className="frame bg-white py-section-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -245,9 +250,9 @@ export default function CoursesPageClient() {
           </FadeUp>
           <StaggerContainer className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-4">
             {[
-              { title: "Certified Instructors", desc: "Professional coaches with international certifications" },
-              { title: "Auli, 3,050m", desc: "Ski slopes with Nanda Devi views" },
-              { title: "All Equipment", desc: "Complete gear provided, so you don't need to bring anything" },
+              { title: "Small groups", desc: "Skiing and snowboarding taught in groups of at most 6 students to an instructor, with video of your own runs" },
+              { title: "Auli, 3,050m", desc: "Snow slopes facing Nanda Devi, India's second-highest peak, just above our base in Joshimath" },
+              { title: "All Equipment", desc: "Skis or board, boots and poles are in the price. Bring warm layers, gloves and goggles" },
               { title: "Course Certificate", desc: "Our private ski school certificate, plus a personal ski report. Registered with Uttarakhand Tourism (UTDB)" },
             ].map((item) => (
               <StaggerItem key={item.title} className="border-t border-slate-300 pt-4">

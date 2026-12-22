@@ -13,16 +13,15 @@ export default function StoriesTestimonials() {
   return (
     <section className="frame relative bg-card py-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="sr-only">FROM THE TRAIL</p>
         <FadeUp>
           <h2 className="max-w-4xl font-heading text-4xl font-medium leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
-            Stories from the mountains
+            Read before you go
           </h2>
         </FadeUp>
 
         {/* Phones and tablets: stories as tall photo cards */}
         <div className="mt-10 lg:hidden">
-          <SwipeRail label="Stories">
+          <SwipeRail label="Guides">
             {featuredStories.map((story) => (
               <RailItem key={story.id}>
                 <Link
