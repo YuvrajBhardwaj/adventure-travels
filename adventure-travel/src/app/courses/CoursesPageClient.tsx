@@ -1,5 +1,7 @@
 "use client";
 
+import { videoPoster } from "@/lib/videoPoster";
+import Snowfall from "@/components/Snowfall";
 import EnquireTab from "@/components/EnquireTab";
 import Link from "@/components/Link";
 import { useEffect, useRef, useState } from "react";
@@ -68,6 +70,7 @@ export default function CoursesPageClient() {
                 <video
                   key={HERO_MEDIA[idx].src}
                   src={HERO_MEDIA[idx].src}
+                  poster={videoPoster(HERO_MEDIA[idx].src)}
                   autoPlay
                   muted
                   loop
@@ -85,25 +88,30 @@ export default function CoursesPageClient() {
         </motion.div>
         {/* Scrims — dark top for the navbar, solid navy base melting into the page */}
         <div className="absolute inset-0 bg-gradient-to-b from-navy-hero/80 via-navy-hero/25 to-navy-hero/95" />
+        <Snowfall />
 
-        {/* Slide dots — the visible bar sits inside a 44px-tall hit area */}
-        <div className="absolute right-4 top-24 z-20 flex sm:right-5">
-          {HERO_MEDIA.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Go to slide ${i + 1}`}
-              onClick={() => setIdx(i)}
-              className="group flex h-11 items-center rounded-full px-[3px]"
-            >
-              <span
-                className={cn(
-                  "block h-1.5 rounded-full transition-colors duration-150 ease-out motion-reduce:transition-none",
-                  i === idx ? "w-6 bg-white" : "w-1.5 bg-white/40 group-hover:bg-white/70"
-                )}
-              />
-            </button>
-          ))}
+        {/* Slide counter (polish pass 2): too many photos for a row of dots, so "3 / 30" with
+            previous / next buttons (44px targets). */}
+        <div className="absolute right-3 top-24 z-20 flex items-center rounded-full bg-black/20 backdrop-blur-sm sm:right-5">
+          <button
+            type="button"
+            aria-label="Previous photo"
+            onClick={() => setIdx((i) => (i - 1 + HERO_MEDIA.length) % HERO_MEDIA.length)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 transition-colors duration-150 ease-out hover:text-white"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <span className="font-nav text-xs font-semibold tabular-nums text-white">
+            {idx + 1} <span className="text-white/60">/ {HERO_MEDIA.length}</span>
+          </span>
+          <button
+            type="button"
+            aria-label="Next photo"
+            onClick={() => setIdx((i) => (i + 1) % HERO_MEDIA.length)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 transition-colors duration-150 ease-out hover:text-white"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+          </button>
         </div>
 
         {/* Copy */}
@@ -154,7 +162,7 @@ export default function CoursesPageClient() {
           </p>
         </FadeUp>
 
-        <StaggerContainer className="flex flex-col gap-8 sm:gap-14">
+        <StaggerContainer className="grid gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-1 lg:gap-14">
           {courses.map((course, i) => {
             const displayPrice = course.tiers ? Math.min(...course.tiers.map((t) => t.priceBase)) : course.price;
             const flip = i % 2 === 1;
@@ -180,22 +188,22 @@ export default function CoursesPageClient() {
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                     {course.featured && (
-                      <span className="absolute left-4 top-4 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white">
-                        MOST POPULAR
+                      <span className="absolute left-4 top-4 z-[2] rounded-full bg-lime px-3 py-1 text-xs font-semibold text-navy-deep">
+                        Most popular
                       </span>
                     )}
                   </div>
 
                   <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
-                    <p className="font-heading text-4xl font-semibold leading-none tracking-[-0.03em] text-slate-900 sm:text-6xl">
-                      {course.duration}
-                    </p>
-                    <p className="mt-2 font-heading text-lg text-sky-700 sm:mt-3 sm:text-2xl">{course.dates}</p>
-
-                    <h3 className="mt-4 font-heading text-xl sm:mt-6 font-semibold text-slate-900 underline-offset-4 group-hover:underline">
+                    {/* The course name leads; duration and season are the facts under it (polish pass 2). */}
+                    <h3 className="font-heading text-2xl font-semibold leading-tight tracking-[-0.02em] text-slate-900 underline-offset-4 group-hover:underline sm:text-3xl lg:text-4xl">
                       {course.name}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                      <span className="rounded-full bg-sky-100 px-2.5 py-1 font-semibold text-sky-800">{course.duration}</span>
+                      <span className="text-slate-600">{course.dates}</span>
+                    </p>
+                    <p className="mt-2 text-sm text-slate-500">
                       {course.type} <span aria-hidden className="mx-1.5 text-slate-300">·</span> {course.level}
                     </p>
                     <p className="mt-3 line-clamp-2 text-slate-600">{course.shortDescription}</p>
@@ -265,7 +273,7 @@ export default function CoursesPageClient() {
               href="https://wa.me/917817912062?text=Hi!%20I'm%20interested%20in%20the%20skiing/snowboarding%20course%20in%20Auli."
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg" }), "group px-8 focus-visible:ring-offset-navy")}
+              className={cn(buttonVariants({ variant: "lime", size: "lg" }), "group px-8 focus-visible:ring-offset-navy")}
             >
               Book on WhatsApp
               <svg className="h-5 w-5 transition-transform duration-150 ease-out group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
@@ -274,29 +282,60 @@ export default function CoursesPageClient() {
         </FadeUp>
       </section>
 
-      {/* Course Film — playable with sound (native controls) */}
+      {/* Course Film — poster with the site's glass play button; native controls once it plays */}
       <section className="frame bg-white py-section-sm">
         <FadeUp className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 className={cn(H2, "mb-4")}>See the Slopes for Yourself</h2>
           <p className="mb-8 max-w-2xl text-lg text-slate-600">
             Straight from our courses in Auli. Hit play and turn the sound on.
           </p>
-          <video
-            controls
-            controlsList="nodownload"
-            preload="none"
-            playsInline
-            src="/assets/snowboarding/IMG_1477.mp4"
-            poster="https://images.pexels.com/photos/848591/pexels-photo-848591.jpeg?w=1200&q=80"
-            className="block max-h-[80vh] w-full rounded-2xl bg-navy object-contain"
-            aria-label="Course video from Auli snow sports academy"
-          />
+          <CourseFilm src="/assets/snowboarding/IMG_1477.mp4" />
           <p className="mt-3 text-xs text-slate-500">
             Filmed on our Auli slopes during past courses.
           </p>
         </FadeUp>
       </section>
       <EnquireTab subject="a course" kind="course" heading="Questions about a course?" message="I'd like to know more about your ski and snowboard courses in Auli: dates, price and availability." />
+    </div>
+  );
+}
+
+/**
+ * The course film at rest: its poster with one large glass play button (polish pass 3), not
+ * the browser's control bar over a still. Pressing play starts it with sound, and the browser's
+ * own controls take over for seeking and volume.
+ */
+function CourseFilm({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  return (
+    <div className="relative overflow-hidden rounded-2xl bg-navy">
+      <video
+        ref={ref}
+        controls={started}
+        controlsList="nodownload"
+        preload="none"
+        playsInline
+        src={src}
+        poster={videoPoster(src)}
+        className="block max-h-[80vh] w-full object-contain"
+        aria-label="Course video from Auli snow sports academy"
+      />
+      {!started && (
+        <button
+          type="button"
+          onClick={() => {
+            setStarted(true);
+            void ref.current?.play();
+          }}
+          className="group absolute inset-0 z-[2] flex items-center justify-center bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent"
+          aria-label="Play the course video"
+        >
+          <span className="liquid-glass liquid-glass-clear flex h-20 w-20 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white transition-transform duration-200 ease-out group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">
+            <svg className="ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+          </span>
+        </button>
+      )}
     </div>
   );
 }

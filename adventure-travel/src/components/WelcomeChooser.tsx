@@ -100,7 +100,7 @@ export default function WelcomeChooser() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="min-w-0 lg:col-span-4">
           {/* the page's one small label */}
-          <p className="font-nav text-xs font-semibold uppercase tracking-[0.28em] text-muted">Himalayan Arc Adventure</p>
+          <p className="font-nav text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">Himalayan Arc Adventure</p>
           <h2 id="where-to-heading" className="mt-4 font-heading text-4xl font-medium leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
             Where to today?
           </h2>
@@ -123,7 +123,7 @@ export default function WelcomeChooser() {
                   onClick={() => setActiveId(tile.id)}
                   onKeyDown={(e) => onTileKey(e, i)}
                   className={`group relative min-h-11 border-foreground/15 text-left transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none lg:flex lg:items-baseline lg:justify-between lg:border-t lg:py-4 ${
-                    isActive ? "text-foreground" : "text-foreground/45 hover:text-foreground/75"
+                    isActive ? "text-foreground" : "text-slate-500 hover:text-slate-700"
                   }`}
                 >
                   <span className="block font-heading text-xl font-medium tracking-[-0.015em] sm:text-2xl lg:text-3xl">

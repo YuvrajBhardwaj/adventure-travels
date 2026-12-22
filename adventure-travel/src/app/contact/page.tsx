@@ -15,7 +15,10 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd graph={[webPageLd("ContactPage", "/contact", "Contact Himalayan Arc Adventure", DESCRIPTION), breadcrumbLd([["Contact", "/contact"]])]} />
-      <ContactPageClient />
+      {/* The page's one <main> landmark (axe landmark-one-main / region). */}
+      <main id="main">
+        <ContactPageClient />
+      </main>
     </>
   );
 }

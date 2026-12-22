@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/Link";
 import { useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -8,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { FadeUp } from "@/components/MotionWrapper";
-import { transition } from "@/lib/motion";
+import { SPRING } from "@/lib/motion";
 
 const FAQS = [
   {
@@ -41,7 +42,7 @@ function Collapse({ open, id, children }: { open: boolean; id: string; children:
       id={id}
       initial={false}
       animate={{ height: open ? "auto" : 0 }}
-      transition={reduce ? { duration: 0 } : transition("base")}
+      transition={reduce ? { duration: 0 } : SPRING.sheet}
       onAnimationComplete={() => setSettledClosed(!open)}
       hidden={!open && settledClosed}
       className="overflow-hidden"
@@ -86,39 +87,44 @@ export default function ContactPage() {
   };
 
   const infoLink = "block text-foreground transition-colors duration-150 ease-out hover:text-emerald-700";
-  const quickLink =
-    "group inline-flex min-h-11 items-center gap-3 font-heading text-2xl font-semibold text-foreground underline decoration-slate-300 decoration-1 underline-offset-[6px] transition-colors duration-150 ease-out hover:text-emerald-700 hover:decoration-emerald-600 sm:text-3xl";
+  const quickLinkOnDark =
+    "group inline-flex min-h-11 items-center gap-3 font-heading text-2xl font-semibold text-white underline decoration-white/30 decoration-1 underline-offset-[6px] transition-colors duration-150 ease-out hover:decoration-lime sm:text-3xl";
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header — words only. The form is the job; the human options sit right here, above it on phones. */}
-      <section className="border-b border-slate-200 dark:border-white/10">
-        <div className="mx-auto grid max-w-7xl items-end gap-8 px-4 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-36 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      {/* The site's dark page band (polish pass 2), with the call and WhatsApp links on it. */}
+      <header className="frame bg-navy text-white">
+        <div className="mx-auto grid max-w-7xl items-end gap-8 px-4 pb-12 pt-28 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-36">
           <div className="lg:col-span-7">
-            <p className="mb-4 text-sm text-muted">Get in Touch</p>
-            <h1 className="font-heading text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-6xl">
+            <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-white/60">
+            <Link href="/" className="inline-flex min-h-11 items-center transition-colors duration-150 ease-out hover:text-white">Home</Link>
+            <span aria-hidden>/</span>
+            <span className="text-white/90">Contact</span>
+          </nav>
+            <h1 className="font-heading text-5xl font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl xl:text-7xl">
               Plan Your Himalayan Adventure
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
               Our Joshimath team will help you plan your next Himalayan trek. Call, WhatsApp or write to us.
             </p>
           </div>
           <div className="flex flex-col items-start gap-1 lg:col-span-5 lg:items-end">
-            <a href="https://wa.me/917817912062" target="_blank" rel="noopener noreferrer" className={quickLink}>
-              <svg className="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} aria-hidden>
+            <a href="https://wa.me/917817912062" target="_blank" rel="noopener noreferrer" className={quickLinkOnDark}>
+              <svg className="h-6 w-6 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} aria-hidden>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641l-.442 1.768a1.875 1.875 0 002.261 2.261l1.768-.442c.6-.154 1.194.154 1.641.586A9.49 9.49 0 0012 20.25z" />
               </svg>
               WhatsApp
             </a>
-            <a href="tel:+917817912062" className={quickLink}>
-              <svg className="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} aria-hidden>
+            <a href="tel:+917817912062" className={quickLinkOnDark}>
+              <svg className="h-6 w-6 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} aria-hidden>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
               </svg>
               +91 78179 12062
             </a>
           </div>
         </div>
-      </section>
+      </header>
 
       {/* Main Contact Section */}
       <section className="mx-auto max-w-7xl px-4 py-section-sm sm:px-6 lg:px-8">

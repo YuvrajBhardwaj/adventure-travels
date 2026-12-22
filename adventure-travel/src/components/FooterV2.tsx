@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "@/components/Link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { FadeUp, StaggerContainer, StaggerItem } from "./MotionWrapper";
-import CurrencySwitcher, { LocateButton, NationalitySwitcher } from "./CurrencySwitcher";
+import { StaggerContainer, StaggerItem } from "./MotionWrapper";
+import { PriceSettings } from "./CurrencySwitcher";
 import { POPULAR_TREK_SLUGS, treks } from "@/data/treks";
 import { TOURS } from "@/data/tours";
 import { Input } from "@/components/ui/input";
@@ -148,15 +148,16 @@ export default function FooterV2() {
   );
 
   const iconButton =
-    "flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition-colors duration-150 ease-out hover:border-lime/40 hover:text-white active:bg-white/10";
-  const linkClass = "text-sm text-white/60 transition-colors duration-150 ease-out hover:text-lime";
+    "flex h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition-colors duration-150 ease-out hover:border-lime/40 hover:text-white active:bg-white/10";
+  // Desktop footer: an invisible 30px-tall hit area around each link (WCAG 2.5.8), without a taller footer.
+  const linkClass = "relative text-sm text-white/60 transition-colors duration-150 ease-out hover:text-lime before:absolute before:-inset-x-1 before:-inset-y-[5px] before:content-['']";
 
   const brand = (
     <div className="flex items-center gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/favicon.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
       <span className="flex flex-col leading-none">
-        <span className="font-nav text-[10px] font-bold uppercase tracking-[0.22em] text-white/60">Himalayan Arc</span>
+        <span className="font-nav text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Himalayan Arc</span>
         <span className="font-display text-[17px] font-[800] tracking-[-0.02em] text-white">Adventure</span>
       </span>
     </div>
@@ -196,7 +197,7 @@ export default function FooterV2() {
           </StaggerItem>
 
           <StaggerItem className="lg:col-span-2">
-            <h4 className="mb-4 font-nav text-sm font-semibold text-white/90">Explore</h4>
+            <h2 className="mb-4 font-nav text-sm font-semibold text-white/90">Explore</h2>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.label}>
@@ -207,7 +208,7 @@ export default function FooterV2() {
           </StaggerItem>
 
           <StaggerItem className="lg:col-span-4">
-            <h4 className="mb-4 font-nav text-sm font-semibold text-white/90">Popular treks</h4>
+            <h2 className="mb-4 font-nav text-sm font-semibold text-white/90">Popular treks</h2>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
               {popularTreks.map((trek) => (
                 <li key={trek.name}>
@@ -218,7 +219,7 @@ export default function FooterV2() {
           </StaggerItem>
 
           <StaggerItem className="lg:col-span-3">
-            <h4 className="mb-4 font-nav text-sm font-semibold text-white/90">Get in touch</h4>
+            <h2 className="mb-4 font-nav text-sm font-semibold text-white/90">Get in touch</h2>
             <ul className="space-y-2.5 text-sm text-white/60">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime/80" aria-hidden />
@@ -303,16 +304,13 @@ export default function FooterV2() {
           </div>
         </div>
 
-        {/* Bottom */}
-        <FadeUp>
+        {/* Bottom. No scroll reveal: it sits in the page's last 80px, where the reveal never fired on desktop. */}
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 md:mt-10 md:flex-row md:items-start">
             <p className="text-center text-xs leading-relaxed text-white/50 md:text-left">
               &copy; {new Date().getFullYear()} Himalayan Arc Adventure · Registered with the Uttarakhand Tourism Development Board.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-white/50">
-              <CurrencySwitcher />
-              <NationalitySwitcher />
-              <LocateButton className="text-white/70 hover:text-white" />
+              <PriceSettings />
               {legalLinks.map((link) => (
                 <Link key={link.label} href={link.href} className="inline-flex min-h-11 items-center transition-colors duration-150 ease-out hover:text-white md:min-h-0">
                   {link.label}
@@ -320,7 +318,6 @@ export default function FooterV2() {
               ))}
             </div>
           </div>
-        </FadeUp>
       </div>
     </footer>
   );

@@ -20,15 +20,26 @@ import { SPRING, transition } from "@/lib/motion";
 
 const WHATSAPP = "https://wa.me/917817912062";
 
-type MenuId = "treks" | "activities" | "account";
+type MenuId = "treks" | "tours" | "account";
 
+// Desktop links (master prompt 11): the four experiences, then About and Contact. Every target is
+// an existing route or anchor: Snow School = /courses, Camping = the camping section of
+// /activities, About = the "why trek with us" section on the home page (id="about").
+// Destinations and Activities moved into the Tours & Holidays menu.
 const NAV: { label: string; href: string; menu?: MenuId }[] = [
   { label: "Treks", href: "/treks", menu: "treks" },
-  { label: "Tours", href: "/tours" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Courses", href: "/courses" },
-  { label: "Activities", href: "/activities", menu: "activities" },
+  { label: "Snow School", href: "/courses" },
+  { label: "Tours & Holidays", href: "/tours", menu: "tours" },
+  { label: "Camping", href: "/activities#camping" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
+];
+
+/** Rows of the desktop Tours & Holidays menu. */
+const TOURS_MENU = [
+  ...TOURS.map((t) => ({ label: t.name, description: `${t.days} days · ${t.route.join(" – ")}`, href: t.href })),
+  { label: "Destinations", description: "Where we trek and travel", href: "/destinations" },
+  { label: "Activities", description: "Camping, skiing, paragliding", href: "/activities" },
 ];
 
 // Quick chips in the phone menu: treks with our own photos.
@@ -42,39 +53,6 @@ const DIFFICULTY_LINKS = (["Easy", "Moderate", "Challenging", "Strenuous"] as co
   difficulty,
   count: treks.filter((t) => t.difficulty === difficulty).length,
 }));
-
-const icon = (d: string) => (
-  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" d={d} />
-  </svg>
-);
-
-const activities = [
-  {
-    label: "Trekking",
-    href: "/treks",
-    description: "Guided Himalayan treks",
-    icon: icon("M3 20l6.5-11 4 6.5 2.5-4L21 20H3zM14 6a2 2 0 100-4 2 2 0 000 4z"),
-  },
-  {
-    label: "Skiing & Snowboarding",
-    href: "/activities#skiing",
-    description: "7-day courses in Auli",
-    icon: icon("M4 20l16-6M7 4l4 9M9.5 7.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM13 13l3 3"),
-  },
-  {
-    label: "Camping",
-    href: "/activities#camping",
-    description: "Riverside & mountain camps",
-    icon: icon("M2 20h20M12 4L4 20M12 4l8 16M12 4v16M9.5 20L12 15l2.5 5"),
-  },
-  {
-    label: "Paragliding",
-    href: "/activities#paragliding",
-    description: "Tandem flights in Bir Billing",
-    icon: icon("M3 9c3-4 15-4 18 0M3 9l9 8 9-8M12 17v3M8 9.5l4 7.5M16 9.5l-4 7.5"),
-  },
-];
 
 type MobileLink = { label: string; href: string; count?: number };
 
@@ -91,19 +69,20 @@ const MOBILE_NAV: (MobileLink & { sub?: MobileLink[] })[] = [
       { label: "Winter treks", href: "/winter-treks-uttarakhand" },
     ],
   },
+  { label: "Snow School", href: "/courses" },
   {
-    label: "Tours",
+    // Same labels and order as the desktop nav (NAV); the sub-list mirrors TOURS_MENU.
+    label: "Tours & Holidays",
     href: "/tours",
-    sub: [...TOURS.map((t) => ({ label: `${t.name} (${t.days} days)`, href: t.href })), { label: "All tours", href: "/tours" }],
+    sub: [
+      ...TOURS.map((t) => ({ label: `${t.name} (${t.days} days)`, href: t.href })),
+      { label: "Destinations", href: "/destinations" },
+      { label: "Activities", href: "/activities" },
+      { label: "All tours", href: "/tours" },
+    ],
   },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Courses", href: "/courses" },
-  {
-    label: "Activities",
-    href: "/activities",
-    sub: [...activities.map(({ label, href }) => ({ label, href })), { label: "All activities", href: "/activities" }],
-  },
-  { label: "FAQ", href: "/faq" },
+  { label: "Camping", href: "/activities#camping" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -179,6 +158,12 @@ export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  // Anchor links (Camping, About) count as current only on their own page, and never on home.
+  const isNavActive = (href: string) => {
+    if (!href.includes("#")) return isActive(href);
+    const base = href.split("#")[0];
+    return base !== "/" && pathname.startsWith(base);
+  };
   const isAdmin = user?.app_metadata?.role === "admin";
   const firstName = user?.user_metadata?.full_name?.split(" ")[0] || user?.email?.split("@")[0] || "";
   const initial = (firstName[0] || "U").toUpperCase();
@@ -283,9 +268,10 @@ export default function Navbar() {
                 height={192}
                 className={`w-auto rounded-full ring-1 ring-white/15 transition-[height,transform] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none ${scrolled ? "h-9" : "h-10 sm:h-11"}`}
               />
-              <span className="flex min-w-0 flex-col leading-none">
-                <span className="whitespace-nowrap font-nav text-[13px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">Himalayan Arc</span>
-                <span className="mt-1 whitespace-nowrap font-nav text-[8px] font-semibold uppercase tracking-[0.2em] text-emerald-300/90 sm:text-[10px] sm:tracking-[0.28em]">Adventure</span>
+              {/* Small desktops (1024–1279) show the badge alone, so the six links fit on one line. */}
+              <span className="flex min-w-0 flex-col leading-none lg:max-xl:hidden">
+                <span className="whitespace-nowrap font-nav text-[13px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">Himalayan Arc</span>{" "}
+                <span className="mt-1 whitespace-nowrap font-nav text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-200 sm:tracking-[0.28em]">Adventure</span>
               </span>
             </Link>
 
@@ -293,7 +279,7 @@ export default function Navbar() {
             {/* Not positioned, so the Treks panel spans the whole bar rather than this list. */}
             <ul className="ml-2 hidden items-center lg:flex" onPointerLeave={() => setHovered(null)}>
               {NAV.map((item) => {
-                const active = isActive(item.href);
+                const active = isNavActive(item.href);
                 const open = item.menu ? openMenu === item.menu : false;
                 const highlight = hovered === item.label || open;
                 const label = (
@@ -301,8 +287,8 @@ export default function Navbar() {
                     {(highlight || active) && (
                       <motion.span
                         layoutId={reduce ? undefined : "nav-hover"}
-                        transition={{ type: "spring", stiffness: 520, damping: 42 }}
-                        className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-lime"
+                        transition={SPRING.pill}
+                        className="glass-pill-clear absolute inset-0 -z-10 rounded-full"
                         aria-hidden
                       />
                     )}
@@ -310,7 +296,7 @@ export default function Navbar() {
                     {item.menu && <ChevronDown open={open} />}
                   </>
                 );
-                const linkClass = `relative z-0 flex items-center gap-1.5 rounded-full px-2.5 py-2 xl:px-3.5 font-nav text-[15px] font-medium tracking-[-0.01em] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                const linkClass = `relative z-0 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 xl:px-3.5 font-nav text-[15px] font-medium tracking-[-0.01em] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                   active || highlight ? "text-white" : "text-white/70"
                 }`;
                 return (
@@ -322,7 +308,19 @@ export default function Navbar() {
                       if (item.menu) openNow(item.menu);
                       else closeSoon();
                     }}
-                    className={item.menu === "activities" ? "relative" : undefined}
+                    className={item.menu === "tours" ? "relative" : undefined}
+                    // Keyboard: Tab out of an open menu closes it; ArrowDown on its trigger opens it
+                    // and moves into the first row.
+                    onBlur={(e) => {
+                      if (item.menu && open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenMenu(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (!item.menu || e.key !== "ArrowDown") return;
+                      e.preventDefault();
+                      const li = e.currentTarget;
+                      if (!open) setOpenMenu(item.menu);
+                      requestAnimationFrame(() => requestAnimationFrame(() => li.querySelector<HTMLElement>(`#nav-menu-${item.menu} a`)?.focus()));
+                    }}
                   >
                     {item.menu ? (
                       <button
@@ -341,38 +339,33 @@ export default function Navbar() {
                       </Link>
                     )}
 
-                    {/* Activities: a compact menu under its own trigger */}
-                    {item.menu === "activities" && (
+                    {/* Tours & Holidays: a compact menu under its own trigger */}
+                    {item.menu === "tours" && (
                       <AnimatePresence>
                         {open && (
                           <MenuPanel
                             reduce={reduce}
-                            id="nav-menu-activities"
-                            label="Activities"
+                            id="nav-menu-tours"
+                            label="Tours and holidays"
                             className="absolute left-1/2 top-full mt-3 max-h-[calc(100dvh-6rem)] w-[340px] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-navy-deep p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]"
                           >
-                            {activities.map((act) => (
+                            {TOURS_MENU.map((row) => (
                               <Link
-                                key={act.label}
-                                href={act.href}
+                                key={row.href}
+                                href={row.href}
                                 onClick={() => setOpenMenu(null)}
-                                className={cn("group flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-white/[0.06] focus-visible:bg-white/[0.06]", ROW_FOCUS)}
+                                className={cn("block rounded-xl px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-white/[0.06] focus-visible:bg-white/[0.06]", ROW_FOCUS)}
                               >
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 ring-1 ring-inset ring-emerald-300/15 transition-colors duration-150 ease-out group-hover:bg-emerald-400 group-hover:text-navy-deep">
-                                  {act.icon}
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block text-sm font-semibold text-white">{act.label}</span>
-                                  <span className="block text-xs text-white/55">{act.description}</span>
-                                </span>
+                                <span className="block text-sm font-semibold text-white">{row.label}</span>
+                                <span className="block text-xs text-white/60">{row.description}</span>
                               </Link>
                             ))}
                             <Link
-                              href="/activities"
+                              href="/tours"
                               onClick={() => setOpenMenu(null)}
                               className={cn("mt-1 flex items-center justify-between rounded-xl border-t border-white/[0.06] px-3 py-3 text-sm font-semibold text-emerald-300 transition-colors duration-150 ease-out hover:bg-white/[0.04]", ROW_FOCUS)}
                             >
-                              All activities
+                              All tours and holidays
                               <ArrowRight />
                             </Link>
                           </MenuPanel>
@@ -425,7 +418,7 @@ export default function Navbar() {
                         label="Account"
                         className="absolute right-0 top-full mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-navy-deep p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]"
                       >
-                        <p className="truncate px-3 pb-2 pt-2 text-xs text-white/45">{user.email}</p>
+                        <p className="truncate px-3 pb-2 pt-2 text-xs text-white/60">{user.email}</p>
                         <Link href="/dashboard" onClick={() => setOpenMenu(null)} className={cn(MENU_ROW, "text-white/85")}>
                           My bookings
                         </Link>
@@ -463,7 +456,7 @@ export default function Navbar() {
               <SheetTrigger asChild>
                 <button
                   aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                  className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 active:scale-95 motion-reduce:active:scale-100 lg:hidden"
+                  className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white press hover:bg-white/10 active:scale-95 motion-reduce:active:scale-100 lg:hidden"
                 >
                   <span className="relative block h-4 w-5">
                     <motion.span
@@ -499,7 +492,8 @@ export default function Navbar() {
         hideTitle
         hideClose
         popFrom="top right"
-        className="glass-forest inset-x-2 top-2 w-auto max-h-[calc(100dvh-1rem)] rounded-[28px] pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden"
+        overlayClassName="bg-slate-950/25 backdrop-blur-none"
+        className="glass-forest glass-thin menu-sheet inset-x-2 top-2 w-auto max-h-[calc(100dvh-1rem)] pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
       >
         <div className="flex h-16 shrink-0 items-center justify-between pl-4 pr-3">
           <Link
@@ -512,12 +506,12 @@ export default function Navbar() {
             <img src="/brand/badge.png" alt="" width={192} height={192} className="h-10 w-auto rounded-full ring-1 ring-white/20" />
             <span className="flex flex-col leading-none">
               <span className="whitespace-nowrap font-nav text-[15px] font-bold tracking-[-0.02em] text-white">Himalayan Arc</span>
-              <span className="mt-1 whitespace-nowrap font-nav text-[9px] font-semibold uppercase tracking-[0.26em] text-lime">Adventure</span>
+              <span className="mt-1 whitespace-nowrap font-nav text-[11px] font-semibold uppercase tracking-[0.26em] text-lime">Adventure</span>
             </span>
           </Link>
           <SheetClose
             aria-label="Close menu"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/15 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white press hover:bg-white/15 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
               <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
@@ -531,10 +525,10 @@ export default function Navbar() {
           variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.03, delayChildren: reduce ? 0 : 0.06 } } }}
           className="flex flex-col gap-3 px-3 pb-1"
         >
-          <MobileItem reduce={reduce} className="overflow-hidden rounded-2xl bg-white/[0.07]">
+          <MobileItem reduce={reduce} className="overflow-hidden rounded-[24px] bg-white/[0.08]">
             <ul className="divide-y divide-white/10">
               {MOBILE_NAV.map((item) => {
-                const active = isActive(item.href);
+                const active = isNavActive(item.href);
                 const tone = active ? "text-lime" : "text-white";
                 if (!item.sub) {
                   return (
@@ -587,7 +581,7 @@ export default function Navbar() {
             </ul>
           </MobileItem>
 
-          <MobileItem reduce={reduce} className="overflow-hidden rounded-2xl bg-white/[0.07]">
+          <MobileItem reduce={reduce} className="overflow-hidden rounded-[24px] bg-white/[0.08]">
             {user ? (
               <ul className="divide-y divide-white/10">
                 <li>
@@ -638,7 +632,7 @@ export default function Navbar() {
                   <Link
                     href={`/treks/${t.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-[13px] text-white/85 transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
+                    className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-[13px] text-white/85 press hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
                   >
                     {t.name}
                   </Link>
@@ -652,7 +646,7 @@ export default function Navbar() {
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-lime px-4 text-[15px] font-semibold text-forest-deep transition-[background-color,transform] duration-150 ease-out hover:bg-lime-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:active:scale-100"
+              className="liquid-glass flex min-h-12 w-full items-center justify-center gap-2 rounded-[24px] bg-lime px-4 text-[15px] font-semibold text-forest-deep press hover:bg-lime-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:active:scale-100"
             >
               <WhatsAppIcon className="h-5 w-5" />
               Chat with us on WhatsApp
@@ -705,7 +699,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
     <div className="mx-auto grid max-w-7xl grid-cols-[220px_minmax(0,1fr)] gap-10 px-8 py-8 xl:grid-cols-[240px_minmax(0,1fr)]">
       <div className="space-y-7">
         <div>
-          <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By region</p>
+          <p className="mb-2.5 font-nav text-xs font-semibold text-white/60">By region</p>
           <ul className="space-y-0.5">
             {REGION_LINKS.map((r) => (
               <li key={r.region}>
@@ -718,7 +712,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
                 >
                   {/* the highlight slides from row to row */}
                   {isOn("region", r.region) && (
-                    <motion.span layoutId="treks-menu-filter" aria-hidden className="absolute inset-0 -z-10 rounded-xl bg-white/[0.1]" transition={reduce ? { duration: 0 } : SPRING.pill} />
+                    <motion.span layoutId="treks-menu-filter" aria-hidden className="glass-pill-clear absolute inset-0 -z-10 rounded-xl" transition={reduce ? { duration: 0 } : SPRING.pill} />
                   )}
                   {r.region}
                   <span className="text-xs tabular-nums text-white/40">{r.count}</span>
@@ -728,7 +722,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
           </ul>
         </div>
         <div>
-          <p className="mb-2.5 font-nav text-xs font-semibold text-white/45">By difficulty</p>
+          <p className="mb-2.5 font-nav text-xs font-semibold text-white/60">By difficulty</p>
           <ul className="space-y-0.5">
             {DIFFICULTY_LINKS.map((d) => (
               <li key={d.difficulty}>
@@ -741,7 +735,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
                 >
                   {/* the highlight slides from row to row */}
                   {isOn("difficulty", d.difficulty) && (
-                    <motion.span layoutId="treks-menu-filter" aria-hidden className="absolute inset-0 -z-10 rounded-xl bg-white/[0.1]" transition={reduce ? { duration: 0 } : SPRING.pill} />
+                    <motion.span layoutId="treks-menu-filter" aria-hidden className="glass-pill-clear absolute inset-0 -z-10 rounded-xl" transition={reduce ? { duration: 0 } : SPRING.pill} />
                   )}
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: DIFFICULTY_COLORS[d.difficulty] }} aria-hidden />
                   {d.difficulty}
@@ -760,7 +754,7 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
           resetKey={filter ? `${filter.kind}:${filter.value}` : "all"}
           header={
             <div className="flex items-center gap-3">
-              <p className="font-nav text-xs font-semibold text-white/45" aria-live="polite">
+              <p className="font-nav text-xs font-semibold text-white/60" aria-live="polite">
                 {filter ? `${filter.value} · ${list.length} ${list.length === 1 ? "trek" : "treks"}` : `All ${treks.length} treks`}
               </p>
               {filter && (
@@ -809,12 +803,12 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
                     <NoPhoto className="h-full w-full" />
                   )}
                   <span className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-deep via-navy-deep/35 to-transparent" aria-hidden />
-                  <span className="absolute left-3 top-3 z-[2] font-nav text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85">{t.difficulty}</span>
+                  <span className="absolute left-3 top-3 z-[2] font-nav text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t.difficulty}</span>
                   <span className="absolute inset-x-0 bottom-0 z-[2] block px-3 pb-3">
                     <span className="block font-heading text-[17px] font-semibold leading-tight text-white transition-colors duration-150 ease-out group-hover/card:text-emerald-200">{t.name}</span>
                     <span className="mt-1.5 flex items-baseline gap-3 font-heading text-white">
-                      <span className="text-xl font-semibold tabular-nums">{t.days}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> days</span></span>
-                      <span className="text-xl font-semibold tabular-nums">{t.maxAltitude.toLocaleString("en-IN")}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> m</span></span>
+                      <span className="text-xl font-semibold tabular-nums">{t.days}<span className="ml-0.5 font-nav text-[11px] font-medium text-white/70"> days</span></span>
+                      <span className="text-xl font-semibold tabular-nums">{t.maxAltitude.toLocaleString("en-IN")}<span className="ml-0.5 font-nav text-[11px] font-medium text-white/70"> m</span></span>
                     </span>
                     <span className="mt-1.5 block h-5 text-white/80">
                       <ElevationLine profile={t.elevationProfile} compact strokeWidth={1.25} />

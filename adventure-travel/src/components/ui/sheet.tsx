@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { SPRING, transition } from "@/lib/motion";
 import {
@@ -16,8 +16,10 @@ import {
   useDialogState,
   useInheritedTone,
 } from "./dialog";
+import { useSheetPull } from "./sheet-pull";
 
-/** Edge drawer: the Dialog primitive, slid in with the sheet spring. */
+/** Edge drawer: the Dialog primitive, slid in with the sheet spring. Bottom sheets have a grabber
+ *  along the top: pull or flick it down to close, or catch the sheet while it is still moving. */
 export const Sheet = Dialog;
 export const SheetTrigger = DialogTrigger;
 export const SheetClose = DialogClose;
@@ -51,11 +53,11 @@ type SheetContentProps = Omit<
   tone?: "auto" | "light" | "dark";
   hideClose?: boolean;
   closeClassName?: string;
-  /** Drag toward the edge to close (left/right sheets only; top/bottom ones scroll). */
-  swipeToClose?: boolean;
   /** iOS-style "pop": grow out of the control that opened it (this CSS transform-origin,
    *  e.g. "top right" for a menu button) instead of sliding in from the edge. */
   popFrom?: string;
+  /** Classes for the dimmed backdrop, e.g. a lighter one so a glass sheet shows the page through it. */
+  overlayClassName?: string;
 };
 
 export function SheetContent({
@@ -66,8 +68,8 @@ export function SheetContent({
   tone = "auto",
   hideClose = false,
   closeClassName,
-  swipeToClose = false,
   popFrom,
+  overlayClassName,
   className,
   children,
   ...props
@@ -75,13 +77,11 @@ export function SheetContent({
   const { open, setOpen } = useDialogState();
   const reduce = useReducedMotion();
   const { anchorRef, dark } = useInheritedTone(tone, open);
-  const canDrag = swipeToClose && !reduce && (side === "left" || side === "right");
-
-  const onDragEnd = (_: unknown, info: PanInfo) => {
-    const toward = side === "right" ? info.offset.x : -info.offset.x;
-    const speed = side === "right" ? info.velocity.x : -info.velocity.x;
-    if (toward > 80 || speed > 500) setOpen(false);
-  };
+  const { panelRef, y: pullY, grabber } = useSheetPull(() => setOpen(false));
+  const pullable = side === "bottom" && !popFrom;
+  // The way out is the way in, on the same spring, so reopening mid-close just turns it around.
+  const away = reduce ? { opacity: 0 } : popFrom ? { opacity: 0, scale: 0.4 } : OFFSCREEN[side];
+  const here = reduce ? { opacity: 1 } : popFrom ? { opacity: 1, scale: 1 } : { x: 0, y: 0 };
 
   return (
     <>
@@ -90,7 +90,7 @@ export function SheetContent({
         {open && (
           <DialogPrimitive.Portal forceMount>
             <div className={cn(dark && "dark")}>
-              <DialogOverlay />
+              <DialogOverlay className={overlayClassName} />
               <DialogPrimitive.Content
                 asChild
                 forceMount
@@ -98,29 +98,21 @@ export function SheetContent({
                 {...props}
               >
                 <motion.div
-                  data-lenis-prevent
                   className={cn(
                     "fixed z-[151] flex flex-col overflow-y-auto overscroll-contain border-slate-200 bg-white text-slate-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] outline-none dark:border-white/10 dark:bg-navy-deep dark:text-white",
                     SIDES[side],
                     className
                   )}
-                  style={popFrom ? { transformOrigin: popFrom } : undefined}
-                  initial={reduce ? { opacity: 0 } : popFrom ? { opacity: 0, scale: 0.4 } : OFFSCREEN[side]}
-                  animate={reduce ? { opacity: 1 } : popFrom ? { opacity: 1, scale: 1 } : { x: 0, y: 0 }}
-                  exit={
-                    reduce
-                      ? { opacity: 0 }
-                      : popFrom
-                        ? { opacity: 0, scale: 0.4, transition: transition("base", "inOut") }
-                        : { ...OFFSCREEN[side], transition: transition("slow", "inOut") }
+                  ref={panelRef}
+                  style={popFrom ? { transformOrigin: popFrom } : pullable ? { y: pullY } : undefined}
+                  initial={away}
+                  animate={here}
+                  exit={away}
+                  transition={
+                    reduce ? transition("base") : popFrom ? { ...SPRING.pop, opacity: transition("base", "inOut") } : SPRING.sheet
                   }
-                  transition={reduce ? transition("base") : popFrom ? SPRING.pop : SPRING.sheet}
-                  drag={canDrag ? "x" : false}
-                  dragDirectionLock
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={side === "right" ? { left: 0, right: 0.6 } : { left: 0.6, right: 0 }}
-                  onDragEnd={canDrag ? onDragEnd : undefined}
                 >
+                  {pullable && grabber}
                   {title &&
                     (hideTitle ? (
                       <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>

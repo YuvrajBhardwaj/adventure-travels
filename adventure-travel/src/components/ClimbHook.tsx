@@ -154,6 +154,12 @@ function Climb() {
           ))}
         </motion.div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep/90 via-forest-deep/35 to-forest-deep/55" aria-hidden />
+        {/* Polish pass 2: the day copy sits top-left over bright snow and the route line, so a
+            soft eased shade from that corner keeps it readable (5:1+ on the brightest photo). */}
+        <div
+          className="absolute inset-0 -z-10 [background:radial-gradient(120%_70%_at_0%_0%,rgb(7_28_21/0.78)_0%,rgb(7_28_21/0.55)_35%,rgb(7_28_21/0.18)_65%,transparent_85%)]"
+          aria-hidden
+        />
 
         {/* The route, its stops and the walker. */}
         <svg viewBox={`0 0 ${box.w} ${box.h}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
@@ -184,7 +190,7 @@ function Climb() {
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-between px-4 pb-24 pt-24 sm:px-6 sm:pb-8 sm:pt-28 lg:px-8">
           <div className="flex items-start justify-between gap-6">
             <div className="max-w-md">
-              <p className="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-lime">The climb</p>
+              <p className="font-nav text-xs font-semibold uppercase tracking-[0.18em] text-lime">The climb</p>
               <h2 id="climb-heading" className="mt-3 text-3xl leading-[1.05] text-white sm:text-5xl">
                 {t.days} days. Up to {fmt(t.maxAltitude)} m.
               </h2>
@@ -201,7 +207,7 @@ function Climb() {
                   >
                     <p className="font-nav text-sm font-medium text-white/70">{s.kicker}</p>
                     <p className="mt-1 font-heading text-xl text-white sm:text-2xl">{s.title}</p>
-                    <p className="mt-1 text-sm text-white/75 sm:text-base">{s.body}</p>
+                    <p className="mt-1 text-sm text-white/85 [text-shadow:0_1px_10px_rgb(7_28_21/0.6)] sm:text-base">{s.body}</p>
                   </div>
                 ))}
               </div>

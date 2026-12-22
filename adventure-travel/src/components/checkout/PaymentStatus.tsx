@@ -29,8 +29,8 @@ const COPY: Record<PaymentPhase, { title: string; body: string }> = {
 
 function SuccessMark({ animate }: { animate: boolean }) {
   return (
-    <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-emerald-500/10">
-      <svg viewBox="0 0 96 96" className="h-24 w-24 text-emerald-600 dark:text-emerald-400" fill="none" aria-hidden>
+    <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-moss/10 dark:bg-lime/10">
+      <svg viewBox="0 0 96 96" className="h-24 w-24 text-moss dark:text-lime" fill="none" aria-hidden>
         <motion.circle
           cx="48"
           cy="48"
@@ -75,9 +75,9 @@ function Icon({ phase, animate }: { phase: PaymentPhase; animate: boolean }) {
   }
   return (
     <span className="relative flex h-20 w-20 items-center justify-center">
-      <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/15 motion-reduce:animate-none" />
+      <span className="absolute inset-0 animate-ping rounded-full bg-moss/15 motion-reduce:animate-none dark:bg-lime/15" />
       {/* Documented exception (FR-013): this spinner is the continuing state of the Pay button. */}
-      <Spinner size="md" className="h-9 w-9 text-emerald-600 dark:text-emerald-400" />
+      <Spinner size="md" className="h-9 w-9 text-moss dark:text-lime" />
     </span>
   );
 }

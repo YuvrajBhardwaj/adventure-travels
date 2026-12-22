@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { DURATION, EASE } from "@/lib/motion";
+import { animate, motion, AnimatePresence, useMotionValue, useTransform, type PanInfo } from "framer-motion";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { DURATION, EASE, SPRING } from "@/lib/motion";
+import { project, rubberband } from "@/lib/gesture";
 import { cn } from "@/lib/utils";
 
 export interface WallpaperSlide {
@@ -58,7 +60,11 @@ export default function WallpaperCarousel({
   const [paused, setPaused] = useState(false);
   const [holding, setHolding] = useState(false);
   const [tall, setTall] = useState<Record<string, boolean>>({});
-  const touchX = useRef<number | null>(null);
+  // Touch swipe: the photo leans the way the finger goes while it moves, growing just enough that
+  // its edges never show, then springs back as the next photo fades in.
+  const lean = useMotionValue(0);
+  const leanX = useTransform(lean, (v) => `${v * 100}%`);
+  const leanScale = useTransform(lean, (v) => 1 + 2 * Math.abs(v));
   const n = slides.length;
   const playing = !reduceMotion && !paused && !holding && n > 1;
 
@@ -83,38 +89,66 @@ export default function WallpaperCarousel({
     img.src = src;
   }, [idx, n, slides]);
 
+  const MAX_DOTS = 7;
   const go = (step: number) => setIdx((i) => (i + step + n) % n);
+  const isSwipe = (e: PointerEvent, info: PanInfo) =>
+    e.pointerType === "touch" && n > 1 && Math.abs(info.offset.x) > Math.abs(info.offset.y);
+  const onPan = (e: PointerEvent, info: PanInfo) => {
+    if (isSwipe(e, info) && !reduceMotion) lean.set(rubberband(info.offset.x / window.innerWidth, 1, 0.16));
+  };
+  const onPanEnd = (e: PointerEvent, info: PanInfo) => {
+    if (e.type !== "pointercancel" && isSwipe(e, info) && Math.abs(info.offset.x + project(info.velocity.x)) > window.innerWidth / 4) {
+      go(info.offset.x + project(info.velocity.x) < 0 ? 1 : -1);
+    }
+    animate(lean, 0, SPRING.sheet);
+  };
   const slide = slides[idx % Math.max(n, 1)];
   const isTall = slide && tall[slide.src];
 
   const controlButtons = (
     <div className="flex shrink-0 items-center">
       <ArrowButton dir="prev" onClick={() => go(-1)} />
-      {slides.map((s, i) => (
-        <button
-          key={`${i}-${s.src}`}
-          type="button"
-          onClick={() => setIdx(i)}
-          aria-label={`Show photo ${i + 1} of ${n}${s.caption ? `: ${s.caption}` : ""}`}
-          aria-current={i === idx}
-          className="group flex h-11 items-center justify-center rounded-full px-1 sm:min-w-6"
-        >
-          {i === idx ? (
-            <span className="relative block h-1.5 w-6 overflow-hidden rounded-full bg-white/40">
-              {/* Fills over the slide's time on screen, so it reads as "next photo coming" */}
-              <motion.span
-                key={`${idx}-${playing}`}
-                className="absolute inset-0 origin-left rounded-full bg-white"
-                initial={{ scaleX: playing ? 0 : 1 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: playing ? SLIDE_MS / 1000 : 0, ease: "linear" }}
-              />
-            </span>
-          ) : (
-            <span className="block h-1.5 w-1.5 rounded-full bg-white/45 transition-colors duration-150 ease-out group-hover:bg-white/80" />
-          )}
-        </button>
-      ))}
+      {n > MAX_DOTS ? (
+        // Many photos: a "3 / 20" counter instead of a long row of dots (polish pass 2).
+        <span className="px-2 font-nav text-xs font-semibold tabular-nums text-white [text-shadow:0_1px_6px_rgba(4,16,12,0.5)]">
+          {idx + 1} <span className="text-white/60">/ {n}</span>
+        </span>
+      ) : (
+        <>
+      {/* Phones: the dots are only an indicator (they can't be 24px targets side by side in this
+            width; the arrows move between photos). From sm up each dot is a button. */}
+        <span aria-hidden className="flex items-center gap-1.5 px-1.5 sm:hidden">
+          {slides.map((s, i) => (
+            <span key={`${i}-${s.src}`} className={cn("block h-1.5 rounded-full", i === idx ? "w-4 bg-white" : "w-1.5 bg-white/45")} />
+          ))}
+        </span>
+        {slides.map((s, i) => (
+          <button
+            key={`${i}-${s.src}`}
+            type="button"
+            onClick={() => setIdx(i)}
+            aria-label={`Show photo ${i + 1} of ${n}${s.caption ? `: ${s.caption}` : ""}`}
+            aria-current={i === idx}
+            className="group hidden h-11 min-w-6 items-center justify-center rounded-full px-1 sm:flex"
+          >
+            {i === idx ? (
+              <span className="relative block h-1.5 w-6 overflow-hidden rounded-full bg-white/40">
+                {/* Fills over the slide's time on screen, so it reads as "next photo coming" */}
+                <motion.span
+                  key={`${idx}-${playing}`}
+                  className="absolute inset-0 origin-left rounded-full bg-white"
+                  initial={{ scaleX: playing ? 0 : 1 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: playing ? SLIDE_MS / 1000 : 0, ease: "linear" }}
+                />
+              </span>
+            ) : (
+              <span className="block h-1.5 w-1.5 rounded-full bg-white/45 transition-colors duration-150 ease-out group-hover:bg-white/80" />
+            )}
+          </button>
+        ))}
+        </>
+      )}
       <ArrowButton dir="next" onClick={() => go(1)} />
       {!reduceMotion && (
         <button
@@ -136,29 +170,23 @@ export default function WallpaperCarousel({
   );
 
   return (
-    <section
+    <motion.section
       aria-roledescription={n > 1 ? "carousel" : undefined}
       aria-label={label}
-      className={`relative overflow-hidden bg-navy ${className}`}
+      className={`relative touch-pan-y overflow-hidden bg-navy ${className}`}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHolding(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHolding(false)}
       onFocus={() => setHolding(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHolding(false);
       }}
-      onTouchStart={(e) => {
-        touchX.current = e.touches[0].clientX;
-      }}
-      onTouchEnd={(e) => {
-        if (touchX.current === null || n < 2) return;
-        const dx = e.changedTouches[0].clientX - touchX.current;
-        touchX.current = null;
-        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-      }}
+      onPan={onPan}
+      onPanEnd={onPanEnd}
     >
       {slide ? (
         // initial={false}: the first slide renders at full opacity in the static HTML (no fade-in on
         // first paint); only later slides crossfade in.
+        <motion.div className="absolute inset-0" style={{ x: leanX, scale: leanScale }}>
         <AnimatePresence initial={false}>
           <motion.div
             key={idx}
@@ -190,6 +218,7 @@ export default function WallpaperCarousel({
             />
           </motion.div>
         </AnimatePresence>
+        </motion.div>
       ) : (
         <div className="absolute inset-0">{fallback}</div>
       )}
@@ -223,7 +252,7 @@ export default function WallpaperCarousel({
           {controlButtons}
         </div>
       )}
-    </section>
+    </motion.section>
   );
 }
 

@@ -5,7 +5,8 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { transition } from "@/lib/motion";
+import { SPRING, transition } from "@/lib/motion";
+import { useIsPhone, useSheetPull } from "./sheet-pull";
 
 /**
  * shadcn-style Dialog on @radix-ui/react-dialog (research R2): focus trap,
@@ -125,7 +126,8 @@ export function DialogOverlay({ className }: { className?: string }) {
         className={cn("fixed inset-0 z-[150] bg-slate-950/60 backdrop-blur-[2px]", className)}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+        // pointerEvents: the page takes taps the moment a dialog starts closing, not when it has gone.
+        exit={{ opacity: 0, pointerEvents: "none" }}
         transition={transition("base", "inOut")}
       />
     </DialogPrimitive.Overlay>
@@ -146,6 +148,19 @@ export function CloseButton({ className }: { className?: string }) {
   );
 }
 
+/** Where the last tap or click landed, so a dialog can grow out of what opened it. Null after a key press. */
+let lastPress: { x: number; y: number } | null = null;
+if (typeof window !== "undefined") {
+  window.addEventListener("pointerdown", (e) => (lastPress = { x: e.clientX, y: e.clientY }), { capture: true, passive: true });
+  window.addEventListener("keydown", () => (lastPress = null), { capture: true, passive: true });
+}
+
+/** transform-origin at the last press, for a panel centred in the window. */
+const originAtPress = () =>
+  lastPress
+    ? `calc(50% + ${Math.round(lastPress.x - window.innerWidth / 2)}px) calc(50% + ${Math.round(lastPress.y - window.innerHeight / 2)}px)`
+    : "center";
+
 const SIZES = {
   sm: "max-w-sm",
   md: "max-w-lg",
@@ -164,7 +179,7 @@ type ContentProps = Omit<
   hideTitle?: boolean;
   size?: keyof typeof SIZES;
   tone?: Tone;
-  /** "bottom": rises from the bottom edge on phones, centred from `sm` up. */
+  /** "bottom": a sheet from the bottom edge on phones (pull its top down to close), centred from `sm` up. */
   placement?: "center" | "bottom";
   hideClose?: boolean;
   closeClassName?: string;
@@ -183,10 +198,22 @@ export function DialogContent({
   children,
   ...props
 }: ContentProps) {
-  const { open } = useDialogState();
+  const { open, setOpen } = useDialogState();
   const reduce = useReducedMotion();
   const { anchorRef, dark } = useInheritedTone(tone, open);
-  const offsetY = placement === "bottom" ? 32 : 8;
+  const phone = useIsPhone();
+  const asSheet = placement === "bottom" && size !== "full" && phone;
+  const { panelRef, y: pullY, grabber } = useSheetPull(() => setOpen(false));
+  // Read once per opening, before the panel mounts, and kept so it closes back to the same place.
+  const [origin, setOrigin] = React.useState("center");
+  const [seenOpen, setSeenOpen] = React.useState(false);
+  if (open !== seenOpen) {
+    setSeenOpen(open);
+    if (open) setOrigin(originAtPress());
+  }
+
+  const away = reduce ? { opacity: 0 } : asSheet ? { y: "100%" } : { opacity: 0, scale: size === "full" ? 0.9 : 0.94 };
+  const here = reduce ? { opacity: 1 } : asSheet ? { y: 0 } : { opacity: 1, scale: 1 };
 
   return (
     <>
@@ -213,22 +240,20 @@ export function DialogContent({
                   {...props}
                 >
                   <motion.div
-                    data-lenis-prevent
                     className={cn(
                       "pointer-events-auto relative flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] outline-none dark:border-white/10 dark:bg-navy-deep dark:text-white",
                       placement === "bottom" && size !== "full" && "max-h-[90dvh] rounded-b-none sm:rounded-b-2xl",
                       SIZES[size],
                       className
                     )}
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: offsetY }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={
-                      reduce
-                        ? { opacity: 0, transition: transition("base", "inOut") }
-                        : { opacity: 0, scale: 0.98, y: offsetY / 2, transition: transition("base", "inOut") }
-                    }
-                    transition={transition("slow")}
+                    ref={panelRef}
+                    style={asSheet ? { y: pullY } : { transformOrigin: origin }}
+                    initial={away}
+                    animate={here}
+                    exit={away}
+                    transition={reduce ? transition("base", "inOut") : { ...SPRING.sheet, opacity: transition("base", "inOut") }}
                   >
+                    {asSheet && grabber}
                     {title &&
                       (hideTitle ? (
                         <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>

@@ -16,8 +16,29 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**You:** review PR 7~~ merged and live 19 Dec.
 - [x] ~~**Dev PR 8:** trek and Snow School pages: section tabs inside the content edges with a sliding pill, compact booking bar, no Enquire tab on phones.~~ (19 Dec.)
 - [x] ~~**Dev PR 7:** Treks menu row of all 21 treks with region and grade filter; "More treks like this" and the home Treks row as swipe rows of every trek; photo shimmer and failed-photo panel; press spring on buttons; shorter phone pages.~~ (19 Dec, branch `claude/project-thread-fov8kt`.)
-- [ ] **Dev:** /treks on phones is still about 12,500 px (21 tall photo cards). Options: a compact list view toggle, or a two-column grid of smaller cards. Squaring the cards was tried and hid the photos under the text.
-- [ ] **Dev:** apply the rest of the 13 motion rules where the UI exists (counters, slide direction between steps, expanding cards); see project notes.
+- [x] ~~**Dev:** /treks on phones is still about 12,500 px.~~ (19 Dec: compact list with a List / Photos switch, 5,174 px.)
+- [ ] **Dev (other thread):** the phone menu still lists Tours, Destinations, Courses, Activities; match the desktop labels (Snow School, Tours & Holidays, Camping, About) when that thread is done with the menu.
+- [x] ~~**Dev polish PR 1:** trek page spec strip and one icon tone; emerald re-tinted to moss; Enquire tab icon-only on phones; one button rule; hero word follows the mouse.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
+- [x] ~~**Dev polish PR 2:** liquid-glass buttons and Enquire tab; FAQ and Contact on the dark page band; floating filter bars; Snow School cards; "3 / 20" slideshow counter; /tours row; climb copy shade.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
+- [x] ~~**Dev polish PR 3:** tap areas, 10–11 px label floor, Inter FAQ chips (PR 2), one home trek-browse fewer, glass play button on the course film, one eyebrow style.~~ (19 Dec, branch `claude/project-thread-thxto3`.)
+- [ ] **You:** Vercel Web Analytics script 404s on every page (`/<id>/script.js`). Turn on Web Analytics in the Vercel project, or tell us to remove `<SiteAnalytics />`.
+- [ ] **You: decide** whether "Contact" in the navbar should be a button (an enquiry action) instead of a link. Today the one lime button is "Book a trek".
+- [x] ~~**Dev:** apply the rest of the 13 motion rules where the UI exists.~~ (19 Dec, PR 10: count-up, slide direction, undo; the rest explained in `docs/redesign/MOTION_SYSTEM.md`.)
+- [ ] **Dev (other thread, after PR 10 merges):** use `DetailGallery` for the trek and course photo galleries; match the phone menu labels to the new desktop nav. (Moss occupancy chip, one icon colour for the key-fact tiles and the Enquire tab name were done in PR 12.)
+- [ ] **Dev:** home is still about 12,500 px on phones and the finder sits below the first screen there; trek and tour pages have slow mobile LCP (5.7–6.4 s in Lighthouse); look at the hero image sizes.
+- [x] ~~**Dev:** Apple motion and design rules: swipeable viewers, pull-to-close sheets, smooth press, native scrolling, focus rings, contrast setting.~~ (22 Dec, branch `claude/project-thread-39x2sw`.)
+- [ ] **You:** try it on your own phone once it is on a preview link: swipe a trek gallery, pull the Enquire sheet down, open a tour photo and pull it down. Claude tested with simulated touches, not a real iPhone.
+- [ ] **You: decide** whether to keep the snowfall on Snow School heroes. The master prompt says no continuous background animation; it is light and stops off-screen and with reduce motion.
+- [x] ~~**Dev:** Snow School "chill" theme (glacier chrome, light snowfall).~~ (19 Dec, PR 9.)
+- [x] ~~**Dev (master prompt):** navbar labels, /treks on phones, gallery, motion rules, perf and a11y fixes, the six docs, 9-width screenshots.~~ (19 Dec, PR 10; status per section in `docs/redesign/CHECKLIST.md`.)
+- [ ] **You:** Trek The Himalayas blocks automated browsers, so it isn't in the audit. If you want it compared, open it on your phone and laptop and send screenshots of its trek list and a trek page.
+- [x] ~~**Dev:** /treks wide card uses the same layout and edges as the other cards.~~ (19 Dec, PR 11.)
+- [x] ~~**Dev:** footer price line: currency and price list from location, small "Change" panel.~~ (19 Dec, PR 12.)
+- [x] ~~**Dev:** swipeable photo gallery on trek and course pages; phone menu labels match the desktop nav.~~ (19 Dec, PR 13.)
+- [x] ~~**Dev:** gallery video tiles show a still frame instead of shimmering.~~ (19 Dec, PR 14.)
+- [x] ~~**Dev:** checkout and trek booking card restyled (lime Pay, forest Razorpay window, glacier Trek Cost card).~~ (19 Dec, PR 18.)
+- [x] ~~**Dev:** trek reservation form shortened (two cards, group stepper, note folded) and every tab highlight made a sliding glass pill.~~ (19 Dec.)
+- [ ] **You:** try a real checkout on the preview link (sign in, make a booking, open Pay) to see the new screens with live data; Claude could only check them with sample data.
 - [ ] **You: decide** whether to add summer content for Auli (summer treks or camps from Auli). With it, the Snow School section could get the Winter / Summer switch from the reference; without it, it stays winter only.
 - [ ] **You: decide** whether the hero sky should stay as photographed (deep blue) or get a light forest tint to match the palette. PR 1 leaves the photos untouched.
 

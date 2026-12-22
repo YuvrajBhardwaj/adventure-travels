@@ -18,10 +18,10 @@ export default function UpiDirectPay({ amountInr, reference }: { amountInr?: num
   const btn = buttonVariants({ variant: "outline", size: "lg", className: "w-full justify-center" });
 
   return (
-    <section aria-labelledby="upi-direct" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-card">
-      <h3 id="upi-direct" className="font-heading text-xl font-medium text-foreground">Pay directly by UPI</h3>
-      <p className="mt-1 text-sm text-muted">
-        No card fees. {amount ? <>Pay <strong className="text-foreground">{amount}</strong>, then</> : "After paying,"} send us the screenshot on WhatsApp and we
+    <section aria-labelledby="upi-direct" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-white/[0.04]">
+      <h3 id="upi-direct" className="font-heading text-xl font-medium text-foreground dark:text-white">Pay directly by UPI</h3>
+      <p className="mt-1 text-sm text-muted dark:text-slate-300">
+        No card fees. {amount ? <>Pay <strong className="text-foreground dark:text-white">{amount}</strong>, then</> : "After paying,"} send us the screenshot on WhatsApp and we
         confirm your booking.
       </p>
       <div className="mt-4 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
@@ -30,17 +30,17 @@ export default function UpiDirectPay({ amountInr, reference }: { amountInr?: num
           <a href={upiLink(amountInr, note, "tez://upi/pay")} className={btn}>Pay with Google Pay</a>
           <a href={upiLink(amountInr, note, "phonepe://pay")} className={btn}>Pay with PhonePe</a>
           <a href={upiLink(amountInr, note)} className={btn}>Other UPI app</a>
-          <p className="text-xs text-muted">
+          <p className="text-xs text-muted dark:text-slate-400">
             UPI ID: <span className="break-all font-mono">{UPI_ID}</span>
           </p>
         </div>
         <figure className="mx-auto text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/upi-qr.png" alt={`UPI QR code for ${UPI_ID}`} width={176} height={176} className="rounded-xl ring-1 ring-slate-200" />
-          <figcaption className="mt-2 text-xs text-muted">Scan with any UPI app{amount ? `, enter ${amount}` : ""}</figcaption>
+          <img src="/brand/upi-qr.png" alt={`UPI QR code for ${UPI_ID}`} width={176} height={176} className="rounded-xl bg-white p-2 ring-1 ring-slate-200 dark:ring-white/10" />
+          <figcaption className="mt-2 text-xs text-muted dark:text-slate-400">Scan with any UPI app{amount ? `, enter ${amount}` : ""}</figcaption>
         </figure>
       </div>
-      <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: "lg", className: "mt-5 w-full justify-center" })}>
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: "lg", className: "mt-5 h-auto min-h-12 w-full justify-center whitespace-normal py-3 text-center" })}>
         <BrandIcon brand="whatsapp" className="h-5 w-5" />
         Send payment screenshot on WhatsApp
       </a>

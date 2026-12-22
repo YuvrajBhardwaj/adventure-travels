@@ -112,8 +112,9 @@ export default function DestinationsPage() {
       </section>
 
       {/* Filter Panel + Search */}
-      <section className="sticky top-20 z-30 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      {/* A floating bar inside the content edges (like the trek page tabs), not a full-width strip. */}
+      <section className="sticky top-[4.75rem] z-30 mx-auto mt-3 max-w-7xl px-4 sm:top-[5.25rem] sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-card/90">
           <div className="flex flex-col items-center gap-3 md:flex-row md:gap-4">
             {/* Search */}
             <div className="relative w-full flex-1">
@@ -159,7 +160,7 @@ export default function DestinationsPage() {
       <section className="py-section-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="mb-8 text-sm text-muted">
-            Showing <span className="font-semibold text-primary">{filteredDestinations.length}</span> destinations
+            Showing <span className="font-semibold text-foreground">{filteredDestinations.length}</span> destinations
           </p>
 
           {!feature ? (
@@ -186,7 +187,7 @@ export default function DestinationsPage() {
                 </div>
                 <div className="lg:col-span-4">
                   <p className="text-sm text-muted">{feature.region}, {feature.country}</p>
-                  <h3 className="mt-2 font-heading text-4xl font-semibold tracking-[-0.025em] text-primary">
+                  <h3 className="mt-2 font-heading text-4xl font-semibold tracking-[-0.025em] text-foreground">
                     <Link
                       href={`/treks?destination=${encodeURIComponent(feature.slug)}`}
                       className="underline-offset-4 hover:underline"
@@ -225,7 +226,7 @@ export default function DestinationsPage() {
                           {dest.region}, {dest.country} <span aria-hidden className="mx-1.5 text-slate-300">·</span> {dest.category}{" "}
                           <span aria-hidden className="mx-1.5 text-slate-300">·</span> {dest.popularTreks.length} Treks
                         </p>
-                        <h3 className="mt-1 font-heading text-2xl font-semibold text-primary">
+                        <h3 className="mt-1 font-heading text-2xl font-semibold text-foreground">
                           <Link
                             href={`/treks?destination=${encodeURIComponent(dest.slug)}`}
                             className="underline-offset-4 hover:underline"

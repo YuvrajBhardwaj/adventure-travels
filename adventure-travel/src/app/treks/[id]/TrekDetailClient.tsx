@@ -15,7 +15,7 @@ import ContactPopup from "@/components/ContactPopup";
 import TermsConditions from "@/components/TermsConditions";
 import { QuickInfoModal, type QuickInfoId } from "@/components/QuickInfoModal";
 import SmartImage from "@/components/SmartImage";
-import LazyVideo from "@/components/LazyVideo";
+import { videoPoster } from "@/lib/videoPoster";
 import { useAuth } from "@/contexts/AuthContext";
 import { BackendUnavailableError, createTrekBooking } from "@/lib/auth";
 import WhatsAppFallback from "@/components/WhatsAppFallback";
@@ -39,8 +39,10 @@ import {
   Lock,
   Luggage,
   MapPin,
+  Minus,
   Mountain,
   Phone,
+  Plus,
   ShieldCheck,
   Snowflake,
   Sprout,
@@ -64,6 +66,8 @@ import ScholarshipsTab from "./ScholarshipsTab";
 import { printItinerary } from "./printItinerary";
 import NoPhoto from "@/components/NoPhoto";
 import WallpaperCarousel, { type WallpaperSlide } from "@/components/WallpaperCarousel";
+import DetailGallery from "@/components/DetailGallery";
+import MediaViewer from "@/components/MediaViewer";
 import Price, { PriceNote } from "@/components/Price";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -74,7 +78,6 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { DURATION, EASE, SPRING, transition } from "@/lib/motion";
 import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
 // The site's one difficulty palette (also used by QuickInfoModal and the trek cards).
@@ -259,11 +262,11 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
     <main id="main" className="min-h-screen bg-background">
       {/* Breadcrumb */}
       <div className="bg-slate-50 dark:bg-surface pt-20">
-        <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 py-0.5 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-emerald-600 transition-colors">Home</Link>
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-emerald-600 transition-colors">Home</Link>
             <span aria-hidden>/</span>
-            <Link href="/treks" className="hover:text-emerald-600 transition-colors">Treks</Link>
+            <Link href="/treks" className="inline-flex min-h-11 items-center hover:text-emerald-600 transition-colors">Treks</Link>
             <span aria-hidden>/</span>
             <span className="text-foreground font-medium">{trek.name}</span>
           </nav>
@@ -342,15 +345,11 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
         </div>
       </WallpaperCarousel>
 
-      {/* Trek Statistics Cards */}
-      <section>
+      {/* The four facts people check first, as one spec strip (Apple-style: big figure, small
+          label, hairlines between), not four icon cards. The fact list below has the detail. */}
+      <section aria-label="Trek at a glance">
         <div className="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard icon="clock" label="Duration" value={`${trek.days} Days`} />
-            <StatCard icon="mountain" label="Max Elevation" value={`${trek.maxAltitude}m`} sub={`${Math.round(trek.maxAltitude * 3.28084)} ft`} />
-            <StatCard icon="people" label="Group Size" value={`${trek.groupSize || 15}`} />
-            <StatCard icon="calendar" label="Best Season" value={trek.bestSeason} />
-          </div>
+          <TrekSpecs trek={trek} />
         </div>
       </section>
 
@@ -381,7 +380,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
                       layoutId="trek-tab-pill"
                       transition={shouldReduceMotion ? { duration: 0 } : SPRING.pill}
                       aria-hidden
-                      className="absolute inset-0 -z-10 rounded-xl bg-forest"
+                      className="glass-pill absolute inset-0 -z-10 rounded-xl"
                     />
                   )}
                   {tab}
@@ -485,7 +484,7 @@ export default function TrekDetailClient({ trek, related }: { trek: Trek; relate
           <Button
             variant="ghost"
             onClick={() => setShowContact(true)}
-            className="ml-auto h-10 flex-shrink-0 rounded-xl border border-white/20 px-3.5 text-white hover:bg-white/10 dark:text-white"
+            className="liquid-glass-clear ml-auto h-10 flex-shrink-0 rounded-xl border border-white/25 bg-white/10 px-3.5 text-white before:opacity-60 hover:bg-white/15 dark:text-white"
           >
             Ask
           </Button>
@@ -568,10 +567,12 @@ function PackagePicker({
     if (next) onSelect(next.label);
   };
   const pkg = current;
+  const reduceMotion = useReducedMotion();
   const pill = (active: boolean) =>
     cn(
-      "min-h-9 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500",
-      active ? "bg-emerald-600 text-white" : "text-slate-600 hover:bg-emerald-50 dark:text-slate-300 dark:hover:bg-white/5"
+      "min-h-9 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
+      "relative z-0",
+      active ? "text-white" : "text-slate-600 hover:bg-glacier/60 dark:text-slate-300 dark:hover:bg-white/5"
     );
 
   return (
@@ -581,6 +582,15 @@ function PackagePicker({
         <div className="flex gap-1 rounded-full bg-white p-1 ring-1 ring-slate-200 dark:bg-card dark:ring-white/10">
           {grid.sharings.map((s) => (
             <button key={s} type="button" aria-pressed={s === sharing} onClick={() => pick(pickup, s)} className={pill(s === sharing)}>
+              {/* The glass pill slides between Triple and Double. */}
+              {s === sharing && (
+                <motion.span
+                  layoutId={reduceMotion ? undefined : "occupancy-pill"}
+                  transition={SPRING.pill}
+                  aria-hidden
+                  className="glass-pill absolute inset-0 -z-10 rounded-full"
+                />
+              )}
               {s.replace(/ sharing$/i, "")}
             </button>
           ))}
@@ -595,10 +605,10 @@ function PackagePicker({
             aria-pressed={from === pickup}
             onClick={() => pick(from, sharing)}
             className={cn(
-              "min-h-11 rounded-xl px-3 py-2 text-left font-medium ring-1 transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500",
+              "min-h-11 rounded-xl px-3 py-2 text-left font-medium ring-1 transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
               from === pickup
-                ? "bg-emerald-50 text-emerald-800 ring-emerald-400 dark:bg-emerald-500/10 dark:text-emerald-200"
-                : "bg-white text-slate-700 ring-slate-200 hover:ring-emerald-300 dark:bg-card dark:text-slate-200 dark:ring-white/10"
+                ? "bg-glacier/60 text-forest ring-moss dark:bg-white/10 dark:text-emerald-200"
+                : "bg-white text-slate-700 ring-slate-200 hover:ring-moss/40 dark:bg-card dark:text-slate-200 dark:ring-white/10"
             )}
           >
             {from}
@@ -675,7 +685,7 @@ function BookingCard({
   const icon = (name: string, cls: string) => {
     if (name === "star") {
       return (
-        <svg className={`text-emerald-500 shrink-0 ${cls}`} width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+        <svg className={`text-moss shrink-0 ${cls}`} width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
           <path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.32a1 1 0 00.95.69h4.56c.97 0 1.37 1.24.59 1.81l-3.69 2.68a1 1 0 00-.36 1.12l1.4 4.32c.3.92-.75 1.69-1.54 1.12l-3.68-2.68a1 1 0 00-1.18 0l-3.68 2.68c-.79.57-1.85-.2-1.55-1.12l1.4-4.32a1 1 0 00-.36-1.12L2 9.75c-.78-.57-.38-1.81.6-1.81h4.55a1 1 0 00.95-.69l1.4-4.32z" />
         </svg>
       );
@@ -685,11 +695,11 @@ function BookingCard({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-xl shadow-emerald-900/10 dark:border-emerald-500/30 dark:bg-card">
+    <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-forest/10 dark:border-emerald-500/30 dark:bg-card">
       <div className="sr-only">Trek cost details</div>
 
       {/* Price header */}
-      <div className="relative z-10 border-b border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-sky-50/60 px-5 pb-5 pt-5 sm:px-6 sm:pt-6 dark:border-white/10 dark:from-emerald-500/10 dark:via-transparent dark:to-sky-500/5">
+      <div className="relative z-10 border-b border-slate-200/70 bg-glacier/45 px-5 pb-5 pt-5 sm:px-6 sm:pt-6 dark:border-white/10 dark:from-emerald-500/10 dark:via-transparent dark:to-sky-500/5">
         <div className="flex items-start justify-between gap-3">
           <h4 className="text-lg font-semibold tracking-[-0.01em] text-foreground">Trek Cost</h4>
           {badge && <Badge tone={badge.tone} className="shrink-0">{badge.label}</Badge>}
@@ -702,8 +712,8 @@ function BookingCard({
             <span className="text-sm text-muted">/ person</span>
           </div>
           {shownRoute && (
-            <p className="mt-3 flex w-fit items-center gap-1 rounded-full bg-white/80 px-3 py-1 text-sm font-semibold text-slate-700 ring-1 ring-emerald-200 dark:bg-white/5 dark:text-slate-200 dark:ring-emerald-500/30">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600" strokeWidth={2} aria-hidden />
+            <p className="mt-3 flex w-fit items-center gap-1 rounded-full bg-white/80 px-3 py-1 text-sm font-semibold text-slate-700 ring-1 ring-moss/25 dark:bg-white/5 dark:text-slate-200 dark:ring-emerald-500/30">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-moss" strokeWidth={2} aria-hidden />
               <span className="sr-only">Price covers </span>
               {shownRoute}
             </p>
@@ -744,7 +754,7 @@ function BookingCard({
                 size="icon"
                 onClick={() => setIncludedInfo({ id: item.info, open: true })}
                 aria-label={`More about ${item.label}`}
-                className="-my-1 -mr-2 h-11 w-11 flex-shrink-0 text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-500/10"
+                className="-my-1 -mr-2 h-11 w-11 flex-shrink-0 text-moss hover:bg-glacier/60 hover:text-forest dark:text-emerald-400 dark:hover:bg-white/10"
               >
                 <Info className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
               </Button>
@@ -761,12 +771,12 @@ function BookingCard({
           />
         )}
         {nextBatch && (
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl bg-emerald-50/70 px-3 py-2.5 text-sm ring-1 ring-emerald-100 dark:bg-emerald-500/10 dark:ring-emerald-500/20">
-            <CalendarDays className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl bg-glacier/50 px-3 py-2.5 text-sm ring-1 ring-moss/15 dark:bg-white/10 dark:ring-emerald-500/20">
+            <CalendarDays className="h-4 w-4 shrink-0 text-moss" aria-hidden />
             <span className="text-xs font-semibold text-muted">Next departure</span>
             <span className="font-semibold text-foreground">{batchLabel(nextBatch.start, trek.days)}</span>
             {DEPARTURE_CALENDAR[trek.slug] ? (
-              <span className="text-xs font-bold text-emerald-700">{cadenceLabel(DEPARTURE_CALENDAR[trek.slug])}</span>
+              <span className="text-xs font-bold text-moss">{cadenceLabel(DEPARTURE_CALENDAR[trek.slug])}</span>
             ) : (
               <span className={`text-xs font-bold ${SEAT_STYLE[seatStatus(nextBatch)].text}`}>{seatLabel(nextBatch)}</span>
             )}
@@ -776,7 +786,7 @@ function BookingCard({
           variant="outline"
           size="lg"
           onClick={onViewDates}
-          className="mt-4 w-full font-bold text-foreground shadow-sm hover:border-emerald-300 hover:bg-emerald-50"
+          className="mt-4 w-full font-bold text-foreground shadow-sm hover:border-moss/40 hover:bg-glacier/60"
         >
           View full package &amp; dates
         </Button>
@@ -792,7 +802,7 @@ function BookingCard({
             <button
               key={box.tab}
               onClick={() => onNav(box.tab)}
-              className="group flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-1.5 py-3 text-center transition-[color,background-color,border-color,transform] duration-150 ease-out hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/10 dark:bg-card dark:hover:bg-emerald-950/30"
+              className="group flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-1.5 py-3 text-center transition-[color,background-color,border-color,transform] duration-150 ease-out hover:-translate-y-0.5 hover:border-moss/40 hover:bg-glacier/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/10 dark:bg-card dark:hover:bg-emerald-950/30"
             >
               <span
                 className={cn(
@@ -836,40 +846,40 @@ function BookingCard({
       {/* Trust row */}
       <div className="relative z-10 mt-4 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-[13px] font-semibold leading-snug text-slate-600 ring-1 ring-slate-200/70 dark:bg-white/5 dark:text-slate-300 dark:ring-white/10">
         <div className="flex items-start gap-2">
-          <Lock className="mt-px h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2} aria-hidden />
+          <Lock className="mt-px h-4 w-4 shrink-0 text-moss" strokeWidth={2} aria-hidden />
           <span>Secure payment</span>
         </div>
         <div className="flex items-start gap-2">
-          <BadgeCheck className="mt-px h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2} aria-hidden />
+          <BadgeCheck className="mt-px h-4 w-4 shrink-0 text-moss" strokeWidth={2} aria-hidden />
           <span>Pay 30% advance or in full</span>
         </div>
       </div>
 
       {/* Call experts */}
-      <div className="relative z-10 mt-5 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 p-4 text-center ring-1 ring-orange-100 dark:from-orange-950/30 dark:to-amber-950/10 dark:ring-orange-400/20">
+      <div className="relative z-10 mt-5 rounded-2xl bg-glacier/50 p-4 text-center ring-1 ring-moss/15 dark:bg-white/5 dark:ring-white/10">
         <p className="flex items-center justify-center gap-2.5 text-base font-semibold text-foreground">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-100 to-orange-50 text-orange-600 ring-1 ring-orange-200/70 dark:from-orange-400/20 dark:to-orange-400/5 dark:text-orange-300 dark:ring-orange-400/20">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-moss ring-1 ring-moss/15 dark:bg-white/10 dark:text-emerald-300 dark:ring-white/10">
             <Phone className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
           </span>
           Call Our Trek Team
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-1 text-sm text-slate-800 dark:text-slate-200">
-          <a href="tel:+917817912062" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-orange-100 hover:underline dark:hover:bg-orange-400/10">+91 78179 12062</a>
+          <a href="tel:+917817912062" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-glacier hover:underline dark:hover:bg-white/10">+91 78179 12062</a>
           <span className="h-4 w-px bg-slate-900/30 dark:bg-white/30" aria-hidden />
-          <a href="tel:+918650561564" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-orange-100 hover:underline dark:hover:bg-orange-400/10">+91 86505 61564</a>
+          <a href="tel:+918650561564" className="inline-flex min-h-11 items-center rounded-xl px-2.5 font-semibold tabular-nums transition-colors duration-150 ease-out hover:bg-glacier hover:underline dark:hover:bg-white/10">+91 86505 61564</a>
         </div>
       </div>
 
       {/* CTA */}
       <div className="relative z-10 mt-4 space-y-2">
-        <Button size="lg" onClick={onViewDates} className="h-12 w-full text-base shadow-lg shadow-emerald-900/20">
+        <Button size="lg" variant="lime" onClick={onViewDates} className="h-12 w-full text-base shadow-lg shadow-forest/15">
           View All Dates &amp; Register
         </Button>
         <Button
           variant="outline"
           size="lg"
           onClick={onContact}
-          className="w-full border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-600 dark:text-emerald-400 dark:hover:bg-emerald-950/30"
+          className="w-full border-2 border-moss text-moss hover:bg-glacier/60 dark:border-emerald-600 dark:text-emerald-400 dark:hover:bg-emerald-950/30"
         >
           Request Information
         </Button>
@@ -880,28 +890,49 @@ function BookingCard({
 }
 
 /* ─── Stat Card ─── */
-const STAT_ICONS: Record<string, { Icon: LucideIcon; tone: Tone }> = {
-  clock: { Icon: Timer, tone: "sky" },
-  mountain: { Icon: Mountain, tone: "emerald" },
-  people: { Icon: Users, tone: "orange" },
-  calendar: { Icon: CalendarDays, tone: "amber" },
+/** "Sep–Jun (snow Dec–Mar)" → ["Sep–Jun", "snow Dec–Mar"]. */
+const splitSeason = (season: string): [string, string | undefined] => {
+  const m = season.match(/^(.*?)\s*\((.*)\)\s*$/);
+  return m ? [m[1], m[2]] : [season, undefined];
 };
 
-function StatCard({ icon, label, value, sub }: { icon: string; label: string; value: string; sub?: string }) {
-  const stat = STAT_ICONS[icon];
+function TrekSpecs({ trek }: { trek: Trek }) {
+  const [season, seasonNote] = splitSeason(trek.bestSeason);
+  const specs: { label: string; value: string; unit?: string; note?: string }[] = [
+    { label: "Duration", value: String(trek.days), unit: trek.days === 1 ? "day" : "days" },
+    {
+      label: "Highest point",
+      value: trek.maxAltitude.toLocaleString("en-IN"),
+      unit: "m",
+      note: `${Math.round(trek.maxAltitude * 3.28084).toLocaleString("en-IN")} ft`,
+    },
+    { label: "Group size", value: String(trek.groupSize ?? 15), unit: "max" },
+    { label: "Best season", value: season, note: seasonNote },
+  ];
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-surface">
-      {stat && (
-        <div className={cn("flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1", TILE_TONES[stat.tone])}>
-          <stat.Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
+    <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-white/10 dark:bg-surface md:grid-cols-4">
+      {specs.map((s, i) => (
+        <div
+          key={s.label}
+          className={cn(
+            "flex flex-col-reverse justify-end gap-1 px-4 py-4 sm:px-5 sm:py-5",
+            // Hairlines between cells: a 2×2 grid on phones and tablets, one row from md.
+            i % 2 === 1 && "border-l border-slate-200/80 dark:border-white/10",
+            i >= 2 && "border-t border-slate-200/80 dark:border-white/10 md:border-t-0",
+            i === 2 && "md:border-l"
+          )}
+        >
+          <dt className="text-xs font-medium text-muted">
+            {s.label}
+            {s.note && <span className="block text-slate-500">{s.note}</span>}
+          </dt>
+          <dd className="font-heading text-2xl font-semibold leading-tight tracking-[-0.02em] text-foreground tabular-nums sm:text-[1.75rem]">
+            {s.value}
+            {s.unit && <span className="ml-1 font-nav text-sm font-medium tracking-normal text-muted">{s.unit}</span>}
+          </dd>
         </div>
-      )}
-      <div className="min-w-0">
-        <div className="text-base font-bold leading-tight text-foreground">{value}</div>
-        <div className="text-xs font-medium text-muted">{label}</div>
-        {sub && <div className="text-[11px] text-muted">{sub}</div>}
-      </div>
-    </div>
+      ))}
+    </dl>
   );
 }
 
@@ -909,13 +940,11 @@ function StatCard({ icon, label, value, sub }: { icon: string; label: string; va
 /* ─── Quick Info strip (IndiaHikes-style) ─── */
 type Tone = "emerald" | "sky" | "amber" | "orange";
 
-// Brand colours only. Soft gradient chip, hairline ring, readable icon colour in light and dark.
-const TILE_TONES: Record<Tone, string> = {
-  emerald: "from-emerald-100 to-emerald-50 text-emerald-600 ring-emerald-200/70 dark:from-emerald-400/20 dark:to-emerald-400/5 dark:text-emerald-300 dark:ring-emerald-400/20",
-  sky: "from-sky-100 to-sky-50 text-sky-600 ring-sky-200/70 dark:from-sky-400/20 dark:to-sky-400/5 dark:text-sky-300 dark:ring-sky-400/20",
-  amber: "from-amber-100 to-amber-50 text-amber-600 ring-amber-200/70 dark:from-amber-400/20 dark:to-amber-400/5 dark:text-amber-300 dark:ring-amber-400/20",
-  orange: "from-orange-100 to-orange-50 text-orange-600 ring-orange-200/70 dark:from-orange-400/20 dark:to-orange-400/5 dark:text-orange-300 dark:ring-orange-400/20",
-};
+// One icon tone for every fact and inclusion (polish pass, 19 Dec): the old rainbow of amber,
+// orange, sky and emerald tiles read as a template. The tone names stay so callers don't change.
+const ONE_TONE =
+  "from-glacier/70 to-glacier/40 text-moss ring-moss/15 dark:from-white/10 dark:to-white/5 dark:text-emerald-300 dark:ring-white/10";
+const TILE_TONES: Record<Tone, string> = { emerald: ONE_TONE, sky: ONE_TONE, amber: ONE_TONE, orange: ONE_TONE };
 
 function QuickInfo({ trek }: { trek: Trek }) {
   const totalHours = trek.itinerary.reduce((sum, d) => sum + d.hours, 0);
@@ -987,10 +1016,10 @@ function QuickInfo({ trek }: { trek: Trek }) {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted">{item.label}</h4>
+              <p className="font-nav text-xs font-medium text-muted">{item.label}</p>
               <p className="mt-0.5 break-words text-[15px] font-bold leading-snug text-foreground">{item.value}</p>
               {/* Tiles: always shown on touch screens; a hover hint where there's a mouse. The phone list uses the chevron. */}
-              <span className="mt-1 hidden text-[11px] font-semibold text-emerald-700 transition-opacity duration-150 ease-out pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100 sm:block">
+              <span className="mt-1 hidden text-xs font-semibold text-emerald-700 transition-opacity duration-150 ease-out pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100 sm:block">
                 Know more
               </span>
             </div>
@@ -1023,21 +1052,7 @@ function OverviewTab({ trek }: { trek: Trek }) {
           <span className="h-px flex-1 bg-emerald-200/70 dark:bg-emerald-800/40" aria-hidden />
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-muted">{trek.blurb}</p>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-emerald-50/70 px-2 py-2.5 text-center dark:bg-emerald-950/20">
-            <p className="text-sm font-bold text-foreground">{trek.days} days</p>
-            <p className="text-[10px] font-medium uppercase tracking-wide text-muted">{trek.itinerary.reduce((s, d) => s + d.hours, 0)}h trek</p>
-          </div>
-          <div className="rounded-xl bg-emerald-50/70 px-2 py-2.5 text-center dark:bg-emerald-950/20">
-            <p className="text-sm font-bold text-foreground">{trek.maxAltitude.toLocaleString("en-IN")}</p>
-            <p className="text-[10px] font-medium uppercase tracking-wide text-muted">m max altitude</p>
-          </div>
-          <div className="rounded-xl bg-emerald-50/70 px-2 py-2.5 text-center dark:bg-emerald-950/20">
-            <p className="text-sm font-bold text-foreground">{trek.groupSize ?? 15}</p>
-            <p className="text-[10px] font-medium uppercase tracking-wide text-muted">group size</p>
-          </div>
-        </div>
-        <p className="mt-4 mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">Highlights</p>
+        <p className="mt-4 mb-2 font-nav text-xs font-semibold text-muted">Highlights</p>
         <ul className="space-y-1.5">
           {[
             `Small-group departure, capped at ${trek.groupSize ?? 15} trekkers`,
@@ -1537,20 +1552,17 @@ function ItineraryTab({ trek, onChoosePackage }: { trek: Trek; onChoosePackage: 
 
 function GalleryTab({ trek }: { trek: Trek }) {
   // No photos of its own → no stand-in stock gallery either.
-  const images = galleryMedia(trek);
-  const reduceMotion = useReducedMotion();
-  // The index is kept after closing so the viewer can animate out on the photo it showed.
+  const media = galleryMedia(trek);
+  // Photos go in the swipeable gallery; videos stay in a grid below with the full-screen player.
+  const photos = media.filter((m) => !isVideo(m)).map((src, i) => ({ src, alt: `${trek.name}, photo ${i + 1}` }));
+  const images = media.filter(isVideo);
+  // The index is kept after closing so the viewer can animate out on the video it showed.
   const [viewer, setViewer] = useState({ index: 0, open: false });
-  const step = (by: number) => setViewer((v) => ({ ...v, index: (v.index + by + images.length) % images.length }));
-  const current = images[viewer.index];
-
-  const navButton =
-    "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-150 ease-out hover:bg-white/20";
 
   return (
     <div>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-foreground mb-6">Photo Gallery</h2>
-      {images.length === 0 && (
+      {media.length === 0 && (
         <EmptyState
           className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 py-12 dark:border-white/10 dark:bg-card"
           icon={
@@ -1562,24 +1574,33 @@ function GalleryTab({ trek }: { trek: Trek }) {
           description="Ask us on WhatsApp and we'll send pictures from our recent batches."
         />
       )}
+      {photos.length > 0 && <DetailGallery photos={photos} label={`${trek.name} photos`} />}
+      {images.length > 0 && <h3 className="mb-3 mt-8 text-lg font-semibold text-foreground">Videos</h3>}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {images.map((img, i) => (
           <button
             key={i}
             type="button"
             onClick={() => setViewer({ index: i, open: true })}
-            aria-label={`View photo ${i + 1} of ${images.length}`}
+            aria-label={`Play video ${i + 1} of ${images.length}`}
             className="relative aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer"
           >
             {isVideo(img) ? (
-              <LazyVideo src={img} muted className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+              <>
+                {/* The poster frame (scripts/video-posters.mjs); the video itself loads only in the player. */}
+                <SmartImage src={videoPoster(img)}
+                  srcSet={`${videoPoster(img)} 960w`} alt={`${trek.name}, video ${i + 1}`} sizes="(min-width: 768px) 33vw, 50vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                <span className="absolute inset-0 z-[2] flex items-center justify-center">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/45 backdrop-blur-sm transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none">
+                    <svg className="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                </span>
+              </>
             ) : (
               <SmartImage src={img} alt={`${trek.name}, photo ${i + 1}`} sizes="(min-width: 768px) 33vw, 50vw" className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
-              {isVideo(img) ? (
-                <svg className="w-10 h-10 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-              ) : (
+              {isVideo(img) ? null : (
                 <svg className="w-8 h-8 text-white drop-shadow" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 7.5v6m3-3h-6M21 21l-5.2-5.2" />
@@ -1591,82 +1612,13 @@ function GalleryTab({ trek }: { trek: Trek }) {
       </div>
 
       {images.length > 0 && (
-        <Dialog open={viewer.open} onOpenChange={(open) => setViewer((v) => ({ ...v, open }))}>
-          <DialogContent
-            size="full"
-            tone="dark"
-            hideClose
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") step(1);
-              else if (e.key === "ArrowLeft") step(-1);
-            }}
-          >
-            <DialogTitle className="sr-only">{`${trek.name} photo viewer`}</DialogTitle>
-            {/* Tapping the dark area around the photo closes the viewer, as before. */}
-            <motion.div
-              className="relative flex h-full w-full touch-pan-y items-center justify-center p-4"
-              onClick={(e) => e.target === e.currentTarget && setViewer((v) => ({ ...v, open: false }))}
-              onPanEnd={(_, info) => {
-                if (isVideo(current)) return; // dragging a video scrubs it instead
-                // Swipe left/right on phones moves between photos.
-                if (Math.abs(info.offset.x) > 50 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) step(info.offset.x < 0 ? 1 : -1);
-              }}
-            >
-              <DialogClose
-                aria-label="Close photo viewer"
-                className="absolute top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-150 ease-out hover:bg-white/20"
-              >
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </DialogClose>
-              <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={`${navButton} left-2 sm:left-4`}>
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-                </svg>
-              </button>
-              {isVideo(current) ? (
-                <motion.div
-                  key={viewer.index}
-                  initial={reduceMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={transition("base")}
-                  className="max-h-[85vh] max-w-[92vw]"
-                >
-                  <video
-                    src={current}
-                    controls
-                    controlsList="nodownload"
-                    autoPlay
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="max-h-[85vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
-                  />
-                </motion.div>
-              ) : (
-                <motion.img
-                  key={viewer.index}
-                  src={current}
-                  alt={`${trek.name}, photo ${viewer.index + 1}`}
-                  draggable={false}
-                  initial={reduceMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={transition("base")}
-                  className="max-h-[85vh] max-w-[92vw] select-none rounded-xl object-contain shadow-2xl"
-                />
-              )}
-              <button type="button" onClick={() => step(1)} aria-label="Next photo" className={`${navButton} right-2 sm:right-4`}>
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                </svg>
-              </button>
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-sm text-white/80" aria-live="polite">
-                {viewer.index + 1} / {images.length}
-              </div>
-            </motion.div>
-          </DialogContent>
-        </Dialog>
+        <MediaViewer
+          open={viewer.open}
+          onClose={() => setViewer((v) => ({ ...v, open: false }))}
+          start={viewer.index}
+          items={images.map((src, i) => ({ src, alt: `${trek.name}, video ${i + 1}`, poster: videoPoster(src) }))}
+          label={`${trek.name} videos`}
+        />
       )}
     </div>
   );
@@ -1884,6 +1836,7 @@ function ReservationTab({
   const reduceMotion = useReducedMotion();
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [showNote, setShowNote] = useState(false);
   const [minDate, setMinDate] = useState("");
 
   // Set the date floor client-side only, to avoid a hydration mismatch at midnight.
@@ -1968,7 +1921,7 @@ function ReservationTab({
         transition={transition("slow")}
         className="text-center py-12"
       >
-        <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 bg-glacier text-moss rounded-full flex items-center justify-center mx-auto mb-4">
           <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
@@ -1993,101 +1946,140 @@ function ReservationTab({
   return (
     <div>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-foreground mb-2">Make a Reservation</h2>
-      <p className="text-muted mb-6">Fill out the form below. We reply Mon–Sat, 9 AM–7 PM IST.</p>
+      <p className="text-muted mb-6">Two short steps. We reply Mon–Sat, 9 AM–7 PM IST.</p>
+      {/* iOS-style grouped form: the trip first (date and group side by side), then the person. */}
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
-        <div className="grid md:grid-cols-2 gap-5">
-          <Field id="res-name" label="Full Name" value={form.name} onChange={(v) => update("name", v)} required error={errors.name} autoComplete="name" />
-          <Field id="res-email" label="Email" type="email" value={form.email} onChange={(v) => update("email", v)} required error={errors.email} autoComplete="email" />
-          <Field id="res-phone" label="Phone Number" type="tel" value={form.phone} onChange={(v) => update("phone", v)} required error={errors.phone} autoComplete="tel" />
-          <div>
-            <Label htmlFor="res-date">Start Date</Label>
-            <TextInput
-              id="res-date"
-              name="res-date"
-              type="date"
-              value={form.date}
-              onChange={(e) => update("date", e.target.value)}
-              required
-              min={firstOpen || minDate || undefined}
-              max={lastOpen}
-              invalid={!!errors.date}
-              aria-describedby={errors.date ? "res-date-err" : "res-date-hint"}
-            />
-            {errors.date ? (
-              <FieldError id="res-date-err">{errors.date}</FieldError>
-            ) : (
-              <p id="res-date-hint" className="mt-1.5 text-xs text-muted">
-                {batch && isBookable(batch)
-                  ? `${tripLabel(batch.start, trek.days)} · ${seatLabel(batch)}`
-                  : cal
-                    ? `${cadenceLabel(cal)}, ${windowsLabel(cal)}.${cal.cadence === "weekly" ? " Another day in season is a private departure." : ""}`
-                    : "We'll confirm the date with you."}
-              </p>
-            )}
+        <div role="group" aria-labelledby="res-trip" className={FORM_GROUP}>
+          <h3 id="res-trip" className={FORM_LEGEND}>Your trip</h3>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5">
+            <div className="min-w-0">
+              <Label htmlFor="res-date">Start date</Label>
+              <TextInput
+                id="res-date"
+                name="res-date"
+                type="date"
+                value={form.date}
+                onChange={(e) => update("date", e.target.value)}
+                required
+                min={firstOpen || minDate || undefined}
+                max={lastOpen}
+                invalid={!!errors.date}
+                aria-describedby={errors.date ? "res-date-err" : "res-date-hint"}
+              />
+            </div>
+            <div className="min-w-0">
+              <GroupStepper value={form.groupSize} onChange={(v) => update("groupSize", v)} invalid={!!errors.groupSize} />
+            </div>
           </div>
-        </div>
-        <div>
-          <Label htmlFor="res-group">Group Size</Label>
-          <Select
-            id="res-group"
-            value={form.groupSize}
-            onChange={(e) => update("groupSize", e.target.value)}
-            invalid={!!errors.groupSize}
-            aria-describedby={errors.groupSize ? "res-group-err" : undefined}
-          >
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-              <option key={n} value={n}>{n} {n === 1 ? "Person" : "Persons"}</option>
-            ))}
-            <option value="10+">10+ Persons (Group)</option>
-          </Select>
+          {errors.date ? (
+            <FieldError id="res-date-err">{errors.date}</FieldError>
+          ) : (
+            <p id="res-date-hint" className="mt-1.5 text-xs text-muted">
+              {batch && isBookable(batch)
+                ? `${tripLabel(batch.start, trek.days)} · ${seatLabel(batch)}`
+                : cal
+                  ? `${cadenceLabel(cal)}, ${windowsLabel(cal)}.${cal.cadence === "weekly" ? " Another day in season is a private departure." : ""}`
+                  : "We'll confirm the date with you."}
+            </p>
+          )}
           {errors.groupSize && <FieldError id="res-group-err">{errors.groupSize}</FieldError>}
+          {trek.packages && (
+            <div className="mt-4">
+              <Label htmlFor="res-sharing">Package</Label>
+              <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
+                {trek.packages.map((p) => (
+                  <option key={p.label} value={p.label}>{p.label}</option>
+                ))}
+              </Select>
+              {(() => {
+                const picked = trek.packages.find((p) => p.label === form.sharing);
+                return picked ? <p className="mt-1.5 text-xs text-muted"><Price inr={picked.price} /> per person</p> : null;
+              })()}
+            </div>
+          )}
+          {trek.roomSharing && (
+            <div className="mt-4">
+              <Label htmlFor="res-sharing">Room sharing</Label>
+              <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
+                {trek.roomSharing.map((r) => (
+                  <option key={r.label} value={r.label}>{r.label} ({r.perRoom} per room)</option>
+                ))}
+              </Select>
+              {(() => {
+                const picked = trek.roomSharing.find((r) => r.label === form.sharing);
+                return picked ? <p className="mt-1.5 text-xs text-muted"><Price inr={picked.price} /> per person</p> : null;
+              })()}
+            </div>
+          )}
+          <NationalityField id="res-nationality" className="mt-4" />
         </div>
-        {trek.packages && (
-          <div>
-            <Label htmlFor="res-sharing">Package</Label>
-            <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
-              {trek.packages.map((p) => (
-                <option key={p.label} value={p.label}>{p.label}</option>
-              ))}
-            </Select>
-            <p className="mt-1.5 text-xs text-muted">
-              Per person: {trek.packages.map((p, i) => (
-                <span key={p.label}>{i > 0 && " · "}{p.sharing ? p.label : p.from} <Price inr={p.price} /></span>
-              ))}
-            </p>
+
+        <div role="group" aria-labelledby="res-details" className={FORM_GROUP}>
+          <h3 id="res-details" className={FORM_LEGEND}>Your details</h3>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+            <Field id="res-name" label="Full name" value={form.name} onChange={(v) => update("name", v)} required error={errors.name} autoComplete="name" />
+            <Field id="res-phone" label="Phone (WhatsApp)" type="tel" value={form.phone} onChange={(v) => update("phone", v)} required error={errors.phone} autoComplete="tel" />
+            <div className="md:col-span-2">
+              <Field id="res-email" label="Email" type="email" value={form.email} onChange={(v) => update("email", v)} required error={errors.email} autoComplete="email" />
+            </div>
           </div>
-        )}
-        {trek.roomSharing && (
-          <div>
-            <Label htmlFor="res-sharing">Room Sharing</Label>
-            <Select id="res-sharing" value={form.sharing} onChange={(e) => update("sharing", e.target.value)}>
-              {trek.roomSharing.map((r) => (
-                <option key={r.label} value={r.label}>{r.label} ({r.perRoom} per room)</option>
-              ))}
-            </Select>
-            <p className="mt-1.5 text-xs text-muted">
-              Per person: {trek.roomSharing.map((r, i) => (
-                <span key={r.label}>{i > 0 && " · "}{r.label.replace(/ sharing$/i, "")} <Price inr={r.price} /></span>
-              ))}
-            </p>
-          </div>
-        )}
-        <NationalityField id="res-nationality" />
-        <div>
-          <Label htmlFor="res-message">Additional Message</Label>
-          <Textarea
-            id="res-message"
-            rows={4}
-            value={form.message}
-            onChange={(e) => update("message", e.target.value)}
-            placeholder="Custom requests, dietary needs, transport questions..."
-          />
+          {/* The note is optional, so it stays folded until asked for (keeps the phone form short). */}
+          {showNote || form.message ? (
+            <div className="mt-4">
+              <Label htmlFor="res-message">Note for us (optional)</Label>
+              <Textarea
+                id="res-message"
+                rows={3}
+                value={form.message}
+                onChange={(e) => update("message", e.target.value)}
+                placeholder="Custom requests, dietary needs, transport questions..."
+                autoFocus={showNote && !form.message}
+              />
+            </div>
+          ) : (
+            <button type="button" onClick={() => setShowNote(true)} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-moss hover:text-forest">
+              <Plus className="h-4 w-4" aria-hidden />
+              Add a note (dietary needs, transport…)
+            </button>
+          )}
         </div>
         <PrivacyNotice />
-        <Button type="submit" size="lg" loading={submitting} className="w-full">
-          {submitting ? "Sending…" : "Send Reservation Request"}
+        <Button type="submit" size="lg" variant="lime" loading={submitting} className="w-full">
+          {submitting ? "Sending…" : "Send reservation request"}
         </Button>
       </form>
+    </div>
+  );
+}
+
+const FORM_GROUP = "rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5";
+const FORM_LEGEND = "mb-3 font-heading text-lg font-medium text-foreground";
+
+/**
+ * Group size as an iOS-style stepper instead of a 12-row dropdown: − / + buttons around the
+ * number, from 1 to 10, then "10+" for a group quote. Same string values as the old select.
+ */
+function GroupStepper({ value, onChange, invalid }: { value: string; onChange: (v: string) => void; invalid?: boolean }) {
+  const n = value === "10+" ? 11 : Math.max(1, Number(value) || 1);
+  const set = (next: number) => onChange(next > 10 ? "10+" : String(Math.max(1, next)));
+  const label = n > 10 ? "10+" : String(n);
+  const btn =
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-forest transition-colors duration-150 ease-out hover:bg-glacier/70 disabled:opacity-35 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-moss";
+  return (
+    <div role="group" aria-labelledby="res-group-label">
+      <span id="res-group-label" className="mb-1.5 block text-sm font-medium text-slate-700">Group size</span>
+      <div className={cn("flex h-11 items-center justify-between rounded-xl border bg-white shadow-sm shadow-slate-900/[0.03]", invalid ? "border-red-500" : "border-slate-500")}>
+        <button type="button" className={btn} onClick={() => set(n - 1)} disabled={n <= 1} aria-label="One fewer person">
+          <Minus className="h-4 w-4" aria-hidden />
+        </button>
+        <output aria-live="polite" className="min-w-0 text-center text-base font-semibold tabular-nums text-foreground">
+          {label}
+          <span className="sr-only"> {n === 1 ? "person" : "persons"}</span>
+        </output>
+        <button type="button" className={btn} onClick={() => set(n + 1)} disabled={n > 10} aria-label="One more person">
+          <Plus className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
     </div>
   );
 }

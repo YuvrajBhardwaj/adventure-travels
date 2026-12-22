@@ -9,6 +9,9 @@ import { motion, useAnimate, useReducedMotion, useScroll, useTransform } from "f
 import { coursePhotos, type Course, type CourseInclusion } from "@/data/courses";
 import EnquireTab from "@/components/EnquireTab";
 import WallpaperCarousel from "@/components/WallpaperCarousel";
+import DetailGallery from "@/components/DetailGallery";
+import MediaViewer from "@/components/MediaViewer";
+import { videoPoster } from "@/lib/videoPoster";
 import SmartImage from "@/components/SmartImage";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import Price, { PriceNote } from "@/components/Price";
@@ -19,10 +22,10 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import WhatsAppFallback from "@/components/WhatsAppFallback";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { SPRING, transition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import Snowfall from "@/components/Snowfall";
 import { SECTION_TAB, SECTION_TABS_BAR, SECTION_TABS_SCROLL } from "@/components/ui/section-tabs";
 import { BrandIcon } from "@/components/BrandIcon";
 import StartDatePicker from "@/components/StartDatePicker";
@@ -320,10 +323,8 @@ export default function CourseDetailClient({ course }: Props) {
   const [bookUnavailable, setBookUnavailable] = useState(false);
   // Set once the server has stored the booking — enables "Pay online" and the account hint.
   const [saved, setSaved] = useState<{ id: string; amount: number | null; signedIn: boolean } | null>(null);
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  // The index survives closing, so the photo stays on screen while the Dialog animates out.
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const swipeX = useRef<number | null>(null);
+  // The index is kept after closing so the viewer can animate out on the video it showed.
+  const [viewer, setViewer] = useState({ index: 0, open: false });
 
   // Scroll-linked parallax — hero copy lifts and fades as the footage recedes
   const heroRef = useRef<HTMLElement>(null);
@@ -345,6 +346,8 @@ export default function CourseDetailClient({ course }: Props) {
   const typeTone = TYPE_TONES[course.type] ?? "sky";
   const days = courseDays(course.duration);
   const images = course.gallery || [course.image];
+  const galleryPhotos = images.filter((src) => !/\.(mp4|mov)$/i.test(src)).map((src, i) => ({ src, alt: `${course.name}, photo ${i + 1}` }));
+  const videos = images.filter((src) => /\.(mp4|mov)$/i.test(src));
   // Hero slideshow: the cover first, then the gallery photos (videos are left to the gallery tab).
   const heroSlides = [...new Set([course.image, ...images].filter((src) => !/\.(mp4|mov|webm)$/i.test(src)))].map((src) => ({ src }));
 
@@ -422,20 +425,6 @@ export default function CourseDetailClient({ course }: Props) {
     tabRefs.current[next]?.focus();
     tabRefs.current[next]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   };
-
-  // Lightbox paging: arrow keys and horizontal swipes. Escape, focus trap and scroll lock come from the Dialog.
-  const stepLightbox = (dir: 1 | -1) =>
-    setLightbox((i) => (i === null ? i : (i + dir + images.length) % images.length));
-
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") setLightbox((i) => (i === null ? i : (i + 1) % images.length));
-      else if (e.key === "ArrowLeft") setLightbox((i) => (i === null ? i : (i - 1 + images.length) % images.length));
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [lightboxOpen, images.length]);
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -528,7 +517,8 @@ export default function CourseDetailClient({ course }: Props) {
         scrimClassName="bg-gradient-to-t from-black/80 via-black/35 to-black/45"
         controlsClassName="bottom-7 sm:bottom-12"
       >
-      <div className="flex min-h-[82vh] items-end">
+      <Snowfall />
+      <div className="relative flex min-h-[82vh] items-end">
         <motion.div
           style={shouldReduceMotion ? undefined : { y: heroContentY, opacity: heroContentOpacity }}
           className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 sm:pb-36 pt-32"
@@ -606,7 +596,7 @@ export default function CourseDetailClient({ course }: Props) {
                         layoutId="course-tab-pill"
                         transition={shouldReduceMotion ? { duration: 0 } : SPRING.pill}
                         aria-hidden
-                        className="absolute inset-0 -z-10 rounded-xl bg-sky-700"
+                        className="glass-pill absolute inset-0 -z-10 rounded-xl"
                       />
                     )}
                     {t.label}
@@ -749,10 +739,10 @@ export default function CourseDetailClient({ course }: Props) {
                             )}>
                             {selectedTier?.id === t.id &&
                               (shouldReduceMotion ? (
-                                <span className="absolute inset-0 rounded-full bg-white shadow-sm" />
+                                <span className="glass-pill-frost absolute inset-0 rounded-full" />
                               ) : (
-                                <motion.span layoutId="tier-pill" transition={transition("base")}
-                                  className="absolute inset-0 rounded-full bg-white shadow-sm" />
+                                <motion.span layoutId="tier-pill" transition={SPRING.pill}
+                                  className="glass-pill-frost absolute inset-0 rounded-full" />
                               ))}
                             <span className="relative">{t.name}</span>
                           </button>
@@ -814,24 +804,33 @@ export default function CourseDetailClient({ course }: Props) {
                     <h2 className={cn(PANEL_H2, "mb-2")}>Photo Gallery</h2>
                     <p className="mb-8 text-slate-600">Moments from our skiing and snowboarding courses in Auli.</p>
                   </div>
+                  {galleryPhotos.length > 0 && <DetailGallery photos={galleryPhotos} label={`${course.name} photos`} />}
+                  {galleryPhotos.length < images.length && <h3 className="mb-3 mt-8 text-lg font-semibold text-foreground">Videos</h3>}
+                  {/* Photos are in the swipeable gallery above; videos keep their tiles and the full-screen player. */}
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
                     {images.map((img, i) => {
                       const isVideo = /\.(mp4|mov)$/i.test(img);
+                      if (!isVideo) return null;
                       return (
                       <button
                         key={i}
                         type="button"
-                        onClick={() => { setLightbox(i); setLightboxOpen(true); }}
-                        aria-label={`View ${isVideo ? "video" : "photo"} ${i + 1} of ${images.length}`}
+                        onClick={() => setViewer({ index: videos.indexOf(img), open: true })}
+                        aria-label={`Play video ${videos.indexOf(img) + 1} of ${videos.length}`}
                         className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl ring-1 ring-slate-900/5"
                       >
                         {isVideo ? (
-                          /* ponytail: no <video> here (preload="none" still stalls on 40MB .movs) —
-                             exact-size skeleton + play badge; the file loads only in the lightbox */
+                          /* No <video> here (preload="none" still stalls on big files): the tile shows the
+                             poster frame from scripts/video-posters.mjs; the file loads only in the lightbox. */
                           <>
-                            <Skeleton className="absolute inset-0 rounded-none" />
-                            <span className="absolute inset-0 flex items-center justify-center">
-                              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/45 transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none">
+                            <SmartImage
+                              src={videoPoster(img)}
+                  srcSet={`${videoPoster(img)} 960w`}
+                              alt={`${course.name}, video ${i + 1}`}
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span className="absolute inset-0 z-[2] flex items-center justify-center">
+                              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/45 backdrop-blur-sm transition-transform duration-150 ease-out group-hover:scale-110 motion-reduce:transition-none">
                                 <svg className="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" /></svg>
                               </span>
                             </span>
@@ -856,90 +855,13 @@ export default function CourseDetailClient({ course }: Props) {
                     })}
                   </div>
 
-                  {/* Lightbox: kit Dialog (focus trap, Escape, scroll lock, focus return); it portals
-                      to <body> and mounts only when opened, so nothing of it is in the static HTML. */}
-                  <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-                    <DialogContent size="full" tone="dark" title={`${course.name} gallery`} hideTitle hideClose>
-                      {lightbox !== null && (
-                        <div
-                          className="relative flex min-h-0 flex-1 items-center justify-center p-4"
-                          onClick={() => setLightboxOpen(false)}
-                          onTouchStart={(e) => { swipeX.current = e.touches[0].clientX; }}
-                          onTouchEnd={(e) => {
-                            const start = swipeX.current;
-                            swipeX.current = null;
-                            if (start === null) return;
-                            const dx = e.changedTouches[0].clientX - start;
-                            if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
-                          }}
-                        >
-                          <DialogClose
-                            className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-xl text-white/80 transition-colors duration-150 ease-out hover:bg-white/10 hover:text-white"
-                            aria-label="Close lightbox"
-                          >
-                            <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                          </DialogClose>
-
-                          <button
-                            type="button"
-                            onClick={(e) => { e.stopPropagation(); stepLightbox(-1); }}
-                            className="absolute left-2 z-10 flex h-12 w-12 items-center justify-center rounded-xl text-white/80 transition-colors duration-150 ease-out hover:bg-white/10 hover:text-white sm:left-4"
-                            aria-label="Previous photo"
-                          >
-                            <svg className="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                            </svg>
-                          </button>
-
-                          <motion.div
-                            key={lightbox}
-                            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={transition("base")}
-                            className="relative max-h-[80vh] max-w-4xl"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            {/\.(mp4|mov)$/i.test(images[lightbox]) ? (
-                              <video
-                                src={images[lightbox]}
-                                controls
-                                controlsList="nodownload"
-                                autoPlay
-                                muted
-                                playsInline
-                                preload="metadata"
-                                className="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl"
-                              />
-                            ) : (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={images[lightbox]}
-                                alt={`${course.name}, photo ${lightbox + 1}`}
-                                className="max-h-[80vh] max-w-full rounded-2xl object-contain"
-                              />
-                            )}
-                          </motion.div>
-
-                          <button
-                            type="button"
-                            onClick={(e) => { e.stopPropagation(); stepLightbox(1); }}
-                            className="absolute right-2 z-10 flex h-12 w-12 items-center justify-center rounded-xl text-white/80 transition-colors duration-150 ease-out hover:bg-white/10 hover:text-white sm:right-4"
-                            aria-label="Next photo"
-                          >
-                            <svg className="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
-                          </button>
-
-                          <div className="absolute bottom-4 text-sm text-white/80">
-                            {lightbox + 1} / {images.length}
-                          </div>
-                        </div>
-                      )}
-                    </DialogContent>
-                  </Dialog>
+                  <MediaViewer
+                    open={viewer.open}
+                    onClose={() => setViewer((v) => ({ ...v, open: false }))}
+                    start={viewer.index}
+                    items={videos.map((src, i) => ({ src, alt: `${course.name}, video ${i + 1}`, poster: videoPoster(src) }))}
+                    label={`${course.name} videos`}
+                  />
                 </div>
               )}
 

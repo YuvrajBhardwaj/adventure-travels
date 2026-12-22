@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Link";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, Pause, Play, Snowflake } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -46,6 +46,7 @@ function Stage({
   first,
   skyY,
   wordY,
+  wordX,
   ridgeY,
 }: {
   slide: (typeof SLIDES)[number];
@@ -53,6 +54,7 @@ function Stage({
   first: boolean;
   skyY?: MotionValue<string>;
   wordY?: MotionValue<string>;
+  wordX?: MotionValue<number>;
   ridgeY?: MotionValue<string>;
 }) {
   const focus = 0.5; // centre of the photo stays in view (like object-position: 50%)
@@ -88,6 +90,7 @@ function Stage({
           // Centred on the part of the photo that's on screen, not on the whole photo.
           left: `calc(${focus} * (100cqw - 100vw) + 50vw)`,
           ...(wordY ? { y: wordY } : {}),
+          ...(wordX ? { x: wordX } : {}),
           ...({ "--bd": slide.baseline, "--bp": slide.phone } as Record<string, number>),
         }}
         className="absolute block -translate-x-1/2 select-none [--bl:var(--bd)] max-sm:[--bl:var(--bp)] whitespace-nowrap text-center font-heading font-semibold leading-none tracking-[-0.045em] text-white [font-size:min(19cqw,20.5vw,30svh)] [text-shadow:0_2px_40px_rgba(4,16,12,0.35)]"
@@ -122,6 +125,27 @@ export default function AscentHero() {
   const ridgeY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
+  // Depth on the pointer (idea from charles-hero-effects' "3D parallax", MIT; no code copied):
+  // with a mouse, the word behind the peaks drifts against the pointer, so the ridge reads as
+  // standing in front of it. Only the word moves: the photo's two layers share the ridge, so
+  // moving them apart would double it. Mouse only, and never under reduced motion.
+  const pointer = useMotionValue(0);
+  const wordX = useSpring(useTransform(pointer, [-1, 1], [22, -22]), { stiffness: 120, damping: 20, mass: 0.6 });
+  const [finePointer, setFinePointer] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => setFinePointer(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const tilt = !reduce && finePointer;
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!tilt || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    pointer.set(Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)));
+  };
+
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [loaded, setLoaded] = useState<number[]>([0]);
@@ -142,7 +166,7 @@ export default function AscentHero() {
     setLoaded((l) => (want.every((i) => l.includes(i)) ? l : [...new Set([...l, ...want])]));
   }, [idx, n]);
 
-  const parallax = reduce ? {} : { skyY, wordY, ridgeY };
+  const parallax = reduce ? {} : { skyY, wordY, ridgeY, ...(tilt ? { wordX } : {}) };
 
   return (
     <>
@@ -151,6 +175,8 @@ export default function AscentHero() {
       <div className="pt-2 sm:pt-3">
         <section
           ref={ref}
+          onPointerMove={onPointerMove}
+          onPointerLeave={() => pointer.set(0)}
           aria-labelledby="hero-heading"
           aria-roledescription="carousel"
           className="relative isolate h-[calc(100svh-0.5rem)] min-h-[640px] overflow-hidden rounded-3xl bg-navy-deep sm:h-[calc(100svh-0.75rem)] sm:rounded-[28px]"
@@ -208,7 +234,7 @@ export default function AscentHero() {
                   included. Ski and snowboard courses at Auli in winter.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/treks" className={cn(buttonVariants({ size: "lg" }), "bg-navy-deep px-7 text-white hover:bg-navy")}>
+                  <Link href="/treks" className={cn(buttonVariants({ size: "lg" }), "px-7")}>
                     Browse treks
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>

@@ -81,9 +81,9 @@ function Option({
   return (
     <label
       className={cn(
-        "relative flex cursor-pointer gap-3 rounded-xl border p-4 transition-[border-color,background-color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
+        "relative flex cursor-pointer gap-3 rounded-2xl border p-4 transition-[border-color,background-color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
         checked
-          ? "border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500 dark:border-emerald-400 dark:bg-emerald-400/10 dark:ring-emerald-400"
+          ? "border-moss bg-glacier/60 ring-1 ring-moss dark:border-lime dark:bg-lime/10 dark:ring-lime"
           : "border-slate-200 hover:border-slate-300 dark:border-white/10 dark:hover:border-white/20",
         disabled && "cursor-not-allowed opacity-60 hover:border-slate-200 dark:hover:border-white/10"
       )}
@@ -99,8 +99,8 @@ function Option({
       <span
         aria-hidden
         className={cn(
-          "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-slate-900",
-          checked ? "border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500" : "border-slate-300 dark:border-white/30"
+          "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 peer-focus-visible:ring-2 peer-focus-visible:ring-moss peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-lime dark:peer-focus-visible:ring-offset-navy-deep",
+          checked ? "border-moss bg-moss text-white dark:border-lime dark:bg-lime dark:text-forest" : "border-slate-300 dark:border-white/30"
         )}
       >
         {checked && <CircleCheck className="h-5 w-5" />}

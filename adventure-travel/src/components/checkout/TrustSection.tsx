@@ -24,7 +24,7 @@ export function TrustSection() {
             key={label}
             className="flex min-h-9 items-center justify-center gap-2 rounded-full bg-slate-100/80 px-3 py-1.5 text-xs font-medium text-slate-600 dark:bg-white/5 dark:text-slate-300"
           >
-            <Icon className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            <Icon className="h-4 w-4 shrink-0 text-moss dark:text-lime" aria-hidden />
             {label}
           </li>
         ))}

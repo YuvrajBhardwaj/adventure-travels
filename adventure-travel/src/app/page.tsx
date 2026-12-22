@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import ClimbHook from "@/components/ClimbHook";
 import AscentHero from "@/components/AscentHero";
 import TheRange from "@/components/TheRange";
-import FindYourTrek from "@/components/FindYourTrek";
 import WhyTrekWithUs from "@/components/WhyTrekWithUs";
 import SnowSchool from "@/components/SnowSchool";
 import VideoShowcase from "@/components/VideoShowcase";
@@ -12,7 +11,6 @@ import StoriesTestimonials from "@/components/StoriesTestimonials";
 import CallToActionV2 from "@/components/CallToActionV2";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileDock from "@/components/MobileDock";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import WelcomeChooser from "@/components/WelcomeChooser";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -30,15 +28,16 @@ const FAQV2 = dynamic(() => import("@/components/FAQV2"), {
 // Home page order (Dec 2026 redesign): fewer, calmer sections. Skills Academy and camping
 // live on /activities, restricted-area treks on /treks, and "how it works" on /faq. The
 // Kuari Pass scroll story was removed at the owner's request; the trek page has the itinerary.
+// "Which trek is right for you?" (FindYourTrek) was removed in polish pass 3: the hero finder
+// already picks by level, and Where to today? and The range both list every trek.
 export default function Home() {
   return (
-    <SmoothScrollProvider>
+    <>
       <main className="relative overflow-x-clip">
         <AscentHero />
         <div className="relative z-10">
           <ClimbHook />
           <WelcomeChooser />
-          <FindYourTrek />
           <SnowSchool />
           <TheRange />
           <WhyTrekWithUs />
@@ -51,6 +50,6 @@ export default function Home() {
         <FloatingWhatsApp className="max-md:hidden" />
         <MobileDock />
       </main>
-    </SmoothScrollProvider>
+    </>
   );
 }

@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FadeUp } from "./MotionWrapper";
 import SmartImage from "./SmartImage";
 import { SwipeRail, RailItem } from "./SwipeRail";
 import CardSlideshow from "./CardSlideshow";
+import MediaViewer from "./MediaViewer";
 import ContactPopup from "./ContactPopup";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 const HERO_IMAGE = "/assets/camping/camp-12.jpg";
@@ -62,6 +62,11 @@ const ALL_MOMENTS = [
   "/assets/camping/camp-12.jpg",
 ];
 
+const MOMENTS_MEDIA = ALL_MOMENTS.map((src, i) => ({
+  src,
+  alt: `Camp moment ${i + 1}: Himalayan camping with Himalayan Arc Adventure`,
+}));
+
 type Camp = (typeof CAMPS)[number] | { name: string; points: string; image: string; gallery: string[]; custom: true };
 
 const CUSTOM_CAMP: Camp = {
@@ -82,35 +87,10 @@ const GENERAL_ENQUIRY: Camp = {
 /** Mixed crops for the filmstrip, so the photos are not all cut the same way. */
 const FILM_CROPS = ["h-64 w-44", "h-64 w-72", "h-64 w-56", "h-64 w-44", "h-64 w-80"];
 
-/** Round icon controls on the dark lightbox: 48px targets, shared focus outline. */
-const lightboxControl =
-  "absolute z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/40 text-white/80 transition-colors duration-150 ease-out hover:bg-black/60 hover:text-white";
-
 export default function CampingSection() {
   const [selected, setSelected] = useState<Camp | null>(null);
-  const [lightbox, setLightbox] = useState<number | null>(null);
-
-  // The last photo shown stays rendered while the lightbox animates closed.
-  const [shown, setShown] = useState(0);
-  const lightboxOpen = lightbox !== null;
-  const openPhoto = (i: number) => {
-    setShown(i);
-    setLightbox(i);
-  };
-
-  // Arrow keys page through the photos; Escape, focus trap and scroll lock come from the Dialog.
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!delta) return;
-      setShown((i) => (i + delta + ALL_MOMENTS.length) % ALL_MOMENTS.length);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [lightboxOpen]);
-
-  const step = (delta: number) => setShown((i) => (i + delta + ALL_MOMENTS.length) % ALL_MOMENTS.length);
+  // The index is kept after closing so the viewer can animate out on the photo it showed.
+  const [viewer, setViewer] = useState({ index: 0, open: false });
 
   return (
     <section className="relative bg-background">
@@ -201,11 +181,11 @@ export default function CampingSection() {
                 <button
                   type="button"
                   onClick={() => setSelected(CUSTOM_CAMP)}
-                  className="group relative flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-amber-400 to-orange-600 p-5 text-left text-white transition-transform duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:active:scale-100"
+                  className="group relative flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-3xl bg-forest p-5 text-left text-white transition-transform duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:active:scale-100"
                 >
                   <span className="block font-heading text-3xl font-medium leading-tight">Custom camps</span>
                   <span className="mt-2 block text-sm leading-relaxed text-white/85">Tell us where you want to go. We’ll plan the camp with you.</span>
-                  <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-orange-700">
+                  <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-semibold text-navy-deep">
                     Design my camp
                     <span aria-hidden className="transition-transform duration-150 ease-out group-hover:translate-x-0.5">→</span>
                   </span>
@@ -243,9 +223,9 @@ export default function CampingSection() {
                   onClick={() => setSelected(CUSTOM_CAMP)}
                   className="group flex min-h-24 w-full cursor-pointer flex-col justify-center py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <span className="font-heading text-2xl font-medium tracking-[-0.015em] text-amber-700 sm:text-3xl">CUSTOM CAMPS</span>
+                  <span className="font-heading text-2xl font-medium tracking-[-0.015em] text-foreground group-hover:text-primary sm:text-3xl">Custom camps</span>
                   <span className="mt-1 text-sm leading-relaxed text-muted">Tell us where you want to go. We’ll plan the camp with you.</span>
-                  <span className="mt-2 text-sm font-semibold text-amber-700 group-hover:underline">Design my camp →</span>
+                  <span className="mt-2 text-sm font-semibold text-emerald-700 group-hover:underline">Design my camp →</span>
                 </button>
               </li>
             </ul>
@@ -263,12 +243,12 @@ export default function CampingSection() {
             </div>
           </FadeUp>
         </div>
-        <div data-lenis-prevent-touch className="mt-8 flex overscroll-x-contain snap-x snap-mandatory scroll-pl-4 items-end gap-3 sm:scroll-pl-6 lg:scroll-pl-[max(2rem,calc((100vw-80rem)/2+2rem))] overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] [&::-webkit-scrollbar]:hidden">
+        <div className="mt-8 flex overscroll-x-contain snap-x snap-mandatory scroll-pl-4 items-end gap-3 sm:scroll-pl-6 lg:scroll-pl-[max(2rem,calc((100vw-80rem)/2+2rem))] overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] [&::-webkit-scrollbar]:hidden">
           {ALL_MOMENTS.map((src, i) => (
             <button
               key={src}
               type="button"
-              onClick={() => openPhoto(i)}
+              onClick={() => setViewer({ index: i, open: true })}
               aria-label={`View camp photo ${i + 1} of ${ALL_MOMENTS.length}`}
               className={cn(
                 "relative shrink-0 snap-start cursor-zoom-in overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
@@ -297,45 +277,13 @@ export default function CampingSection() {
       />
 
       {/* Full-photo lightbox for the moments strip */}
-      <Dialog open={lightboxOpen} onOpenChange={(open) => !open && setLightbox(null)}>
-        <DialogContent size="full" tone="dark" hideTitle hideClose title={`Camp photo ${shown + 1} of ${ALL_MOMENTS.length}`}>
-          <div
-            className="relative flex h-full w-full items-center justify-center p-4"
-            onClick={(e) => e.target === e.currentTarget && setLightbox(null)}
-          >
-            <DialogClose aria-label="Close photo" className={cn(lightboxControl, "right-3 top-3")}>
-              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-            </DialogClose>
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label="Previous photo"
-              className={cn(lightboxControl, "left-3 top-1/2 -translate-y-1/2")}
-            >
-              <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
-            </button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={shown}
-              src={ALL_MOMENTS[shown]}
-              alt={`Camp moment ${shown + 1}: Himalayan camping with Himalayan Arc Adventure`}
-              className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl"
-              draggable={false}
-            />
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label="Next photo"
-              className={cn(lightboxControl, "right-3 top-1/2 -translate-y-1/2")}
-            >
-              <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-white/80">
-              {shown + 1} / {ALL_MOMENTS.length}
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <MediaViewer
+        open={viewer.open}
+        onClose={() => setViewer((v) => ({ ...v, open: false }))}
+        start={viewer.index}
+        items={MOMENTS_MEDIA}
+        label="Camp photos"
+      />
     </section>
   );
 }
