@@ -1,25 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
-import { signInWithGoogle } from "@/lib/auth";
+import { isGoogleSignInEnabled, signInWithGoogle } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 
 /**
  * "Continue with Google" + an "or" divider. Renders nothing until Supabase is
- * configured: Google sign-in is an OAuth flow that only exists server-side there,
- * not in the localStorage account fallback.
+ * configured, and hides itself when Supabase says the Google provider is switched off
+ * (otherwise the click lands on Supabase's raw "provider is not enabled" JSON).
  */
 export default function GoogleSignInButton() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [enabled, setEnabled] = useState(true);
 
-  if (!isSupabaseConfigured) return null;
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let live = true;
+    isGoogleSignInEnabled().then((on) => { if (live) setEnabled(on); });
+    return () => { live = false; };
+  }, []);
+
+  if (!isSupabaseConfigured || !enabled) return null;
 
   const handleClick = async () => {
     setError("");
     setLoading(true);
     try {
+      if (!(await isGoogleSignInEnabled())) {
+        setEnabled(false);
+        return;
+      }
       await signInWithGoogle(); // redirects the whole page to Google on success
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't start Google sign-in. Please try again.");

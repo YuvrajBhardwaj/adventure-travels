@@ -54,6 +54,26 @@ export async function signIn(email: string, password: string) {
   return data.user as SafeUser;
 }
 
+/**
+ * Whether Google is switched on as a sign-in provider in Supabase (Authentication →
+ * Sign In / Providers). Read from Auth's public settings endpoint, so the button can hide
+ * itself instead of sending visitors to Supabase's raw "provider is not enabled" error.
+ * Answers true when the check itself fails, so a network blip never hides a working button.
+ */
+export async function isGoogleSignInEnabled(): Promise<boolean> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return false;
+  try {
+    const res = await fetch(`${url.replace(/\/$/, "")}/auth/v1/settings`, { headers: { apikey: key } });
+    if (!res.ok) return true;
+    const settings = (await res.json()) as { external?: { google?: boolean } };
+    return settings.external?.google !== false;
+  } catch {
+    return true;
+  }
+}
+
 // Redirects the browser to Google, then back to /dashboard with a session. New Google
 // users get a profile row (and a SIGNUP activity entry) from the database triggers.
 export async function signInWithGoogle() {

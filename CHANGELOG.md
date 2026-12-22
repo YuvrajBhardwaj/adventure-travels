@@ -33,6 +33,11 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
   - **Visitors (trek pages):** the Trek Cost card loses its mint-to-blue gradient and emerald border for a glacier header on white; the "View All Dates & Register" button is lime; pickup choices, info buttons, the departures note and the contact box use moss and glacier; icon tiles use one glacier tone; "Dates Open" and other green badges are glacier and forest site-wide.
   - **Code:** `CheckoutClient.tsx`, `PaymentChoice.tsx`, `checkout/PaymentStatus.tsx`, `checkout/TrustSection.tsx`, `UpiDirectPay.tsx`, `TrekDetailClient.tsx` (`PackagePicker`, `BookingCard`, `ONE_TONE`), `ui/badge.tsx` (emerald tone).
 
+- **19 Dec 2026 · "Continue with Google" hides itself while Google sign-in is off** (branch `claude/project-thread-4288t2`; owner report: Google login showed `Unsupported provider: provider is not enabled`).
+  - **Visitors:** the login and sign-up pages ask Supabase whether Google sign-in is switched on and only show the Google button when it is, so nobody lands on Supabase's raw JSON error. Once the owner turns Google on in Supabase, the button comes back on its own, with no new deploy.
+  - **Code:** `isGoogleSignInEnabled()` in `src/lib/auth.ts` reads `GET <supabase>/auth/v1/settings` (`external.google`); it answers true if the check fails, so a network blip never hides a working button. `GoogleSignInButton` checks on mount and again on click. The sign-in flow itself (`signInWithOAuth`, redirect to `/dashboard`, PKCE code exchange by `@supabase/ssr`) was already correct.
+  - **Backend:** nothing in code. The fix is in the Supabase dashboard: enable the Google provider with a Google Cloud OAuth client (see TODO).
+
 - **19 Dec 2026 · Polish pass 3: tap areas, readable small text, shorter home page** (branch `claude/project-thread-thxto3`; owner go-ahead 19 Dec).
   - **Visitors:**
     - The home page drops "Which trek is right for you?". The hero finder already picks by level, and "Where to today?" and "The range" both list every trek. The phone home page is about 800 px shorter.
@@ -1258,6 +1263,8 @@ Made with the `impeccable` design skill, keeping the brand's own colours and fon
 - `78271c1` Children's scholarship and group waiver on trek pages.
 
 ---
+
+- **19 Dec 2026 · Cleaner sticky bars on trek and Snow School pages (phones)** (branch `claude/project-thread-fov8kt`, PR 8; owner report: "the Overview / Dates / Itinerary bar comes out of the padding").
 
 ## Released
 
