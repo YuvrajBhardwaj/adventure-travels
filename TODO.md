@@ -28,6 +28,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [ ] **Dev:** home is still about 12,500 px on phones and the finder sits below the first screen there; trek and tour pages have slow mobile LCP (5.7–6.4 s in Lighthouse); look at the hero image sizes.
 - [x] ~~**Dev:** Apple motion and design rules: swipeable viewers, pull-to-close sheets, smooth press, native scrolling, focus rings, contrast setting.~~ (22 Dec, branch `claude/project-thread-39x2sw`.)
 - [ ] **You:** try it on your own phone once it is on a preview link: swipe a trek gallery, pull the Enquire sheet down, open a tour photo and pull it down. Claude tested with simulated touches, not a real iPhone.
+- [ ] **You:** on your iPhone, check that Start date and Group size sit side by side on a trek's Make Reservation tab. The overlap only happens in iPhone Safari, which Claude can't run.
 - [ ] **You: decide** whether to keep the snowfall on Snow School heroes. The master prompt says no continuous background animation; it is light and stops off-screen and with reduce motion.
 - [x] ~~**Dev:** Snow School "chill" theme (glacier chrome, light snowfall).~~ (19 Dec, PR 9.)
 - [x] ~~**Dev (master prompt):** navbar labels, /treks on phones, gallery, motion rules, perf and a11y fixes, the six docs, 9-width screenshots.~~ (19 Dec, PR 10; status per section in `docs/redesign/CHECKLIST.md`.)

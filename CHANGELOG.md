@@ -17,6 +17,12 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **22 Dec 2026 · Prices follow what you pick in the reservation form** (branch `claude/project-thread-2x5lbs`; owner: "the options nd rates dont change when clicking make reservation dropdown list"). No price changed.
+  - **Visitors (trek pages):** picking a package or room updates the phone bar (it stayed on "From Rs.6,999"), the Trek Cost card, "What Rs.X covers" on the overview and the pickup town under What's Included. Each option in the list shows its price. The form shows a live total for the group size and nationality; groups over 10 get "We'll send a group quote".
+  - **Visitors (courses and tours):** the same live total in the course booking form and the tour enquiry box; the course phone bar shows the group total.
+  - **Fixed:** the Start date box ran under Group size on iPhones; the last section tab ("Make Reservation") faded out at its edge.
+  - **Code:** `TripTotal` and `usePriceText` (`Price.tsx`), `markTabsEnd` (`section-tabs.ts`), date fields in `ui/input.tsx`. Backend: none.
+
 - **22 Dec 2026 · Google Analytics (with consent), share buttons, faster heroes, SEO fixes** (branch `claude/project-thread-t1i5nw`; owner: "SEO and SMO optimization … connect google analytics").
   - **Visitors:**
     - A small bar asks whether we may use Google Analytics cookies. Nothing loads from Google before "Allow". "Cookie choices" in the footer and on /privacy reopens it, and /privacy describes it.

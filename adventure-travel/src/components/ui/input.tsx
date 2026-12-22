@@ -16,7 +16,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       type={type}
       aria-invalid={invalid || props["aria-invalid"] || undefined}
-      className={cn(fieldClasses, "h-11", className)}
+      // iOS Safari draws its own date control, wider than its column; without it `w-full` holds.
+      className={cn(fieldClasses, "h-11", type === "date" && "min-w-0 appearance-none", className)}
       {...props}
     />
   )
