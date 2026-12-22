@@ -26,6 +26,8 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 - [x] ~~**Dev:** apply the rest of the 13 motion rules where the UI exists.~~ (19 Dec, PR 10: count-up, slide direction, undo; the rest explained in `docs/redesign/MOTION_SYSTEM.md`.)
 - [ ] **Dev (other thread, after PR 10 merges):** use `DetailGallery` for the trek and course photo galleries; match the phone menu labels to the new desktop nav. (Moss occupancy chip, one icon colour for the key-fact tiles and the Enquire tab name were done in PR 12.)
 - [ ] **Dev:** home is still about 12,500 px on phones and the finder sits below the first screen there; trek and tour pages have slow mobile LCP (5.7–6.4 s in Lighthouse); look at the hero image sizes.
+- [x] ~~**Dev:** Apple motion and design rules: swipeable viewers, pull-to-close sheets, smooth press, native scrolling, focus rings, contrast setting.~~ (22 Dec, branch `claude/project-thread-39x2sw`.)
+- [ ] **You:** try it on your own phone once it is on a preview link: swipe a trek gallery, pull the Enquire sheet down, open a tour photo and pull it down. Claude tested with simulated touches, not a real iPhone.
 - [ ] **You: decide** whether to keep the snowfall on Snow School heroes. The master prompt says no continuous background animation; it is light and stops off-screen and with reduce motion.
 - [x] ~~**Dev:** Snow School "chill" theme (glacier chrome, light snowfall).~~ (19 Dec, PR 9.)
 - [x] ~~**Dev (master prompt):** navbar labels, /treks on phones, gallery, motion rules, perf and a11y fixes, the six docs, 9-width screenshots.~~ (19 Dec, PR 10; status per section in `docs/redesign/CHECKLIST.md`.)

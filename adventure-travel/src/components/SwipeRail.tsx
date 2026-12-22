@@ -58,7 +58,6 @@ export function SwipeRail({
       <motion.ul
         ref={listRef}
         aria-label={label}
-        data-lenis-prevent-touch
         initial={false}
         animate={state}
         variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } }}

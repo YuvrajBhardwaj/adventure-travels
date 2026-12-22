@@ -9,7 +9,7 @@ import { Spinner } from "./spinner";
 // Links that look like buttons use buttonVariants(...) on the <a>/<Link>.
 const baseButtonVariants = cva(
   // `liquid-glass` (globals.css): specular rim, sheen and soft shadow on every button.
-  "liquid-glass inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100",
+  "liquid-glass inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold press outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       variant: {
@@ -25,9 +25,9 @@ const baseButtonVariants = cva(
       },
       size: {
         default: "h-11 px-5",
-        sm: "h-9 px-3.5",
+        sm: "h-9 px-3.5 pointer-coarse:h-11",
         lg: "h-12 px-6 text-base",
-        icon: "h-10 w-10",
+        icon: "h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11",
       },
     },
     compoundVariants: [{ variant: "link", className: "h-auto px-0" }],

@@ -271,7 +271,7 @@ export default function Navbar() {
               {/* Small desktops (1024–1279) show the badge alone, so the six links fit on one line. */}
               <span className="flex min-w-0 flex-col leading-none lg:max-xl:hidden">
                 <span className="whitespace-nowrap font-nav text-[13px] font-bold tracking-[-0.02em] text-white sm:text-[17px]">Himalayan Arc</span>{" "}
-                <span className="mt-1 whitespace-nowrap font-nav text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-200 sm:tracking-[0.28em]">Adventure</span>
+                <span className="mt-1 whitespace-nowrap font-nav text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-200 sm:tracking-[0.28em]">Adventure</span>
               </span>
             </Link>
 
@@ -287,7 +287,7 @@ export default function Navbar() {
                     {(highlight || active) && (
                       <motion.span
                         layoutId={reduce ? undefined : "nav-hover"}
-                        transition={{ type: "spring", stiffness: 520, damping: 42 }}
+                        transition={SPRING.pill}
                         className="glass-pill-clear absolute inset-0 -z-10 rounded-full"
                         aria-hidden
                       />
@@ -456,7 +456,7 @@ export default function Navbar() {
               <SheetTrigger asChild>
                 <button
                   aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                  className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 active:scale-95 motion-reduce:active:scale-100 lg:hidden"
+                  className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white press hover:bg-white/10 active:scale-95 motion-reduce:active:scale-100 lg:hidden"
                 >
                   <span className="relative block h-4 w-5">
                     <motion.span
@@ -506,12 +506,12 @@ export default function Navbar() {
             <img src="/brand/badge.png" alt="" width={192} height={192} className="h-10 w-auto rounded-full ring-1 ring-white/20" />
             <span className="flex flex-col leading-none">
               <span className="whitespace-nowrap font-nav text-[15px] font-bold tracking-[-0.02em] text-white">Himalayan Arc</span>
-              <span className="mt-1 whitespace-nowrap font-nav text-[10px] font-semibold uppercase tracking-[0.26em] text-lime">Adventure</span>
+              <span className="mt-1 whitespace-nowrap font-nav text-[11px] font-semibold uppercase tracking-[0.26em] text-lime">Adventure</span>
             </span>
           </Link>
           <SheetClose
             aria-label="Close menu"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/15 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white press hover:bg-white/15 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
               <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
@@ -632,7 +632,7 @@ export default function Navbar() {
                   <Link
                     href={`/treks/${t.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-[13px] text-white/85 transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
+                    className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-[13px] text-white/85 press hover:bg-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime motion-reduce:active:scale-100"
                   >
                     {t.name}
                   </Link>
@@ -646,7 +646,7 @@ export default function Navbar() {
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="liquid-glass flex min-h-12 w-full items-center justify-center gap-2 rounded-[24px] bg-lime px-4 text-[15px] font-semibold text-forest-deep transition-[background-color,transform] duration-150 ease-out hover:bg-lime-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:active:scale-100"
+              className="liquid-glass flex min-h-12 w-full items-center justify-center gap-2 rounded-[24px] bg-lime px-4 text-[15px] font-semibold text-forest-deep press hover:bg-lime-strong active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:active:scale-100"
             >
               <WhatsAppIcon className="h-5 w-5" />
               Chat with us on WhatsApp
@@ -803,12 +803,12 @@ function TreksMenu({ onNavigate }: { onNavigate: () => void }) {
                     <NoPhoto className="h-full w-full" />
                   )}
                   <span className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-deep via-navy-deep/35 to-transparent" aria-hidden />
-                  <span className="absolute left-3 top-3 z-[2] font-nav text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85">{t.difficulty}</span>
+                  <span className="absolute left-3 top-3 z-[2] font-nav text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t.difficulty}</span>
                   <span className="absolute inset-x-0 bottom-0 z-[2] block px-3 pb-3">
                     <span className="block font-heading text-[17px] font-semibold leading-tight text-white transition-colors duration-150 ease-out group-hover/card:text-emerald-200">{t.name}</span>
                     <span className="mt-1.5 flex items-baseline gap-3 font-heading text-white">
-                      <span className="text-xl font-semibold tabular-nums">{t.days}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> days</span></span>
-                      <span className="text-xl font-semibold tabular-nums">{t.maxAltitude.toLocaleString("en-IN")}<span className="ml-0.5 font-nav text-[10px] font-medium text-white/70"> m</span></span>
+                      <span className="text-xl font-semibold tabular-nums">{t.days}<span className="ml-0.5 font-nav text-[11px] font-medium text-white/70"> days</span></span>
+                      <span className="text-xl font-semibold tabular-nums">{t.maxAltitude.toLocaleString("en-IN")}<span className="ml-0.5 font-nav text-[11px] font-medium text-white/70"> m</span></span>
                     </span>
                     <span className="mt-1.5 block h-5 text-white/80">
                       <ElevationLine profile={t.elevationProfile} compact strokeWidth={1.25} />
