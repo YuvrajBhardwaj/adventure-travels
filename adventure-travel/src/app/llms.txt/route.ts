@@ -1,5 +1,6 @@
 import { treks, priceRoute } from "@/data/treks";
 import { courses } from "@/data/courses";
+import { guides } from "@/data/guides";
 import { TOURS } from "@/data/tours";
 import { REFUND_TIERS } from "@/data/cancellationPolicy";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
@@ -39,6 +40,8 @@ export function GET() {
     "",
     `- [Treks from Joshimath](${absoluteUrl("/treks-from-joshimath")}): every trek that starts and ends in Joshimath.`,
     `- [Winter treks in Uttarakhand](${absoluteUrl("/winter-treks-uttarakhand")}): snow treks by month.`,
+    ...guides.map((g) => `- [${g.title}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.description}`),
+    `- [Camping](${absoluteUrl("/camping")}): tent camps in Auli, Joshimath, Tapovan, Niti Valley and Malari.`,
     `- [Trekking FAQ](${absoluteUrl("/faq")}): booking, fitness, gear, altitude sickness and safety.`,
     "",
     "## Booking and policies",

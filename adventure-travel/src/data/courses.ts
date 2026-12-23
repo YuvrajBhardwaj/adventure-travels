@@ -112,7 +112,16 @@ const SUPPORT: CourseInclusion = {
 const SKI_EQUIPMENT_DETAILS = "Skis, boots and poles are provided during training sessions. You don't need to buy or rent anything.";
 const BOARD_EQUIPMENT_DETAILS = "Snowboards and boots are provided during training sessions. You don't need to buy or rent anything.";
 
+/** Owner, 22 Dec 2026: no course price includes the Auli chairlift. */
+const CHAIRLIFT_EXTRA: CourseInclusion = {
+  icon: "lift",
+  label: "Chairlift Tickets",
+  description: "Not included in the course price",
+  details: "The course price does not include the Auli chairlift. If your training day uses it, you pay for the tickets separately. It runs only when snow and weather allow.",
+};
+
 const AULI_BEFORE_YOU_GO: CourseInclusion[] = [
+  CHAIRLIFT_EXTRA,
   {
     icon: "info",
     label: "Good to Know",
@@ -157,7 +166,7 @@ const SKI14_PREMIUM_ITINERARY: CourseItineraryDay[] = [
   { day: 7, title: "Longer Runs, Confidence & Progression Review", description: "Longer guided runs with continuous skiing, terrain adaptation and speed management under individual coaching, ending with a personal progression review against your Day 1 goals." },
   { day: 8, title: "Parallel Skiing + Technique Review", description: "Parallel stance and alignment, weight transfer, edge engagement and open parallel turns with individual coaching. Video technique review comparing your early-course and current skiing." },
   { day: 9, title: "Parallel Turn Development", description: "Linked parallel turns, turn rhythm, edge control and pole positioning, with short and long turn variations and individual technique refinement." },
-  { day: 10, title: "Lift & Mountain Skills + Instructor-Led Runs", description: "Lift training, longer runs and mountain orientation with terrain selection and speed management on instructor-led runs, including individual corrections throughout." },
+  { day: 10, title: "Lift & Mountain Skills + Instructor-Led Runs", description: "Lift training (chairlift tickets not included), longer runs and mountain orientation with terrain selection and speed management on instructor-led runs, including individual corrections throughout." },
   { day: 11, title: "Slalom & Agility + Performance Review", description: "Short-turn development, pole use, slalom, rhythm, edge control, directional accuracy and speed management, followed by a performance review where your instructor points out what to work on." },
   { day: 12, title: "Performance Consolidation + Mountain Skills Session", description: "Complete technique revision (parallel, short and long turns, and slalom) with lift practice, longer runs and independent skiing under personal coaching. Mountain skills session: reading terrain, understanding snow conditions, cold-weather management, responsible skiing and basic emergency awareness." },
   { day: 13, title: "Premium Final Assessment + Personal Ski Report", description: "Individual assessment covering equipment handling, balance, stance, gliding, braking, snow-plough, turning, traversing, parallel skiing, short turns, slalom, speed control, lift operation, terrain awareness, safety and overall confidence, with final video analysis (strengths, improvements, body positioning, turn mechanics, next steps). You receive your Personal Ski Report: skill ratings, video analysis and your instructor's remarks. There are no A/B grades." },
@@ -193,17 +202,16 @@ export const courses: Course[] = [
       "Small group sizes (max 6:1) for personal attention",
       "HD video movement analysis of your technique",
       "Structured weekly progression with personalised evaluations",
-      "Full Auli lift pass: cable car & chairlift access",
       "Off-snow seminars: mountain safety, equipment care, snow science",
       "Weekly social après sessions with fellow riders",
       "Course completion certificate",
     ],
     itinerary: [
       { day: 1, title: "Arrive Joshimath & Gear Up", description: "Transfer from Joshimath to Auli. Meet your instructors, get fitted for boots and skis by our equipment specialists, and settle into your room with a mountain view." },
-      { day: 2, title: "First Turns on the Nursery Slopes", description: "Ride the Auli cable car up (one of the world's highest) and learn the basics: stance, balance, the snowplough and how to stop with confidence. Afternoon: theory session on mountain safety and weather." },
+      { day: 2, title: "First Turns on the Nursery Slopes", description: "Head up to the nursery slopes and learn the basics: stance, balance, the snowplough and how to stop with confidence. Afternoon: theory session on mountain safety and weather." },
       { day: 3, title: "Snowplough & Controlled Stops", description: "Build control on gentle gradients: snowplough turns, edging, and safe falling techniques. Afternoon: equipment tuning clinic, where you learn to maintain your own gear." },
       { day: 4, title: "Linking Your Turns", description: "Start linking turns down beginner blue runs. Your instructor films your technique for the afternoon video analysis session, so you can see exactly what to improve." },
-      { day: 5, title: "Chairlift & Longer Descents", description: "Take the chairlift for longer runs across Auli's varied terrain. Refine your parallel turns and carry more speed across wider pistes. Afternoon: snow science seminar." },
+      { day: 5, title: "Chairlift & Longer Descents", description: "Take the chairlift (tickets not included) for longer runs across Auli's varied terrain. Refine your parallel turns and carry more speed across wider pistes. Afternoon: snow science seminar." },
       { day: 6, title: "Intermediate Slopes & Off-Piste Taster", description: "Progress to steeper runs and a guided taste of soft off-piste powder beneath Nanda Devi. End with a group challenge run and an après session." },
       { day: 7, title: "Assessment & Certification", description: "A final assessed run demonstrating your progression, personalised written evaluation from your Level 4 Pro, the Himalayan Arc Adventure course certificate (a private ski school certificate), and a send-off with the group." },
     ],
@@ -228,7 +236,7 @@ export const courses: Course[] = [
           { day: 2, title: "Skiing Fundamentals & Balance", description: "First practical session after breakfast: warm-up and mobility, walking and side-stepping with skis, basic stance, balance and weight distribution, straight gliding on beginner terrain, safe falling techniques, speed control, snow-plough position and controlled stops, with individual instructor feedback. Evening theory: equipment care, snow conditions and mountain weather. Training: 4–5 hrs." },
           { day: 3, title: "Braking, Snow-Plough & Basic Turns", description: "Snow-plough braking, speed management, traversing and linking left–right turns with correct body position, filmed for movement analysis. Evening HD video analysis session: instructors review footage covering body position, balance, ski alignment and turning technique, with areas to improve. Training: 4–5 hrs." },
           { day: 4, title: "Linked Turns & Slope Confidence", description: "Connect skills into continuous skiing: controlled traversing, linked turns without stopping, intro to parallel position, weight transfer and edging, on terrain matched to ability, plus instructor-led practice runs and personal technique evaluation. Evening seminar on mountain safety & snow science: reading slopes, cold-weather precautions and emergency response. Training: 4–5 hrs." },
-          { day: 5, title: "Ski Lift, Longer Runs & Après-Ski", description: "Chairlift orientation (approaching, loading and unloading safely), then guided skiing on longer suitable runs: continuous linked turns, braking at designated points, terrain awareness and multiple corrected practice runs. Evening après-ski social: tea and snacks, group interaction, photos and videos, optional bonfire weather permitting. Training: 4–5 hrs." },
+          { day: 5, title: "Ski Lift, Longer Runs & Après-Ski", description: "Chairlift orientation (approaching, loading and unloading safely; tickets not included), then guided skiing on longer suitable runs: continuous linked turns, braking at designated points, terrain awareness and multiple corrected practice runs. Evening après-ski social: tea and snacks, group interaction, photos and videos, optional bonfire weather permitting. Training: 4–5 hrs." },
           { day: 6, title: "Independent Skiing & Final Assessment", description: "Independent practice runs within your ability to refine snow-plough and linked turns, parallel fundamentals, controlled stops and slope awareness, followed by the final assessed run covering equipment handling, stance, gliding, braking, directional control, speed management, lift usage and overall confidence. Evening: individual feedback and next-level guidance. Training: 4–5 hrs." },
           { day: 7, title: "Final Ski Session & Graduation Ceremony", description: "A fun final morning of guided practice runs where you demonstrate everything learned, with group photos and videos. Then the Graduation Ceremony: individual performance feedback and the Himalayan Arc Adventure Ski Course Certificate (a private ski school certificate, not a government one). Departure after breakfast towards Joshimath / Dehradun / Rishikesh." },
         ],
@@ -237,7 +245,6 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "20+ hrs/week from Level 4 qualified coaches", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Skis, boots, helmets & poles fitted by specialists", details: SKI_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full Auli cable car & chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "7 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily", details: MEALS_DETAILS },
@@ -310,7 +317,6 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "International-style progressive coaching, certified", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Skis, boots, helmets & poles fitted by specialists", details: SKI_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full 14-day Auli cable car & chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "13 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily (with-stay packages)", details: MEALS_DETAILS },
@@ -357,7 +363,6 @@ export const courses: Course[] = [
       "Weekly personalised evaluations from Level 4 Pros",
       "Theory seminars: mountain safety, equipment tuning, snow science",
       "Weekly social après with fellow riders",
-      "Full Auli lift pass: cable car & chairlift access",
       "Course completion certificate",
     ],
     itinerary: [
@@ -372,7 +377,6 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "20+ hrs/week from Level 4 qualified coaches", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Boards, boots, helmets & bindings fitted by specialists", details: BOARD_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full Auli cable car & chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "7 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily", details: MEALS_DETAILS },
@@ -435,7 +439,7 @@ export const courses: Course[] = [
       { day: 6, title: "Linking Turns", description: "Link heel-to-toe turns on blue runs. Video review of progression." },
       { day: 7, title: "Speed Control & Carving", description: "Refine linked turns, introduce carving technique. Off-snow fitness session." },
       { day: 8, title: "Rest Day / Free Riding", description: "Explore Auli at your own pace. Optional group ride with instructor." },
-      { day: 9, title: "Chairlift & Longer Runs", description: "Chairlift access for longer descents. Focus on consistent linked turns across varied terrain." },
+      { day: 9, title: "Chairlift & Longer Runs", description: "Take the chairlift (tickets not included) for longer descents. Focus on consistent linked turns across varied terrain." },
       { day: 10, title: "Intermediate Terrain", description: "Progress to steeper blue and easy red runs. Afternoon: avalanche awareness seminar." },
       { day: 11, title: "Carving & Edge Work", description: "Advanced carving drills: heel-side and toe-side carves on groomed terrain." },
       { day: 12, title: "Freestyle Introduction", description: "Terrain park session: ollies, 180s, small boxes. Afternoon: video analysis of freestyle." },
@@ -445,7 +449,6 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Certified Instructor", description: "25+ hrs/week from Level 4 qualified coaches", details: INSTRUCTOR_DETAILS },
       { icon: "equipment", label: "All Equipment", description: "Boards, boots, helmets & bindings fitted by specialists", details: BOARD_EQUIPMENT_DETAILS },
-      { icon: "lift", label: "Lift Passes", description: "Full 14-day Auli cable car & chairlift access" },
       { icon: "bed", label: "Swiss Cottage Stay", description: "14 nights in a Swiss cottage with mountain views (with stay)", details: STAY_DETAILS },
       HEATER,
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included daily", details: MEALS_DETAILS },
@@ -511,13 +514,13 @@ export const courses: Course[] = [
     inclusions: [
       { icon: "structor", label: "Mountain Guide", description: "Certified backcountry & avalanche guide (15+ yrs)" },
       { icon: "equipment", label: "Touring Equipment", description: "Skins, beacons, probes & shovels provided" },
-      { icon: "lift", label: "Lift Access", description: "Initial cable car access for touring" },
       { icon: "bed", label: "Accommodation", description: "7 nights in Auli mountain-view stay" },
       { icon: "food", label: "All Meals", description: "Breakfast, lunch & dinner included" },
       { icon: "certificate", label: "Certification", description: "AST 1 avalanche safety certification" },
       { icon: "firstaid", label: "Safety Support", description: "Emergency satellite communicator on every trip" },
       { icon: "photos", label: "Course Photos", description: "Professional shots from the mountains" },
     ],
+    beforeYouGo: [CHAIRLIFT_EXTRA],
     image: "/assets/backcountry%20touring/IMG_0711.jpeg",
     video: "/assets/backcountry%20touring/IMG_0670.mp4",
     gallery: [

@@ -3,7 +3,7 @@ import { guides } from "@/data/guides";
 import { breadcrumbLd, fitTitle, pageMetadata, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
-const DESCRIPTION = "Trek and travel guides from our team in Joshimath, Uttarakhand: the Kuari Pass trek, and how to reach Joshimath and Auli.";
+const DESCRIPTION = "Trek and travel guides from our team in Joshimath, Uttarakhand: Kuari Pass, choosing a winter trek, skiing in Auli, border permits and reaching Joshimath.";
 
 export const metadata = pageMetadata({
   title: fitTitle("Uttarakhand Trek & Travel Guides"),

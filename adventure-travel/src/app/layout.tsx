@@ -4,7 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import FooterV2 from "@/components/FooterV2";
 import { AuthProvider } from "@/contexts/AuthContext";
-import { absoluteUrl, ORGANIZATION_ID, SITE_NAME, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES, WEBSITE_ID } from "@/lib/seo";
+import { absoluteUrl, GOOGLE_LISTING_URL, ORGANIZATION_ID, SITE_NAME, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES, WEBSITE_ID } from "@/lib/seo";
+import { placeLd } from "@/data/places";
 import { treks } from "@/data/treks";
 import { courses } from "@/data/courses";
 import { CurrencyProvider } from "@/contexts/CurrencyContext";
@@ -199,13 +200,25 @@ export default function RootLayout({
             addressCountry: "IN",
           },
         },
+        hasMap: GOOGLE_LISTING_URL,
         sameAs: SOCIAL_PROFILES,
         areaServed: [
           { "@type": "State", name: "Uttarakhand" },
           { "@type": "State", name: "Himachal Pradesh" },
-          { "@type": "City", name: "Joshimath" },
-          { "@type": "Place", name: "Auli" },
+          placeLd("joshimath"),
+          placeLd("auli"),
         ],
+        // What we sell, as one list, so "who runs X" has a direct answer.
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Treks and snow courses",
+          itemListElement: [
+            { "@type": "OfferCatalog", name: "Guided Himalayan treks", url: absoluteUrl("/treks") },
+            { "@type": "OfferCatalog", name: "Ski and snowboard courses in Auli", url: absoluteUrl("/courses") },
+            { "@type": "OfferCatalog", name: "Tours", url: absoluteUrl("/tours") },
+            { "@type": "OfferCatalog", name: "Camping", url: absoluteUrl("/camping") },
+          ],
+        },
         priceRange: `${inr(Math.min(...prices))}–${inr(Math.max(...prices))}`,
       },
       {

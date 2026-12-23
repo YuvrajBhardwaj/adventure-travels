@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { guideBySlug, guides, type GuideBlock } from "@/data/guides";
+import { placeLd } from "@/data/places";
 import { absoluteUrl, breadcrumbLd, fitTitle, ORGANIZATION_ID, pageMetadata, WEBSITE_ID } from "@/lib/seo";
 import { shareImage } from "@/lib/shareImage";
 import ShareButton from "@/components/ShareButton";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const guide = guideBySlug((await params).slug);
   if (!guide) return {};
-  const share = guide.trekSlug ? shareImage(guide.trekSlug) : shareImage(`guide-${guide.slug}`);
+  const share = shareImage(guide.share ?? guide.trekSlug ?? `guide-${guide.slug}`);
   return pageMetadata({
     title: fitTitle(guide.title, guide.titleDetails),
     description: guide.description,
@@ -30,18 +31,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const link = "font-semibold text-emerald-700 underline decoration-emerald-700/30 underline-offset-4 hover:decoration-emerald-700";
 
-/** Turns "[label](/path)" in guide text into links; everything else stays plain text. */
+/** Turns "[label](/path)" and "[label](https://…)" in guide text into links; everything else stays plain text. */
 function Rich({ text }: { text: string }) {
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\((\/[^)]*)\)/g;
+  const re = /\[([^\]]+)\]\((\/[^)]*|https:\/\/[^)]*)\)/g;
   let last = 0;
   for (const match of text.matchAll(re)) {
     const i = match.index ?? 0;
     if (i > last) parts.push(text.slice(last, i));
     parts.push(
-      <Link key={i} href={match[2]} className={link}>
-        {match[1]}
-      </Link>
+      match[2].startsWith("/") ? (
+        <Link key={i} href={match[2]} className={link}>
+          {match[1]}
+        </Link>
+      ) : (
+        <a key={i} href={match[2]} target="_blank" rel="noopener" className={link}>
+          {match[1]}
+        </a>
+      )
     );
     last = i + match[0].length;
   }
@@ -126,6 +133,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             publisher: { "@id": ORGANIZATION_ID },
             isPartOf: { "@id": WEBSITE_ID },
             abstract: plain(guide.summary),
+            about: guide.about.map(placeLd),
+            ...(guide.sources ? { citation: guide.sources.map((s) => ({ "@type": "WebPage", name: s.label, url: s.url })) } : {}),
           },
           breadcrumbLd([["Guides", "/guides"], [guide.title, path]]),
         ]}
@@ -180,6 +189,31 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </section>
           ))}
         </div>
+
+        <nav aria-labelledby="read-next" className="mt-14 border-t border-slate-200 pt-8">
+          <h2 id="read-next" className="font-heading text-2xl font-medium text-slate-900">Read next</h2>
+          <ul className="mt-3">
+            {guide.related.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="inline-flex min-h-11 items-center font-semibold text-emerald-700 hover:underline">{r.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {guide.sources && (
+          <section aria-labelledby="sources" className="mt-8 border-t border-slate-200 pt-8">
+            <h2 id="sources" className="font-heading text-2xl font-medium text-slate-900">Sources</h2>
+            <p className="mt-2 text-sm text-slate-600">Checked on {updated}. Prices, days and altitudes of our own trips come from our trek and course pages.</p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700 marker:text-emerald-600">
+              {guide.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener" className={link}>{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <aside className="mt-16 rounded-2xl bg-navy p-6 text-white sm:p-8">
           <h2 className="font-heading text-2xl font-medium sm:text-3xl">Plan it with us</h2>
