@@ -17,6 +17,10 @@ Every change to the Himalayan Arc Adventure site, newest first. Backend changes 
 
 ## [Unreleased]
 
+- **30 Dec 2026 · Google reviews links removed** (branch `claude/project-thread-cjn0td`; owner: "Remove the review from our webpage"). Reverses the 22 Dec change below.
+  - **Visitors:** the link to our Google reviews is gone from the trek booking card, the home page ("Six questions for any trekking company") and the footer. On the contact page, the Joshimath office link now says "Get directions" and still opens the exact place.
+  - **Code:** `GOOGLE_LISTING_URL` stays, for those directions and the structured data's map link. Backend: none.
+
 - **22 Dec 2026 · Easier for AI search to find and quote us** (branch `claude/project-thread-t1i5nw`; owner's list of 11 AI SEO techniques). No prices or booking logic changed.
   - **Visitors (guides):** three new guides: Auli skiing, "Kuari Pass, Kedarkantha or Brahmatal?", and Inner Line Permits for Niti, Mana and Rimkhim. Guides now link to official sources and list them, and end with "Read next".
   - **Visitors (trek pages):** "Quick answers" on every trek: length and height, difficulty, cost, season, and the permit where one is needed.

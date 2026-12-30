@@ -91,7 +91,7 @@ Last updated: 24 Nov 2026. On 24 Nov every open item was checked against the cod
 
 ## 4. Decisions and content from you
 **What would make buyers choose us (22 Dec 2026)**
-- [x] **Google reviews link** (22 Dec 2026): the listing exists and the site links to it.
+- [x] **Google reviews link**: added 22 Dec 2026, removed from the whole site 30 Dec 2026 (owner). The contact page still uses the listing for directions.
 - [ ] **Google listing (You):** fix the name's spelling ("Himalyan" → "Himalayan") and confirm which Google account manages it.
 - [ ] **Camping:** a starting price, the months each camp runs and the group size for Auli, Joshimath, Tapovan, Niti and Malari. /camping says "we quote each one" until then, and describes camp comforts from the trek FAQ: confirm they apply.
 - [ ] **Snowboard and backcountry courses:** does the price include stay and meals? The ski courses list both prices; these show one.
