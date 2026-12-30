@@ -276,7 +276,7 @@ export default function ContactPage() {
                   <div>
                     <p className="text-base font-medium text-foreground">Uttarakhand Office</p>
                     <p className="text-sm text-muted">Chamoli, Joshimath, Near Military Hospital</p>
-                    <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className={`${infoLink} py-1 text-sm underline underline-offset-4`}>Directions and Google reviews</a>
+                    <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className={`${infoLink} py-1 text-sm underline underline-offset-4`}>Get directions</a>
                   </div>
                 </div>
               </div>
